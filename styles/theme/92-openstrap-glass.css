@@ -970,9 +970,11 @@
 	.os-seg span {
 		border-radius: var(--os-radius-pill);
 	}
-	:root:not([data-wallpaper]):not([data-palette]) .os-seg input:checked + span {
-		background: var(--os-accent);
-		color: var(--os-on-accent);
-		box-shadow: 0 2px 10px -3px color-mix(in srgb, var(--os-accent) 55%, transparent);
+	/* Match Footstrap's raised neutral active pill on segmented radio controls */
+	.os-seg input:checked + span {
+		background: var(--os-panel);
+		color: var(--os-text);
+		font-weight: var(--os-weight-bold);
+		box-shadow: 0 0 0 1px var(--os-border), 0 1px 2px rgb(0 0 0 / .12);
 	}
 }

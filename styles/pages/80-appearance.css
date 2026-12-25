@@ -36,16 +36,18 @@
 	.os-seg {
 		display: inline-flex; flex-wrap: wrap; gap: var(--os-space-0-5);
 		max-inline-size: 100%; padding: var(--os-space-0-5);
-		background: var(--os-panel2); border: var(--os-hairline); border-radius: var(--os-radius);
+		background: var(--os-panel2); border: var(--os-hairline); border-radius: var(--os-radius-pill);
 	}
 	.os-seg > label { position: relative; display: flex; cursor: pointer; }
 	.os-seg input[type="radio"] {
 		position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0;
-		opacity: 0; cursor: pointer;
+		opacity: 0; cursor: pointer; pointer-events: none;
 	}
+	.os-seg input[type="radio"]::before,
+	.os-seg input[type="radio"]::after { display: none; }
 	.os-seg span {
-		display: block; padding: var(--os-space-1) var(--os-space-3);
-		border-radius: calc(var(--os-radius) - 2px);
+		display: block; padding: var(--os-space-1) var(--os-space-3-5);
+		border-radius: var(--os-radius-pill);
 		font-family: var(--os-font-sans); font-size: var(--os-type); font-weight: var(--os-weight);
 		line-height: var(--os-leading); color: var(--os-dim); white-space: nowrap;
 		transition: background var(--os-dur), color var(--os-dur), box-shadow var(--os-dur);

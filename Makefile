@@ -83,9 +83,7 @@ define Build/Prepare/luci-theme-openstrap
 	$(SHELL) $(CURDIR)/mangle-tokens.sh \
 		$(PKG_BUILD_DIR)/htdocs/luci-static/openstrap/cascade.css \
 		$(PKG_BUILD_DIR)/htdocs/luci-static/resources $(PKG_BUILD_DIR)/ucode
-	$(SHELL) $(CURDIR)/mangle-classes.sh \
-		$(PKG_BUILD_DIR)/htdocs/luci-static/openstrap/cascade.css \
-		$(PKG_BUILD_DIR)/htdocs/luci-static/resources $(PKG_BUILD_DIR)/ucode
+	# Keep class names unmangled to avoid CSS/JS cache-skew across theme upgrades (costs <0.5 KB gzip).
 	$(SHELL) $(CURDIR)/strip-build.sh templates $(PKG_BUILD_DIR)/ucode
 	$(SHELL) $(CURDIR)/strip-build.sh shell $(PKG_BUILD_DIR)/root
 	$(SHELL) $(CURDIR)/strip-build.sh assets $(PKG_BUILD_DIR)/htdocs/luci-static/openstrap

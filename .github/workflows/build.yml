@@ -35,7 +35,6 @@ jobs:
           cp -r root/* "$TMP/root/"
           ./build-css.sh "$TMP/htdocs/luci-static/openstrap/cascade.css"
           ./mangle-tokens.sh "$TMP/htdocs/luci-static/openstrap/cascade.css" "$TMP/htdocs/luci-static/resources" "$TMP/ucode"
-          ./mangle-classes.sh "$TMP/htdocs/luci-static/openstrap/cascade.css" "$TMP/htdocs/luci-static/resources" "$TMP/ucode"
           ./strip-build.sh templates "$TMP/ucode"
           ./strip-build.sh shell "$TMP/root"
           ./strip-build.sh assets "$TMP/htdocs/luci-static/openstrap"
