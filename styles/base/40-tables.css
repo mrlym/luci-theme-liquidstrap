@@ -1,0 +1,62 @@
+@layer base {
+	/* LuCI tables are div soup (.table/.tr/.th/.td), display roles assigned by hand. */
+	.tr { display: table-row; }
+	.table[width="33%"], .th[width="33%"], .td[width="33%"] { width: 33%; }
+	.table[width="100%"], .th[width="100%"], .td[width="100%"] { width: 100%; }
+
+	.table {
+		display: table;
+		width: 100%;
+		margin-bottom: var(--os-space-4);
+		font-size: var(--os-type);
+		border-collapse: collapse;
+		position: relative;
+	}
+
+	/* Separator on the ROW (theme/30-tables.css), not the cell — else doubled and squares off
+	 * the frame's rounded corner (issue #7). */
+	.table .th, .table .td {
+		display: table-cell;
+		vertical-align: middle;
+		padding: var(--os-space-2) var(--os-space-3);
+		text-align: start;
+	}
+
+	/* Containment default, not the data-table floor: docs/css-fixes.md "Tables: overflow-wrap follows
+	 * the tier, not the file". First column is a label too; exempt once carded (.os-stacked .td,
+	 * theme/30-tables.css). */
+	.table .td { overflow-wrap: anywhere; }
+	.table .th,
+	.table .tr > .td:first-child { overflow-wrap: break-word; }
+	/* a table holding a table, and the one it holds: `anywhere` starved DAWN's HT column to 38px, four
+	 * lines for "Available" (issue #108). os-select.js scrolls the outer one when this floor overflows. */
+	.table:has(.table) .td { overflow-wrap: break-word; }
+
+	.table .tr:first-child .th {
+		font-weight: var(--os-weight-bold);
+		vertical-align: top;
+	}
+
+	/* Out-of-flow, static position (never `bottom: 0`): docs/css-fixes.md "Tables: the empty-table
+	 * placeholder must not pin to the table's bottom" (issue #36). */
+	.tr.placeholder {
+		height: calc(3em + var(--os-space-4));
+	}
+
+	.tr.placeholder > .td {
+		position: absolute;
+		inset-inline: 0;
+		text-align: center;
+		line-height: 3em;
+		padding-block: var(--os-space-2); /* two --os-space-2 = the row height above, one number */
+	}
+
+	/* Physical: border-block-start/-end need a browser-floor support decision first. */
+	.tr.drag-over-above {
+		border-top: 2px solid var(--os-accent);
+	}
+
+	.tr.drag-over-below {
+		border-bottom: 2px solid var(--os-accent);
+	}
+}

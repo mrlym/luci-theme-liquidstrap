@@ -1,0 +1,666 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:329
+msgctxt "openstrap"
+msgid "Accent"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:490
+msgctxt "openstrap"
+msgid "Acrylic"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:407
+msgctxt "openstrap"
+msgid "As in file"
+msgstr ""
+
+#: ucode/template/themes/openstrap/sysauth.ut:69
+msgid "Authorization Required"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:312
+msgctxt "openstrap"
+msgid "Auto"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:345
+msgctxt "openstrap"
+msgid "Auto-collapse"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:496
+msgctxt "openstrap"
+msgid "Background"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:123
+msgctxt "openstrap"
+msgid "Barely visible %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:492
+msgctxt "openstrap"
+msgid "Blur"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:536
+msgctxt "openstrap"
+msgid "Borders"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-overview.js:25
+msgid "Buffered"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-overview.js:25
+msgid "Cached"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:481
+msgctxt "openstrap"
+msgid "Card opacity"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:533
+msgctxt "openstrap"
+msgid "Cards"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:393
+msgctxt "openstrap"
+msgid "Choose SVG"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:386
+msgctxt "openstrap"
+msgid "Choose image"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:18
+msgctxt "openstrap"
+msgid ""
+"Cleaned before upload: removed %d unsafe element(s) and %d external "
+"reference(s)."
+msgstr ""
+
+#: htdocs/luci-static/resources/os-chrome.js:548
+#: ucode/template/themes/openstrap/header.ut:117
+msgid "Collapse menu"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:310
+msgctxt "openstrap"
+msgid "Colour scheme"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:405
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:657
+msgctxt "openstrap"
+msgid "Colours"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:500
+msgctxt "openstrap"
+msgid "Colours the page so you can tell routers apart."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:356
+msgctxt "openstrap"
+msgid "Compact"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:608
+msgctxt "openstrap"
+msgid "Confirm reset"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:369
+msgctxt "openstrap"
+msgid "Content width"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:129
+msgctxt "openstrap"
+msgid "Contrast %s:1 (WCAG AA wants %s:1 here)"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:534
+msgctxt "openstrap"
+msgid "Controls"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:14
+msgctxt "openstrap"
+msgid "Could not process the image."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:582
+msgctxt "openstrap"
+msgid "Could not save to the router. Reload the page and try again."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:528
+msgctxt "openstrap"
+msgid "Danger"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:314
+msgctxt "openstrap"
+msgid "Dark"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:355
+msgctxt "openstrap"
+msgid "Density"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:415
+msgctxt "openstrap"
+msgid "Dim"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-chrome.js:548
+msgid "Expand menu"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:412
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:513
+msgctxt "openstrap"
+msgid "File"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:488
+msgctxt "openstrap"
+msgid "Flat"
+msgstr ""
+
+#: root/usr/share/luci/menu.d/luci-theme-openstrap.json:3
+msgid "OpenStrap"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:186
+msgctxt "openstrap"
+msgid "OpenStrap needs OpenWrt 24.10.3 or newer."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:636
+msgctxt "openstrap"
+msgid ""
+"OpenStrap theme settings apply at once and are stored permanently in this "
+"browser."
+msgstr ""
+
+#: root/usr/share/rpcd/acl.d/luci-theme-openstrap.json:3
+msgid ""
+"OpenStrap theme settings saved to the router, the login background and "
+"pattern uploads, and the OpenStrap settings page"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:489
+msgctxt "openstrap"
+msgid "Frosted"
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:205
+msgid "Go to firmware upgrade..."
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:196
+msgid "Go to password configuration..."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:526
+msgctxt "openstrap"
+msgid "Good"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:125
+msgctxt "openstrap"
+msgid "Hard to read %s — large text only"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:334
+msgctxt "openstrap"
+msgid "Interface"
+msgstr ""
+
+#: ucode/template/themes/openstrap/sysauth.ut:53
+msgid "Invalid username and/or password! Please try again."
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:211
+msgid "JavaScript required!"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:344
+msgctxt "openstrap"
+msgid "Keep open"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:358
+msgctxt "openstrap"
+msgid "Large"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:335
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:629
+msgctxt "openstrap"
+msgid "Layout"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:313
+msgctxt "openstrap"
+msgid "Light"
+msgstr ""
+
+#: ucode/template/themes/openstrap/sysauth.ut:129
+msgid "Log in"
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:151
+#: ucode/template/themes/openstrap/header.ut:158
+msgid "Log out"
+msgstr ""
+
+#: ucode/template/themes/openstrap/footer.ut:24
+msgid "Lua compatibility mode active"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:487
+msgctxt "openstrap"
+msgid "Material"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-overview.js:16
+msgid "Memory"
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:99
+#: ucode/template/themes/openstrap/header.ut:125
+msgid "Menu"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:485
+msgctxt "openstrap"
+msgid "Menu opacity"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:311
+msgctxt "openstrap"
+msgid "Mode"
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:203
+msgid ""
+"No changes to settings will be stored and are lost after rebooting. This "
+"mode should only be used to install a firmware upgrade"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-search.js:219
+msgctxt "openstrap"
+msgid "No pages found"
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:193
+msgid "No password set!"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:357
+msgctxt "openstrap"
+msgid "Normal"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:511
+msgctxt "openstrap"
+msgid "Off"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:352
+msgctxt "openstrap"
+msgid "On click"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:351
+msgctxt "openstrap"
+msgid "On hover"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:350
+msgctxt "openstrap"
+msgid "Open submenus"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-search.js:147
+msgctxt "openstrap"
+msgid "Pages"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:94
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:317
+msgctxt "openstrap"
+msgid "Palette"
+msgstr ""
+
+#: ucode/template/themes/openstrap/sysauth.ut:78
+msgid "Password"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:400
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:512
+msgctxt "openstrap"
+msgid "Pattern"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:15
+msgctxt "openstrap"
+msgid "Please choose an SVG file."
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:278
+msgctxt "openstrap"
+msgid "Please choose an image file."
+msgstr ""
+
+#: htdocs/luci-static/resources/os-search.js:218
+msgctxt "openstrap"
+msgid "Recently visited"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:381
+msgctxt "openstrap"
+msgid "Remove"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:547
+msgctxt "openstrap"
+msgid "Reset to built-in"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:642
+msgctxt "openstrap"
+msgid "Reset to built-in — go back to the look the theme ships with."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:546
+msgctxt "openstrap"
+msgid "Reset to router"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:641
+msgctxt "openstrap"
+msgid "Reset to router — drop this browser's changes and follow the router."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:372
+msgctxt "openstrap"
+msgid "Rounding"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:545
+msgctxt "openstrap"
+msgid "Save to router"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:640
+msgctxt "openstrap"
+msgid ""
+"Save to router — store this look on the router. Browsers with a look of "
+"their own keep it."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:571
+msgctxt "openstrap"
+msgid "Saved to router"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:635
+msgctxt "openstrap"
+msgid "Saving"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:403
+msgctxt "openstrap"
+msgid "Scale"
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:142
+#: ucode/template/themes/openstrap/header.ut:144
+msgid "Search"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-search.js:129
+msgctxt "openstrap"
+msgid "Search pages"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-search.js:142
+msgctxt "openstrap"
+msgid "Search pages…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:336
+msgctxt "openstrap"
+msgid "Sidebar"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:535
+msgctxt "openstrap"
+msgid "Sidebar and bar"
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:88
+msgid "Skip to content"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-search.js:219
+msgctxt "openstrap"
+msgid "Start typing to find a page"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-overview.js:16
+msgid "Storage"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:404
+msgctxt "openstrap"
+msgid "Strength"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:343
+msgctxt "openstrap"
+msgid "Submenus"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:531
+msgctxt "openstrap"
+msgid "Surfaces"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-overview.js:24
+msgid "Swap free"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-overview.js:16
+msgid "System"
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:202
+msgid "System running in recovery (initramfs) mode."
+msgstr ""
+
+#: htdocs/luci-static/resources/os-select.js:440
+msgid "Table"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:363
+msgctxt "openstrap"
+msgid "Text size"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:19
+msgctxt "openstrap"
+msgid "That SVG had nothing left once the unsafe parts were removed."
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:259
+msgctxt "openstrap"
+msgid "That file could not be read."
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:193
+msgctxt "openstrap"
+msgid "That file is not a readable image."
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:13
+msgctxt "openstrap"
+msgid "That file is not an SVG image."
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:257
+msgctxt "openstrap"
+msgid "That file is too large."
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:280
+msgctxt "openstrap"
+msgid "That image is too large."
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:169
+msgctxt "openstrap"
+msgid "The router refused to delete the file (ubus status %d)."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:296
+msgctxt "openstrap"
+msgid ""
+"The system asks for less transparency (on Windows: Transparency effects), so "
+"the router's opacity is not used here. Set it in this browser to turn the "
+"glass on anyway."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:295
+msgctxt "openstrap"
+msgid "The system asks for more contrast, so surfaces stay solid."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:406
+msgctxt "openstrap"
+msgid "Theme"
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:194
+msgid ""
+"There is no password set on this router. Please configure a root password to "
+"protect the web interface."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:566
+msgctxt "openstrap"
+msgid ""
+"This browser is not storing preferences (site data is blocked), so a change "
+"here lasts until you reload. Saving to the router still works and applies to "
+"every browser."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:631
+msgctxt "openstrap"
+msgid "This theme is not translated on this router yet."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:498
+msgctxt "openstrap"
+msgid "Tint"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:505
+msgctxt "openstrap"
+msgid "Tint strength"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:126
+msgctxt "openstrap"
+msgid "Too faint to read %s"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:337
+msgctxt "openstrap"
+msgid "Top"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-overview.js:24
+msgid "Total Available"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:480
+msgctxt "openstrap"
+msgid "Transparency"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:12
+msgctxt "openstrap"
+msgid "Upload failed."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:451
+msgctxt "openstrap"
+msgid "Uploading…"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:279
+msgctxt "openstrap"
+msgid "Use the palette's"
+msgstr ""
+
+#: ucode/template/themes/openstrap/sysauth.ut:72
+msgid "Username"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:510
+msgctxt "openstrap"
+msgid "Wallpaper"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:527
+msgctxt "openstrap"
+msgid "Warning"
+msgstr ""
+
+#: ucode/template/themes/openstrap/header.ut:212
+msgid ""
+"You must enable JavaScript in your browser or LuCI will not work properly."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:282
+msgctxt "openstrap"
+msgid "Your own surface colours on the Colours tab override the palette."
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:535
+msgctxt "openstrap"
+msgid "in the sidebar"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:215
+msgctxt "openstrap"
+msgid "on a card"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:534
+msgctxt "openstrap"
+msgid "on a control"
+msgstr ""
+
+#: htdocs/luci-static/resources/view/openstrap/appearance.js:499
+msgctxt "openstrap"
+msgid "on the canvas"
+msgstr ""
+
+#: htdocs/luci-static/resources/os-assets.js:203
+msgctxt "openstrap"
+msgid ""
+"the uploaded file could not be removed either; it is still on the router."
+msgstr ""

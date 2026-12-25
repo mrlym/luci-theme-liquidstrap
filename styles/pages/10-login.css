@@ -1,0 +1,50 @@
+@layer page {
+	/* LOGIN — themes/openstrap/sysauth.ut's own template, centred card, no chrome. Scoped by
+	 * `.os-login`, a class the template puts on the form: replaced
+	 * `form:has(> .cbi-map input[name="luci_username"])`, 49 chars × 17 rules (~0.8 KB) matching
+	 * nothing else. Never turn this into a JS-revealed modal: the view runs pre-session, RPCs answer
+	 * "Access denied", render() never runs. docs/css-fixes.md "Login: a definite width, not max-width". */
+	.os-login {
+		/* DEFINITE width, never max-width: a direct flex item of <body> collapses to min-content
+		 * (~131px) under max-width alone — docs/css-fixes.md above. */
+		width: min(400px, calc(100% - 32px));
+		margin: 7vh auto var(--os-space-10);
+		background: var(--os-panel); border: var(--os-hairline); border-radius: var(--os-radius-lg);
+		/* the token, not a literal 45%-black 60px halo: that ignored the palette. */
+		padding: var(--os-space-6); box-shadow: var(--os-shadow-pop);
+	}
+	/* router hostname as the card title, at the 20px page-title step; not the eyebrow tokens: those
+	 * force uppercase and a hostname is a name (case tells two similar ones apart). docs/css-fixes.md above. */
+	.os-login-host {
+		margin: 0 0 var(--os-space-6); text-align: center;
+		font-size: var(--os-type-xl); font-weight: var(--os-weight-bold); letter-spacing: -.01em;
+		overflow-wrap: anywhere;
+	}
+	.os-login .cbi-section {
+		background: none; border: 0; padding: 0; margin: 0; box-shadow: none;
+	}
+	.os-login .cbi-value {
+		display: block; border: 0; padding: 0 0 var(--os-space-4); margin: 0;
+	}
+	.os-login .cbi-value-title {
+		display: block; text-align: start; padding: 0 0 var(--os-space-1-5);
+		font-size: var(--os-type-xs); font-weight: var(--os-eyebrow-weight); letter-spacing: var(--os-eyebrow-tracking); text-transform: uppercase; color: var(--os-eyebrow-color);
+	}
+	.os-login .cbi-value-field,
+	.os-login .cbi-value-field input {
+		width: 100%; margin: 0;
+	}
+	.os-login .alert-message { margin: 0 0 var(--os-space-3-5); border-radius: var(--os-radius); }
+	/* column, not block: an auth plugin's second action (Reset) glues to Login under margin:0 */
+	.os-login .cbi-page-actions {
+		display: flex; flex-direction: column; gap: var(--os-space-2-5);
+		padding: 0; margin: var(--os-space-1-5) 0 0; text-align: start;
+	}
+	.os-login .cbi-page-actions .btn,
+	.os-login .cbi-page-actions input[type="submit"] {
+		width: 100%; min-height: var(--os-ctl-h-lg); margin: 0; border-radius: var(--os-radius-lg);
+		background: var(--os-accent); color: var(--os-on-accent);
+		border: 0; font-weight: var(--os-weight-bold); font-size: var(--os-type-lg);
+	}
+	.os-login .cbi-page-actions .btn:hover { filter: var(--os-hover-lift); }
+}

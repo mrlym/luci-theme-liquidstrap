@@ -1,0 +1,123 @@
+@layer page {
+	/* The settings page is ordinary page content: stock .cbi-section cards and .cbi-value rows
+	 * (view/openstrap/appearance.js). docs/css-fixes.md "Appearance: from popover to page, and what stayed CSS". */
+
+	.os-ap > .os-ap-card:last-child { margin-bottom: 0; }
+	/* a subheading splits a card: the eyebrow over the rows it introduces */
+	.os-ap-sub h4 {
+		margin: var(--os-space-5) 0 var(--os-space-1);
+		font-size: var(--os-type-xs); font-weight: var(--os-eyebrow-weight); letter-spacing: var(--os-eyebrow-tracking);
+		text-transform: uppercase; color: var(--os-eyebrow-color);
+	}
+
+	/* rows are stock .cbi-value with no layout of their own — base/30-forms.css and
+	 * theme/60-inputs.css already draw every other LuCI form this way. docs/css-fixes.md above. */
+	/* The tab panes are whole cards (ui.tabs, view/openstrap/appearance.js). The stock rule hides an inactive
+	 * pane by height and leaves its padding, border and gap standing as an empty bar; nothing in
+	 * these panes measures itself, so it can leave the layout instead.
+	 * The glass needs a wallpaper behind it, Material a surface that is glass, Blur a material that blurs. */
+	.os-ap-panes > [data-tab-title]:not([data-tab-active="true"]),
+	:root[data-layout="top"] .os-ap-submenus,
+	:root:not([data-wallpaper]) .os-ap-glass,
+	:root:not([data-glass]):not([data-glass-bar]) .os-ap-material,
+	:root[data-material="flat"] .os-ap-blur { display: none; }
+	/* theme/60-inputs.css drops the hairline under a row with no row after it; here the rows after
+	 * one can be hidden (the other wallpaper's, the glass), so the last row SHOWN goes without */
+	.os-ap-card .cbi-value:not(:has(~ .cbi-value:not([hidden]))),
+	:root:not([data-wallpaper]) .os-ap-card .cbi-value:not(:has(~ .cbi-value:not([hidden], .os-ap-glass))),
+	:root:not([data-glass]):not([data-glass-bar]) .os-ap-card .cbi-value:not(:has(~ .cbi-value:not([hidden], .os-ap-material))),
+	:root[data-material="flat"] .os-ap-card .cbi-value:not(:has(~ .cbi-value:not([hidden], .os-ap-blur))) {
+		border-bottom: 0;
+	}
+
+	/* Pills: a radio group drawn as one inset row, the checked choice raised on it as a card. The
+	 * radio stays in the box, transparent, so the pill is its hit area and the arrow keys still move
+	 * the choice; sans, as the field column hands its descendants mono (theme/60-inputs.css). */
+	.os-seg {
+		display: inline-flex; flex-wrap: wrap; gap: var(--os-space-0-5);
+		max-inline-size: 100%; padding: var(--os-space-0-5);
+		background: var(--os-panel2); border: var(--os-hairline); border-radius: var(--os-radius);
+	}
+	.os-seg > label { position: relative; display: flex; cursor: pointer; }
+	.os-seg input[type="radio"] {
+		position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0;
+		opacity: 0; cursor: pointer;
+	}
+	.os-seg span {
+		display: block; padding: var(--os-space-1) var(--os-space-3);
+		border-radius: calc(var(--os-radius) - 2px);
+		font-family: var(--os-font-sans); font-size: var(--os-type); font-weight: var(--os-weight);
+		line-height: var(--os-leading); color: var(--os-dim); white-space: nowrap;
+		transition: background var(--os-dur), color var(--os-dur), box-shadow var(--os-dur);
+	}
+	.os-seg > label:hover span { color: var(--os-text); }
+	.os-seg input:checked + span {
+		background: var(--os-panel); color: var(--os-text); font-weight: var(--os-weight-bold);
+		box-shadow: 0 0 0 1px var(--os-border), 0 1px 2px rgb(0 0 0 / .1);
+	}
+	.os-seg input:focus-visible + span { box-shadow: var(--os-focus-ring-solo); }
+
+	.os-ap-lead { margin: 0 0 var(--os-space-3); color: var(--os-dim); }
+	.os-ap-actrow, .os-ap-bgrow { display: flex; flex-wrap: wrap; gap: var(--os-space-2); }
+	.os-ap-actgap { flex: 0 0 var(--os-space-4); }
+	.os-ap-actrow .btn, .os-ap-bgrow .btn { padding: var(--os-space-2) var(--os-space-2-5); }
+	/* primed Reset (2nd click confirms) reads as the destructive action it is */
+	.os-ap-armed { color: var(--os-on-danger); background: var(--os-danger); border-color: transparent; }
+	.os-ap-err { margin-top: var(--os-space-2); font-size: var(--os-type-xs); line-height: 1.35; color: var(--os-danger); }
+	.os-ap-help {
+		display: grid; gap: var(--os-space-1);
+		margin: var(--os-space-3) 0 0; padding: 0; list-style: none;
+		font-size: var(--os-type-xs); line-height: 1.4; color: var(--os-dim);
+	}
+
+	.os-colorctl { display: flex; flex-direction: column; gap: var(--os-space-1-5); max-width: var(--os-field-max); }
+	/* the hex field hands the row its text baseline, so the label lines up with it; a colour input
+	 * has none and would lend its bottom edge instead */
+	.os-color-row { display: flex; align-items: baseline; gap: var(--os-space-2); }
+	/* native swatch strips the browser's own inset well to the frame's edge (both engines) */
+	input[type="color"].os-color-swatch {
+		flex: 0 0 auto; align-self: center; inline-size: 2.125rem; block-size: 2.125rem; padding: 0; cursor: pointer;
+		background: none; border: var(--os-hairline); border-radius: var(--os-radius-sm);
+	}
+	input[type="color"].os-color-swatch::-webkit-color-swatch-wrapper { padding: 0; }
+	input[type="color"].os-color-swatch::-webkit-color-swatch { border: 0; border-radius: calc(var(--os-radius-sm) - 1px); }
+	input[type="color"].os-color-swatch::-moz-color-swatch { border: 0; border-radius: calc(var(--os-radius-sm) - 1px); }
+	input[type="text"].os-color-hex {
+		flex: 1 1 auto; min-inline-size: 0;
+		font-family: var(--os-font-mono); font-size: var(--os-type-field-xs); font-variant-numeric: tabular-nums;
+		text-transform: lowercase;
+	}
+	.os-color-clear { flex: 0 0 auto; font-size: var(--os-type-xs); padding: var(--os-space-1-5) var(--os-space-2); }
+
+	/* live contrast readout, not a validation, shown only below AA — docs/css-fixes.md above */
+	.os-color-contrast { font-family: var(--os-font-sans); font-size: var(--os-type-xs); font-variant-numeric: tabular-nums; }
+	.os-contrast-aa-large { color: var(--os-warn); }
+	.os-contrast-low { color: var(--os-danger); }
+
+	.os-ap-bgprev {
+		display: block; width: 100%; max-width: var(--os-field-max); height: 84px; object-fit: cover;
+		border: var(--os-hairline); border-radius: var(--os-radius);
+		margin-top: var(--os-space-2);
+	}
+	/* File wallpaper: only Dim applies, Tint colours the canvas a photo already covers; strength is a multiplier on a chroma we choose, meaningless off hue mode */
+	:root[data-wallpaper="file"] .os-ap-tint,
+	:root:not([data-tint="hue"]) .os-ap-tintstr { display: none; }
+
+	.os-ap-footer {
+		display: flex; flex-direction: column; gap: var(--os-space-2);
+		margin-top: var(--os-space-4); padding-top: var(--os-space-2-5); border-top: var(--os-hairline);
+	}
+	.os-ap-verrow { display: flex; align-items: center; justify-content: space-between; gap: var(--os-space-2-5); }
+	.os-ap-version { position: relative; font-size: var(--os-type-xs); color: var(--os-dim); font-variant-numeric: tabular-nums; }
+	.os-ap-version:hover { color: var(--os-accent); }
+	/* invisible overlay grows an 84x17 link past the WCAG 2.2 SC 2.5.8 24px floor, to 88x25,
+	 * without moving the text (out of flow, same fix as .cbi-checkbox in theme/60-inputs.css) */
+	.os-ap-version::before { content: ""; position: absolute; inset: -4px -2px; }
+
+	.os-ap-i18n {
+		flex-wrap: wrap;
+		font-size: var(--os-type-xs);
+		color: var(--os-dim);
+	}
+	.os-ap-i18n code { font-size: inherit; }
+}

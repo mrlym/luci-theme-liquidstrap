@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
+
+msgctxt "openstrap"
+msgid "Load"
+msgstr "负载"
+
+msgctxt "openstrap"
+msgid "Memory"
+msgstr "内存"
+
+msgctxt "openstrap"
+msgid "Free"
+msgstr "空闲"
+
+msgctxt "openstrap"
+msgid "Toggle theme"
+msgstr "切换明暗主题"
+
+msgctxt "openstrap"
+msgid "Theme"
+msgstr "主题"
+
+msgctxt "openstrap"
+msgid "Quick navigation"
+msgstr "快捷导航"
+
+msgctxt "openstrap"
+msgid "More"
+msgstr "更多"
+
+msgctxt "openstrap"
+msgid "Colour scheme"
+msgstr "配色方案"
+
+msgctxt "openstrap"
+msgid "Mode"
+msgstr "模式"
+
+msgctxt "openstrap"
+msgid "Auto"
+msgstr "跟随系统"
+
+msgctxt "openstrap"
+msgid "Light"
+msgstr "浅色"
+
+msgctxt "openstrap"
+msgid "Dark"
+msgstr "深色"
+
+msgctxt "openstrap"
+msgid "Palette"
+msgstr "调色板"
+
+msgctxt "openstrap"
+msgid "Accent"
+msgstr "强调色"
+
+msgctxt "openstrap"
+msgid "Interface"
+msgstr "界面"
+
+msgctxt "openstrap"
+msgid "Layout"
+msgstr "布局"
+
+msgctxt "openstrap"
+msgid "Sidebar"
+msgstr "侧边栏"
+
+msgctxt "openstrap"
+msgid "Top"
+msgstr "顶部栏"
+
+msgctxt "openstrap"
+msgid "Submenus"
+msgstr "子菜单"
+
+msgctxt "openstrap"
+msgid "Keep open"
+msgstr "保持展开"
+
+msgctxt "openstrap"
+msgid "Auto-collapse"
+msgstr "自动折叠"
+
+msgctxt "openstrap"
+msgid "Open submenus"
+msgstr "展开方式"
+
+msgctxt "openstrap"
+msgid "On hover"
+msgstr "悬停展开"
+
+msgctxt "openstrap"
+msgid "On click"
+msgstr "点击展开"
+
+msgctxt "openstrap"
+msgid "Density"
+msgstr "紧凑度"
+
+msgctxt "openstrap"
+msgid "Compact"
+msgstr "紧凑"
+
+msgctxt "openstrap"
+msgid "Normal"
+msgstr "默认"
+
+msgctxt "openstrap"
+msgid "Large"
+msgstr "宽松"
+
+msgctxt "openstrap"
+msgid "Text size"
+msgstr "文字大小"
+
+msgctxt "openstrap"
+msgid "Content width"
+msgstr "内容宽度"
+
+msgctxt "openstrap"
+msgid "Rounding"
+msgstr "圆角"
+
+msgctxt "openstrap"
+msgid "Remove"
+msgstr "移除"
+
+msgctxt "openstrap"
+msgid "Choose image"
+msgstr "选择图片"
+
+msgctxt "openstrap"
+msgid "Choose SVG"
+msgstr "选择 SVG"
+
+msgctxt "openstrap"
+msgid "Pattern"
+msgstr "平铺纹理"
+
+msgctxt "openstrap"
+msgid "Scale"
+msgstr "缩放"
+
+msgctxt "openstrap"
+msgid "Strength"
+msgstr "强度"
+
+msgctxt "openstrap"
+msgid "Colours"
+msgstr "着色"
+
+msgctxt "openstrap"
+msgid "As in file"
+msgstr "保留原色"
+
+msgctxt "openstrap"
+msgid "File"
+msgstr "背景图片"
+
+msgctxt "openstrap"
+msgid "Dim"
+msgstr "遮罩浓度"
+
+msgctxt "openstrap"
+msgid "on a card"
+msgstr "在卡片上"
+
+msgctxt "openstrap"
+msgid "Use the palette's"
+msgstr "恢复调色板"
+
+msgctxt "openstrap"
+msgid "Your own surface colours on the Colours tab override the palette."
+msgstr "您在「色彩」标签页自定义的表面颜色会覆盖当前调色板。"

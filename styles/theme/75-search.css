@@ -1,0 +1,80 @@
+@layer theme {
+	/* page-search palette. os-search.js parents it to <body>: .os-sidebar is overflow:auto, which
+	 * would clip a child of the trigger, and the overlay covers the whole viewport anyway. */
+
+	/* --os-scrim is the theme's one colour literal (plain black at .7) on purpose: absence of light behind a dialog, not a tint of any palette token */
+	.os-search-ov {
+		position: fixed; inset: 0; z-index: var(--os-z-popover);
+		/* what the `hidden` attribute has to beat — base/10-reset.css covers every element now */
+		display: flex; justify-content: center;
+		/* not centred vertically: the box grows DOWNWARD as results come in, centred would slide the input out from under the user's eyes on every keystroke */
+		align-items: flex-start;
+		padding: max(8vh, var(--os-space-6)) var(--os-space-4) var(--os-space-4);
+		background: var(--os-scrim);
+		animation: os-fade var(--os-dur-fade);
+	}
+
+	/* a SCROLL CONTAINER, not decoration: uncapped the box grows past a short viewport (phone
+	 * landscape ~380px), and a position:fixed popup cannot be scrolled by the page */
+	.os-search-box {
+		display: flex; flex-direction: column; min-height: 0;
+		width: 100%; max-width: 35rem; max-height: min(70dvh, 35rem);
+		background: var(--os-panel);
+		border: var(--os-hairline); border-radius: var(--os-radius-lg);
+		box-shadow: var(--os-shadow-pop);
+		overflow: hidden;
+	}
+
+	.os-search-row {
+		display: flex; align-items: center; gap: var(--os-space-2-5); flex: 0 0 auto;
+		padding: var(--os-space-3) var(--os-space-3-5);
+		border-bottom: var(--os-hairline);
+	}
+	.os-search-ico { display: inline-flex; color: var(--os-faint); }
+	.os-search-ico .os-ico { width: 1.125rem; height: 1.125rem; }
+	/* the ROW is the field, the input carries no frame of its own — two classes (0,2,0) needed to
+	 * outrank 60-inputs.css's generic field box (0,1,1) in the same layer regardless of source
+	 * order. --os-type-floor at every width, not the body size: below 16px iOS Safari zooms the page
+	 * on focus, and this field focuses as the palette opens. */
+	.os-search-row .os-search-input {
+		flex: 1 1 auto; min-width: 0;
+		margin: 0; padding: 0; border: 0; min-height: 0; background: transparent;
+		color: var(--os-text);
+		font-family: inherit; font-size: var(--os-type-floor); font-weight: var(--os-weight); line-height: 1.4;
+	}
+	.os-search-row .os-search-input:focus { outline: none; box-shadow: none; }
+	/* ink comes from base ::placeholder (one for the whole theme); only the weight is restated */
+	.os-search-row .os-search-input::placeholder { font-weight: var(--os-weight); }
+
+	.os-search-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--os-space-1-5); }
+
+	.os-search-opt {
+		display: flex; align-items: baseline; gap: var(--os-space-2-5);
+		padding: var(--os-space-2) var(--os-space-2-5); border-radius: var(--os-radius);
+		color: var(--os-text); text-decoration: none; cursor: pointer;
+	}
+	/* one highlight for pointer AND keyboard: .active is set on both aria-activedescendant and pointermove, so mouse and arrow keys can never disagree which row Enter opens */
+	.os-search-opt.active { background: var(--os-accent-soft); color: var(--os-accent); }
+	.os-search-opt-title { flex: 0 1 auto; font-weight: var(--os-weight-bold); font-size: var(--os-type); }
+	.os-search-opt-path {
+		flex: 1 1 auto; min-width: 0;
+		color: var(--os-faint); font-size: var(--os-type); text-align: end;
+		overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+	}
+	.os-search-opt.active .os-search-opt-path { color: inherit; }
+
+	.os-search-note {
+		flex: 0 0 auto;
+		padding: var(--os-space-2-5) var(--os-space-3-5) var(--os-space-0-5);
+		color: var(--os-eyebrow-color);
+		font-size: var(--os-type-xs); font-weight: var(--os-eyebrow-weight); letter-spacing: var(--os-eyebrow-tracking); text-transform: uppercase;
+	}
+
+	/* empty state ("No pages found") reads as a sentence, not an eyebrow label. :has(), not a
+	 * sibling combinator: the note sits ABOVE the list it describes, `+` cannot reach back to it. */
+	.os-search-box:has(.os-search-list:empty) .os-search-note {
+		padding: var(--os-space-6) var(--os-space-3-5) var(--os-space-7);
+		text-align: center; text-transform: none; letter-spacing: 0;
+		font-size: var(--os-type); font-weight: var(--os-weight);
+	}
+}

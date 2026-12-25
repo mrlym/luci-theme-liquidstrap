@@ -1,0 +1,290 @@
+@layer tokens {
+	/* PRIVATE --os-* only; the EXPORT --*-color-* tier is derived elsewhere and unread here.
+	 * docs/design-system.md "Two tiers, and the split is load-bearing". */
+	:root {
+		/* palette colours live in 03-palettes.css */
+		--os-shadow-pop: 0 12px 34px rgba(0,0,0,.3);	/* pop surfaces: menus, dropdown lists, the select picker */
+		/* which of the three a control takes: docs/design-system.md "The derived ladder" */
+		--os-focus-ring: 0 0 0 3px var(--os-accent-soft);
+		--os-focus-ring-solo: 0 0 0 2px var(--os-panel), 0 0 0 5px var(--os-accent);
+		--os-focus-ring-invalid: 0 0 0 3px var(--os-danger-fill);
+		/* opaque, not a tint (4.21:1 in dark) */
+		--os-row-rail: inset 2px 0 0 var(--os-accent);
+
+		/* every separator is this one line, stated once rather than in 69 longhand declarations */
+		--os-hairline: 1px solid var(--os-border);
+		/* ring and border-colour transition together, or the ring arrives before the edge does */
+		--os-field-transition: border-color var(--os-dur), box-shadow var(--os-dur);
+
+		/* the theme's one colour literal on purpose. docs/design-system.md "The derived ladder". */
+		--os-scrim: rgba(0, 0, 0, .7);
+
+		/* Role tint ladder, derived so it follows the palette. docs/design-system.md "The derived
+		 * ladder". */
+		--os-good-soft: color-mix(in srgb, var(--os-good) 12%, transparent);
+		--os-danger-soft: color-mix(in srgb, var(--os-danger) 12%, transparent);
+
+		--os-accent-fill: color-mix(in srgb, var(--os-accent) 18%, transparent);
+		--os-good-fill: color-mix(in srgb, var(--os-good) 18%, transparent);
+		--os-warn-fill: color-mix(in srgb, var(--os-warn) 18%, transparent);
+		--os-danger-fill: color-mix(in srgb, var(--os-danger) 18%, transparent);
+
+		--os-accent-line: color-mix(in srgb, var(--os-accent) 40%, transparent);
+		--os-good-line: color-mix(in srgb, var(--os-good) 40%, transparent);
+		--os-danger-line: color-mix(in srgb, var(--os-danger) 40%, transparent);
+
+		--os-accent-line-hi: color-mix(in srgb, var(--os-accent) 55%, transparent);
+		--os-good-line-hi: color-mix(in srgb, var(--os-good) 55%, transparent);
+		--os-danger-line-hi: color-mix(in srgb, var(--os-danger) 55%, transparent);
+
+		/* ours, redrawn to stay so — not Lucide's. docs/design-system.md "Two glyphs drawn as
+		 * tokens, not fetched". A mask glyph keys on alpha only, so every mask SVG here and in
+		 * 60-inputs/95-luci paints in `red`, the shortest opaque colour. */
+		--os-icon-refresh: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke-width='2' stroke-linecap='round'><path fill='none' stroke='red' d='M4.4 9.6a8.5 8.5 0 0 1 14.2-2m1 6.8a8.5 8.5 0 0 1-14.2 2'/><path d='m21.6 10.6-6.2-2.2 5-4.2zM2.4 13.4l6.2 2.2-5 4.2z'/></svg>");
+		/* a glyph inlined once, sized at two call sites — keep them in step by hand */
+		--os-icon-refresh-sz: calc(1.125rem * var(--os-density-type));
+
+		/* direction flips by mode: light darkens, dark brightens (`filter` recolours the ink too) */
+		--os-hover-lift: brightness(.90);
+
+		/* four durations, no easing token. docs/design-system.md "Scales" ("Motion") */
+		--os-dur: .15s;		/* a state change: colour, border, shadow, background, filter */
+		--os-dur-move: .2s;	/* something that moves or unfolds: transform, max-height */
+		--os-dur-fade: .25s;	/* a transient thing fading in or out: spinner, notification */
+		--os-dur-fill: .4s;	/* a progress bar growing to its value */
+		--os-content-max: 1280px;	/* content column cap */
+		/* <html>'s font-size, so every rem token: a share of the browser's own size. The Text size
+		 * axis writes it inline. */
+		--os-text-size: 100%;
+		/* also read by the bar's centering calc and the notification-width calc */
+		--os-content-pad: calc(28px * var(--os-density-space));
+		/* tokens, not literals — os-chrome.js's fitShell() reads them back. docs/design-system.md
+		 * "Scales" ("Shell geometry"). */
+		--os-sidebar-w: calc(15.5rem * var(--os-density-box));		/* the expanded vertical sidebar's column */
+		--os-rail-w: calc(4.5rem * var(--os-density-box));		/* ...and the same sidebar collapsed to its icon rail */
+		--os-content-min: 31.25rem;	/* below this a content column stops being readable */
+		/* opaque on purpose. docs/design-system.md "The derived ladder". */
+		--os-bar-bg: var(--os-panel);
+		/* drawn, not fetched. docs/design-system.md "Two glyphs drawn as tokens, not fetched". */
+		--os-select-chevron:
+			linear-gradient(-45deg, transparent 45%, var(--os-dim) 45% 55%, transparent 55%),
+			linear-gradient(45deg, transparent 45%, var(--os-dim) 45% 55%, transparent 55%);
+		/* the bar's designed height; os-chrome.js publishes the measured one as --os-bar-live */
+		--os-bar-h: calc(2.875rem * var(--os-density-box));
+		/* logo box, .os-themerow controls, Log out and the poll pill share this size */
+		--os-btn-size: calc(2.125rem * var(--os-density-box));
+
+		/* one base (Appearance -> Rounding); four radii scale from it */
+		--os-radius-base: 16px;
+		--os-radius-xl: calc(var(--os-radius-base) + 4px);	/* outer glass panels (20 @16) */
+		--os-radius-lg: var(--os-radius-base);				/* cards, panels, modals, table frame, popovers (16 @16) */
+		--os-radius: calc(var(--os-radius-base) * 3 / 4);	/* controls: inputs, buttons, dropdowns, tabs (12 @16) */
+		--os-radius-sm: calc(var(--os-radius-base) * 5 / 8);	/* chips, code, small insets, rail toggle (10 @16) */
+		--os-radius-pill: 999px;					/* pills, toggles, badges, nav dock — always round */
+
+		/* .cbi-section's own gutter; theme/45-misc.css reads it back to undo it (bleed to the card edge) */
+		--os-card-pad: calc(16px * var(--os-density-space));
+		/* vertical rhythm between cards: .cbi-section, tab groups, alerts, action bars */
+		--os-card-gap: calc(16px * var(--os-density-space));
+
+		--os-font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+		--os-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+		/* OpenStrap frosted glass & ambient shell tokens */
+		--os-info: #0284c7;
+		--os-nav-pill-bg: linear-gradient(180deg, rgba(116, 134, 178, 0.24), rgba(96, 114, 156, 0.16));
+		--os-nav-pill-border: rgba(116, 134, 178, 0.36);
+		--os-nav-pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 12px -4px rgba(15, 23, 42, 0.12);
+		--os-glass-blur: 22px;
+		--os-glass-sat: 145%;
+		--os-glass-surface: rgba(255, 255, 255, 0.72);
+		--os-glass-inset: rgba(241, 245, 249, 0.65);
+		--os-glass-border: rgba(15, 23, 42, 0.10);
+		--os-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+		--os-glass-shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.14);
+		--os-bar-glass: rgba(255, 255, 255, 0.70);
+		--os-sidebar-glass: rgba(248, 250, 252, 0.76);
+		--os-dock-bg: rgba(255, 255, 255, 0.78);
+		--os-dock-border: rgba(15, 23, 42, 0.12);
+		--os-dock-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+		--os-ambient-bg:
+			radial-gradient(ellipse 62% 52% at 80% 8%, rgba(244, 162, 118, 0.24), transparent 72%),
+			radial-gradient(ellipse 55% 50% at 14% 40%, rgba(125, 162, 224, 0.22), transparent 70%),
+			radial-gradient(ellipse 65% 45% at 52% 96%, rgba(16, 185, 129, 0.14), transparent 70%),
+			linear-gradient(155deg, #f3f6fb 0%, #eaf0f7 52%, #e9eef5 100%);
+		--os-dock-h: 4.75rem;
+
+		/* three multipliers, one knob each for text/air/boxes */
+		--os-density-type: 1;
+		--os-density-space: 1;
+		--os-density-box: 1;
+
+		/* chrome-control floors, not a field's height (--os-control-h below) */
+		--os-ctl-h-sm: calc(1.875rem * var(--os-density-box));	/* dense/small: .btn.small, table-row buttons */
+		--os-ctl-h: calc(2.375rem * var(--os-density-box));	/* the default control */
+		--os-ctl-h-lg: calc(2.75rem * var(--os-density-box));	/* prominent: .btn.large, the login submit */
+
+		/* rounded in @supports below (round() is younger than the floor) */
+		--os-type-2xs: calc(.625rem * var(--os-density-type));
+		--os-type-xs: calc(.6875rem * var(--os-density-type));	/* eyebrow, badges, tooltips, dense metadata */
+		--os-type: calc(.8125rem * var(--os-density-type));		/* body, tables, fields, menu items — the base */
+		--os-type-lg: calc(1rem * var(--os-density-type));	/* section titles (h3/legend), alert headings */
+		--os-type-xl: calc(1.25rem * var(--os-density-type));	/* page titles */
+		--os-type-2xl: calc(1.625rem * var(--os-density-type));	/* h1: error500 and third-party apps; the chrome title and the login h1 are .os-sr */
+		/* iOS Safari zooms the page when a field under 16px takes focus and never zooms back; max() holds
+		 * the floor at Compact, where --os-type-lg is 14.4px. -field/-field-xs are the size typed text is
+		 * set in: the body (or dense) size on desktop, the floor under 767px (@media below). */
+		--os-type-floor: max(16px, var(--os-type-lg));
+		--os-type-field: var(--os-type);
+		--os-type-field-xs: var(--os-type-xs);	/* the table filter and the colour hex */
+		/* one spelling per weight — `700`/`bold` and `400`/`normal` were both in use. */
+		--os-weight-normal: 400;	/* "not bold" */
+		--os-weight: 600;	/* the UI default: body, labels, controls */
+		--os-weight-bold: 700;	/* titles, table headers, the eyebrow */
+
+		--os-leading: 1.5;	/* unitless on purpose: it scales with the element's own font-size (13 -> 19.5px) */
+		--os-leading-tight: 1.2;	/* headings and single-line plates, where 1.5 looks loose */
+
+		/* one microlabel idiom, named once */
+		--os-eyebrow-tracking: .06em;
+		--os-eyebrow-weight: 700;
+		--os-eyebrow-color: var(--os-faint);
+
+		/* pick the nearer step; do not add one for a single rule */
+		--os-space-0-5: calc(2px * var(--os-density-space));
+		--os-space-1: calc(4px * var(--os-density-space));
+		--os-space-1-5: calc(6px * var(--os-density-space));
+		--os-space-2: calc(8px * var(--os-density-space));
+		--os-space-2-5: calc(10px * var(--os-density-space));
+		--os-space-3: calc(12px * var(--os-density-space));
+		--os-space-3-5: calc(14px * var(--os-density-space));
+		--os-space-4: calc(16px * var(--os-density-space));
+		--os-space-5: calc(20px * var(--os-density-space));
+		--os-space-6: calc(24px * var(--os-density-space));
+		--os-space-7: calc(28px * var(--os-density-space));
+		/* sparse on purpose above -7 — gutters and insets, not rhythm */
+		--os-space-8: calc(32px * var(--os-density-space));
+		--os-space-10: calc(40px * var(--os-density-space));
+
+		/* every single-line field's height, derived not measured */
+		--os-control-h: calc(var(--os-type) * var(--os-leading) + var(--os-space-1) * 2 + 2px);
+
+		/* ceiling for an elastic `.cbi-value-field` (flex: 1) — a COLUMN width, off the 4px scale */
+		--os-field-max: 27.5rem;
+
+		/* every z-index but the content's own stacking (wallpaper -1, sticky table heads 1-2) */
+		--os-z-raise: 2;
+		--os-z-sticky: 50;
+		--os-z-flyout: 70;
+		--os-z-header: 800;
+		--os-z-popover: 850;
+		--os-z-overlay: 900;
+		--os-z-tooltip: 1000;
+		--os-z-dropdown: 1100;
+
+		/* outbound only: styles/ never reads one (nothing checks it). docs/design-system.md
+		 * "The export tier is a RAMP" */
+		--background-color-high: var(--os-panel);
+		--background-color-medium: color-mix(in srgb, var(--os-panel) 55%, var(--os-panel2));
+		--background-color-low: var(--os-panel2);
+
+		--text-color-highest: var(--os-text);
+		--text-color-high: var(--os-text);
+		--text-color-medium: var(--os-dim);
+		--text-color-low: var(--os-faint);
+
+		/* borders carry no text, so -low may fade toward the surface — a hairline is meant to
+		 * disappear into it */
+		--border-color-high: color-mix(in srgb, var(--os-border) 60%, var(--os-text));
+		--border-color-medium: var(--os-border);
+		--border-color-low: color-mix(in srgb, var(--os-border) 55%, var(--os-panel));
+
+		--primary-color-high: var(--os-accent);
+		--primary-color-medium: color-mix(in oklch, var(--os-accent) 78%, var(--os-dim));
+		--primary-color-low: color-mix(in oklch, var(--os-accent) 45%, var(--os-dim));
+		--on-primary-color: var(--os-on-accent);
+
+		--error-color-high: var(--os-danger);
+		--error-color-medium: color-mix(in oklch, var(--os-danger) 78%, var(--os-dim));
+		--error-color-low: color-mix(in oklch, var(--os-danger) 45%, var(--os-dim));
+		--on-error-color: var(--os-on-danger);
+
+		--success-color-high: var(--os-good);
+		--success-color-medium: color-mix(in oklch, var(--os-good) 78%, var(--os-dim));
+		--success-color-low: color-mix(in oklch, var(--os-good) 45%, var(--os-dim));
+		--on-success-color: var(--os-on-good);
+
+		--warn-color-high: var(--os-warn);
+		--warn-color-medium: color-mix(in oklch, var(--os-warn) 78%, var(--os-dim));
+		--warn-color-low: color-mix(in oklch, var(--os-warn) 45%, var(--os-dim));
+		--on-warn-color: var(--os-on-warn);
+
+		--os-disabled-opacity: .6;
+		color-scheme: light;
+	}
+
+	/* round(…) tested where a length is expected, not by a calc() probe */
+	@supports (width: round(1px, 1px)) {
+		:root {
+			--os-type-2xs: calc(round(.625rem * var(--os-density-type), 1px));
+			--os-type-xs: calc(round(.6875rem * var(--os-density-type), 1px));
+			--os-type: calc(round(.8125rem * var(--os-density-type), 1px));
+			--os-type-lg: calc(round(1rem * var(--os-density-type), 1px));
+			--os-type-xl: calc(round(1.25rem * var(--os-density-type), 1px));
+			--os-type-2xl: calc(round(1.625rem * var(--os-density-type), 1px));
+			--os-control-h: calc(round(up, calc(var(--os-type) * var(--os-leading) + var(--os-space-1) * 2 + 2px), 4px));
+		}
+	}
+
+	@media (max-width: 767px) {
+		:root { --os-type-field: var(--os-type-floor); --os-type-field-xs: var(--os-type-floor); }
+	}
+
+	/* bare :root is Normal; these multiply the LADDERS, not the rules */
+	:root[data-density="compact"] {
+		--os-density-type: .9;
+		--os-density-box: .85;
+		--os-density-space: .65;
+	}
+	:root[data-density="large"] {
+		--os-density-type: 1.15;
+		--os-density-box: 1.15;
+		/* --os-density-space stays at the bare :root default of 1 here — large density widens type
+		 * and controls, not the space/gutter scale. */
+	}
+
+	/* No :root[data-content-width] block: os-axes.js's propAxis writes --os-content-max inline
+	 * instead. docs/design-system.md "The appearance axes" ("Content width"). */
+
+	:root[data-darkmode="true"] {
+		/* palette colours are in 03-palettes.css; only mode-level tokens live here */
+		--os-disabled-opacity: .45;
+		/* dark fill is light, so brightening (not darkening) moves it away from page AND ink */
+		--os-hover-lift: brightness(1.12);
+		/* OpenStrap dark frosted glass tokens (sampled from the Open-Box aesthetic) */
+		--os-info: #38bdf8;
+		--os-nav-pill-bg: linear-gradient(180deg, rgba(132, 148, 194, 0.46), rgba(96, 114, 158, 0.36));
+		--os-nav-pill-border: rgba(255, 255, 255, 0.22);
+		--os-nav-pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 6px 16px -6px rgba(0, 0, 0, 0.38);
+		--os-glass-surface: rgba(44, 54, 68, 0.56);
+		--os-glass-inset: rgba(255, 255, 255, 0.06);
+		--os-glass-border: rgba(255, 255, 255, 0.13);
+		--os-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+		--os-glass-shadow: 0 16px 38px -18px rgba(0, 0, 0, 0.52);
+		--os-bar-glass: rgba(34, 42, 53, 0.66);
+		--os-sidebar-glass: rgba(33, 41, 52, 0.72);
+		--os-dock-bg: rgba(32, 40, 52, 0.72);
+		--os-dock-border: rgba(255, 255, 255, 0.18);
+		--os-dock-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+		--os-ambient-bg:
+			radial-gradient(ellipse 58% 50% at 80% 6%, rgba(214, 118, 68, 0.34), rgba(168, 92, 62, 0.14) 42%, transparent 74%),
+			radial-gradient(ellipse 30% 44% at 96% 42%, rgba(204, 128, 84, 0.20), transparent 72%),
+			radial-gradient(ellipse 54% 52% at 14% 48%, rgba(92, 118, 168, 0.24), transparent 72%),
+			radial-gradient(ellipse 68% 44% at 50% 98%, rgba(20, 184, 134, 0.14), transparent 72%),
+			linear-gradient(155deg, #212934 0%, #26303d 48%, #202833 100%);
+		color-scheme: dark;
+	}
+
+	/* no component bridge (--*-hsl, --*-rgb): docs/conventions.md "Writing CSS" ("No colour
+	 * literals"). The one surviving --*-rgb is luci-mod-network's own (base/95-luci.css), not ours. */
+}

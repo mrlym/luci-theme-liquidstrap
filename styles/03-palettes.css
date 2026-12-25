@@ -1,0 +1,303 @@
+@layer tokens {
+	/* five colourways, one block per (palette x mode). docs/design-system.md "Palettes";
+	 * adding one: "Adding a palette". */
+
+	/* --os-bg washed by hue tint; --os-bg-base dodges a self-reference cycle (invalid at
+	 * computed-value time). docs/design-system.md "Tint and Accent". */
+	:root {
+		--os-bg: var(--os-bg-base);
+		/* derived from -base so the accent-hue axis has one copy to rotate */
+		--os-accent: var(--os-accent-base);
+		/* tint OF --os-accent, mixed FROM it so it never goes stale. The formula lives on :root only;
+		 * dark blocks re-state the percentage. */
+		--os-accent-soft-mix: 10%;
+		--os-accent-soft: color-mix(in srgb, var(--os-accent) var(--os-accent-soft-mix), transparent);
+		/* surfaces + status: raw per palette, derived form is read everywhere else */
+		--os-panel: var(--os-panel-base);
+		--os-panel2: var(--os-panel2-base);
+		--os-border: var(--os-border-base);
+		--os-good: var(--os-good-base);
+		--os-warn: var(--os-warn-base);
+		--os-danger: var(--os-danger-base);
+		/* deliberately under AA — the "nothing here" ink.
+		 * docs/design-system.md "The fourth ink is the one". */
+		--os-placeholder-mix: 55%;
+		--os-placeholder: color-mix(in oklch, var(--os-text) var(--os-placeholder-mix), var(--os-panel2));
+		/* declared here too, so the sheet stands alone — an undefined var() invalidates the rule */
+		--os-accent-h: 0;
+		--os-tint-h: 0;
+		--os-good-h: 0;
+		--os-warn-h: 0;
+		--os-danger-h: 0;
+		/* multiplier on the tint chroma below (Tint strength, not Density). docs/design-system.md
+		 * "Tint and Accent". */
+		--os-tint-strength: 1;
+		/* inert default; head.ut/os-prefs.js stamp the real url() inline */
+		--os-login-bg-url: none;
+		/* scrim over a File photo, mixed from --os-bg-base so tint never leaks onto it */
+		--os-photo-dim: 74%;
+		--os-photo-scrim: color-mix(in srgb, var(--os-bg-base) var(--os-photo-dim), transparent);
+		/* tiled pattern axes; .2 is where a hairline reads as a drawing, not texture (.15 is swallowed) */
+		--os-pattern-url: none;
+		--os-pattern-size: 440px;
+		--os-pattern-strength: .2;
+		/* glass over a wallpaper (theme/17-glass.css): 100% is the solid default; the axes stamp
+		 * the real value inline together with the attribute that switches the glass on */
+		--os-card-opacity: 100%;
+		--os-bar-opacity: 100%;
+		/* the blur as a share of the material's own, 1 = as designed */
+		--os-blur: 1;
+		/* floor + two cos() terms, not flat chroma. docs/design-system.md "Tint and Accent". */
+		--os-tint-c: calc((.016 + .012 * max(0, cos((var(--os-tint-h) - 258) * 1deg))) * var(--os-tint-strength));
+		/* ---- openstrap — Frosted Slate & Emerald (DEFAULT), LIGHT ----
+		 * WCAG AA verified: text 14.46+, dim 7.98+, faint 5.77+, accent/good 4.84+,
+		 * warn 4.87+, danger 5.10+, white ink on all four fills 5.49/5.49/5.52/5.79. */
+		--os-bg-base: #edf1f6;
+		--os-panel-base: #ffffff;
+		--os-panel2-base: #f2f5f9;
+		--os-border-base: #d5dce6;
+		--os-text: #16202e;
+		--os-dim: #3a4a5e;
+		--os-faint: #4d5f75;
+		--os-accent-base: #087853;
+		--os-track: #e1e7f0;
+		--os-good-base: #087853;
+		--os-warn-base: #8f5f00;
+		--os-danger-base: #c22731;
+		--os-on-accent: #fff;
+		--os-on-good: #fff;
+		--os-on-warn: #fff;
+		--os-on-danger: #fff;
+	}
+	:root[data-darkmode="true"] {
+		--os-tint-c: calc((.011 + .016 * max(0, cos((var(--os-tint-h) - 258) * 1deg))
+			- .004 * max(0, cos((var(--os-tint-h) - 55) * 1deg))) * var(--os-tint-strength));
+		--os-placeholder-mix: 64%;
+		--os-accent-soft-mix: 16%;
+		/* ---- openstrap — Frosted Slate & Emerald (DEFAULT), DARK ----
+		 * Sampled from the Open-Box frosted glass design; WCAG AA verified:
+		 * text 8.62-12.68, dim 5.60-8.24, faint 4.72-6.41, accent 4.90-7.21,
+		 * good 5.01-7.37, warn 5.16-7.59, danger 4.68-5.73, on-* 8.65-9.35. */
+		--os-bg-base: #232b36;
+		--os-panel-base: #2e3847;
+		--os-panel2-base: #394557;
+		--os-border-base: #4d5c72;
+		--os-text: #edf2f7;
+		--os-dim: #b9c6d6;
+		--os-faint: #a3b7cc;
+		--os-accent-base: #1dd193;
+		--os-track: #3e4b5f;
+		--os-good-base: #22d397;
+		--os-warn-base: #ebb448;
+		--os-danger-base: #f79b9b;
+		--os-on-accent: #0b1f19;
+		--os-on-good: #0b1f19;
+		--os-on-warn: #1f1809;
+		--os-on-danger: #260f10;
+	}
+	/* relative colour is above the browser floor; below it the token is invalid at computed-value
+	 * time and fills paint transparent, so the palette stays. Versions: docs/css.md "The browser floor". */
+	@supports (color: oklch(from red l c 40)) {
+		:root[data-tint="hue"] { --os-bg: oklch(from var(--os-bg-base) l var(--os-tint-c) var(--os-tint-h)); }
+
+		/* hue mode rotates via oklch(from…); hex mode, and its ink, is stamped inline by the
+		 * appliers (inkFor() in os-axes.js) */
+		:root[data-accent="hue"] { --os-accent: oklch(from var(--os-accent-base) l c var(--os-accent-h)); }
+		:root[data-good="hue"]   { --os-good:   oklch(from var(--os-good-base)   l c var(--os-good-h)); }
+		:root[data-warn="hue"]   { --os-warn:   oklch(from var(--os-warn-base)   l c var(--os-warn-h)); }
+		:root[data-danger="hue"] { --os-danger: oklch(from var(--os-danger-base) l c var(--os-danger-h)); }
+	}
+
+	/* ---- hicontrast — deeper, more saturated (opt-in); docs/design-system.md "Palettes" ---- */
+	:root[data-palette="hicontrast"] {
+		/* LIGHT — accents DARKER than the default's on purpose: 5.22/5.35/5.93/5.80 vs its 5.08. */
+		--os-bg-base: #eef1f6;
+		--os-panel2-base: #f6f8fb;
+		--os-border-base: #e4e9f1;
+		--os-text: #101725;
+		--os-dim: #272f3d;
+		--os-faint: #2e3745;
+		--os-accent-base: #0b6fbd;
+		--os-track: #eaeef4;
+		--os-good-base: #0f7a52;
+		--os-warn-base: #8a5a00;
+		--os-danger-base: #c02b2b;
+	}
+	:root[data-palette="hicontrast"][data-darkmode="true"] {
+		/* DARK */
+		--os-bg-base: #0a0d13;
+		--os-panel-base: #111620;
+		--os-panel2-base: #161c28;
+		--os-border-base: #232b3a;
+		--os-text: #e8edf5;
+		--os-dim: #9ba6b8;
+		--os-faint: #8f9aad;
+		--os-accent-base: #3ba7ff;
+		--os-accent-soft-mix: 14%;
+		--os-track: #1b2230;
+		--os-good-base: #43e0a0;
+		--os-warn-base: #ffb454;
+		--os-danger-base: #ff6b6b;
+		/* dark ink: white on these neons fails (2.57 worst), #0a0d13 (=--os-bg-base) clears
+		 * (7.01 worst) */
+		--os-on-accent: #0a0d13;
+		--os-on-good: #0a0d13;
+		--os-on-warn: #0a0d13;
+		--os-on-danger: #0a0d13;
+	}
+
+	/* ---- bootstrap — luci-theme-bootstrap's own colours (opt-in). docs/design-system.md
+	 * "Palettes" ("bootstrap"). ---- */
+	:root[data-palette="bootstrap"] {
+		/* LIGHT — white ink on the fills below clears AA on all four: 5.81/5.54/5.40/5.70. */
+		--os-bg-base: #fff;
+		--os-panel2-base: #f5f5f5;
+		--os-border-base: #ccc;
+		--os-text: #232323;
+		--os-dim: #383838;
+		--os-faint: #424242;
+		/* --primary-color-medium; -high (#1976d2) measured 4.22:1 on --os-panel2 */
+		--os-accent-base: #1564c0;
+		--os-track: #eee;
+		--os-good-base: #007936;   /* --success-color-low */
+		--os-warn-base: #826706;   /* #efbd0b darkened; 1.61:1 as text is not a rounding error */
+		--os-danger-base: #d00000; /* --error-color-low */
+	}
+	:root[data-palette="bootstrap"][data-darkmode="true"] {
+		/* DARK */
+		--os-bg-base: #222;
+		--os-panel-base: #282828;
+		/* raised past bootstrap's own value: docs/design-system.md "Palettes" ("bootstrap") */
+		--os-panel2-base: #303030;
+		--os-border-base: #444;
+		--os-text: #bfbfbf;
+		/* --os-dim/--os-faint construction, not bootstrap's own — see the panel2 note above */
+		--os-dim: #a6a6a6;
+		--os-faint: #9a9a9a;
+		--os-accent-base: #53a4c2;
+		--os-track: #333;
+		--os-good-base: #1aaf7b;
+		--os-warn-base: #aa9968;
+		--os-danger-base: #dd807e;
+		/* dark ink: light fills, dark ink — matches bootstrap's own --on-*-color; #222 gives
+		 * 5.65 on all four */
+		--os-on-accent: #222;
+		--os-on-good: #222;
+		--os-on-warn: #222;
+		--os-on-danger: #222;
+	}
+	/* ---- 2020 — the OpenWrt 2020 theme's colourway (opt-in), split into a pair.
+	 * docs/design-system.md "Palettes" ("2020"). ---- */
+	:root[data-palette="2020"] {
+		/* LIGHT — white content, the CI cyan darkened until it can be read on it. */
+		--os-bg-base: #fff;
+		--os-panel2-base: #eef4f8;
+		--os-border-base: #c3d2dd;
+		/* navy-tinted neutrals rather than grey: the ink belongs to the same scheme as the accent */
+		--os-text: #10202b;
+		--os-dim: #2c4150;
+		--os-faint: #3d5566;
+		/* #00B5E2 held at hue, taken down until it reads: 5.89:1 on white against its own 2.09:1 */
+		--os-accent-base: #036c92;
+		--os-track: #e3ebf1;
+		--os-good-base: #276e2a;   /* #5CB85C darkened; 2.28:1 as text is not a rounding error */
+		--os-warn-base: #8a5a00;   /* #C80, same move */
+		--os-danger-base: #c1121f; /* #C11 is 5.25:1 already — the one that stays where it was */
+	}
+	:root[data-palette="2020"][data-darkmode="true"] {
+		/* DARK — 2020's own scheme: the navy is the canvas and the cyan is nearly untouched */
+		--os-bg-base: #002b49;
+		--os-panel-base: #0a3a58;
+		--os-panel2-base: #0e4362;
+		--os-border-base: #1d5a7d;
+		--os-text: #e6f1f7;
+		--os-dim: #b8cfdd;
+		--os-faint: #9dbccd;
+		/* the CI cyan, one step up so it clears AA on the lightest of the three surfaces too */
+		--os-accent-base: #35c6ea;
+		--os-track: #123c56;
+		--os-good-base: #74cc74;   /* #5CB85C lifted for the same reason */
+		--os-warn-base: #eab346;
+		--os-danger-base: #ff9d9d;
+		/* these fills are LIGHT, so the ink is the canvas navy itself */
+		--os-on-accent: #002b49;
+		--os-on-good: #002b49;
+		--os-on-warn: #002b49;
+		--os-on-danger: #002b49;
+	}
+	/* ---- forum — sampled from forum.openwrt.org's own getComputedStyle (opt-in).
+	 * docs/design-system.md "Palettes" ("forum"). ---- */
+	:root[data-palette="forum"] {
+		/* LIGHT — the forum's own page, exactly: white canvas, near-black ink. white on the
+		 * fills below: 5.19/5.14/5.17/5.17. */
+		--os-bg-base: #fff;
+		--os-panel2-base: #f0f0f0;
+		--os-border-base: #ddd;
+		--os-text: #222;
+		--os-dim: #3d3d3d;
+		--os-faint: #4a4a4a;
+		/* sampled #08c 3.89:1/4.49:1 (panel2 fails the 4.5:1 floor); held hue to 5.19:1/4.55:1 */
+		--os-accent-base: #0073ac;
+		--os-track: #eee;
+		/* sampled #090 3.78:1; #ffff4d (highlight, fills warn) 1.07:1 as text */
+		--os-good-base: #008000;
+		--os-warn-base: #717100;
+		--os-danger-base: #c63c1b;
+	}
+	:root[data-palette="forum"][data-darkmode="true"] {
+		/* DARK — the forum's own dark scheme: #222 canvas, #ddd ink, both exactly as sampled */
+		--os-bg-base: #222;
+		--os-panel-base: #262626;
+		--os-panel2-base: #2e2e2e;
+		--os-border-base: #3a3a3a;
+		--os-text: #ddd;
+		--os-dim: #a3a3a3;
+		--os-faint: #969696;
+		/* sampled #0f82af 3.66:1/3.12:1 on bg/panel2, under 4.5:1; held the hue to 5.86:1/5.00:1 */
+		--os-accent-base: #13a8e3;
+		--os-track: #333;
+		--os-good-base: #1fb65a;
+		--os-warn-base: #c99259;
+		--os-danger-base: #eb8066;
+		/* dark ink: these fills are light, and #222 (= --os-bg-base) gives 5.86/5.98/5.86/5.92 */
+		--os-on-accent: #222;
+		--os-on-good: #222;
+		--os-on-warn: #222;
+		--os-on-danger: #222;
+		/* overrides --os-bar-bg: forum's own masthead navy, measured live */
+		--os-bar-bg: #002b49;
+	}
+
+	/* ---- footstrap — GitHub Primer (opt-in palette preserving original Footstrap colours) ---- */
+	:root[data-palette="footstrap"] {
+		--os-bg-base: #f6f8fa;
+		--os-panel2-base: #f6f8fa;
+		--os-border-base: #d0d7de;
+		--os-text: #1f2328;
+		--os-dim: #33383d;
+		--os-faint: #3d4348;
+		--os-accent-base: #0969da;
+		--os-track: #eaeef2;
+		--os-good-base: #197c36;
+		--os-warn-base: #946300;
+		--os-danger-base: #cf222e;
+	}
+	:root[data-palette="footstrap"][data-darkmode="true"] {
+		--os-bg-base: #1c2128;
+		--os-panel-base: #22272e;
+		--os-panel2-base: #2d333b;
+		--os-border-base: #444c56;
+		--os-text: #adbac7;
+		--os-dim: #8f9cab;
+		--os-faint: #959ca5;
+		--os-accent-base: #569df5;
+		--os-track: #373e47;
+		--os-good-base: #5aad5d;
+		--os-warn-base: #c79128;
+		--os-danger-base: #ea7a74;
+		--os-on-accent: #10151c;
+		--os-on-good: #10151c;
+		--os-on-warn: #10151c;
+		--os-on-danger: #10151c;
+	}
+}

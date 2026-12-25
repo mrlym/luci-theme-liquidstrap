@@ -1,0 +1,107 @@
+@layer theme {
+	/* Pins inherited-only props on [data-os-chrome], closing what the fence cannot: inheritance
+	 * from html/body. ROOT-only selector and text-align: start (never left) are load-bearing —
+	 * third-party-apps.md, "Rule 7. The chrome is fenced off, in three places that must agree". */
+	:where([data-os-chrome]:not([data-os-chrome] *)) {
+		font-style: normal;
+		font-variant: normal;
+		letter-spacing: normal;
+		word-spacing: normal;
+		text-transform: none;
+		text-indent: 0;
+		text-align: start;
+		cursor: auto;
+	}
+
+	/* Brand/logo/wordmark/logout/indicators: one look for every layout — a layout file sets only
+	 * PLACEMENT (flex, order, rail collapse), never look. */
+
+	.os-brand {
+		display: flex; align-items: center; gap: var(--os-space-2-5);
+		color: var(--os-text); font-weight: var(--os-weight-bold);
+	}
+
+	.os-logo {
+		width: var(--os-btn-size); height: var(--os-btn-size); border-radius: var(--os-radius);
+		border: var(--os-hairline); /* glyph is baked-colour (header.ut), no currentColor use */
+		display: flex; align-items: center; justify-content: center;
+		flex: 0 0 auto;
+	}
+	.os-logo svg { width: 1.25rem; height: 1.25rem; }
+	.os-logo-ring { fill: #002b49; } /* flips with mode like the favicon SVG; cyan arcs stay baked */
+	:root[data-darkmode="true"] .os-logo-ring { fill: #e6f4fb; }
+
+	.os-wordmark { font-size: var(--os-type-lg); letter-spacing: -.01em; }
+
+	/* First tab stop — never display:none/visibility:hidden, that drops it from the tab order. */
+	.os-skip {
+		position: fixed; top: 8px; inset-inline-start: 8px; z-index: var(--os-z-dropdown);
+		padding: var(--os-space-2-5) var(--os-space-4); border-radius: var(--os-radius);
+		background: var(--os-accent); color: var(--os-on-accent);
+		font-weight: var(--os-weight-bold); font-size: var(--os-type); text-decoration: none;
+		box-shadow: var(--os-shadow-pop);
+	}
+	/* clip-path, not a -68px translate: the translate still bled ~16px of drop shadow into the
+	 * viewport (--os-shadow-pop is offset 12px/blur 34px); clip-path clips the shadow too. */
+	.os-skip:not(:focus), .os-sr {
+		clip-path: inset(50%);
+		width: 1px; height: 1px;
+		padding: 0; overflow: hidden; white-space: nowrap;
+	}
+	.os-skip:focus {
+		outline: 2px solid var(--os-panel); outline-offset: 2px;
+	}
+	/* Clipped, not display:none/visibility:hidden — both take the <h1> out of the a11y tree too. */
+	.os-sr { position: absolute; margin: -1px; }
+
+	/* tabindex="-1" on <main> makes Safari/Chrome move focus here rather than just scroll to it. */
+	#maincontent:focus { outline: none; }
+
+	/* box and base colour: 20-shell.css (shared with .os-themerow) */
+	.os-logout:hover { color: var(--os-danger); }
+
+	/* fitTabStrips (os-chrome.js) adds .os-dense1/2 when the horizontal menu row would wrap, and
+	 * strips them in the vertical sidebar — no media guard needed. */
+	.os-sidebar ul.nav.os-dense1 > li > a { padding: var(--os-space-1) var(--os-space-2); }
+	.os-sidebar ul.nav.os-dense2 > li > a { padding: var(--os-space-1) var(--os-space-1-5); }
+
+	/* One markup (`ul.nav > li > a`) for both layouts, so these three run once. */
+	ul.nav { position: relative; margin: 0; list-style: none; }
+	ul.nav > li { display: block; }
+	ul.nav a { line-height: 1.1875rem; text-decoration: none; }
+
+	/* No emitter here, stays styled under the coverage contract — conventions.md, "Coverage is a
+	 * contract". */
+	.dropdown-menu li { display: block; position: relative; }
+	ul.nav .dropdown-menu a, .dropdown-menu a { line-height: 1.125rem; } /* denser than ul.nav a above */
+
+	.os-sidebar ul.nav > li > a:hover,
+	.os-sidebar ul.nav ul a:hover,
+	.os-themerow:hover {
+		background: var(--os-panel2); color: var(--os-text);
+	}
+	.os-sidebar ul.nav > li > a.active,
+	.os-sidebar ul.nav ul a.active,
+	.os-themerow[aria-expanded="true"],
+	.os-modemenu li.active a {
+		background: var(--os-accent-soft); color: var(--os-accent);
+	}
+	/* Plate on the PAGE only; the open ANCESTOR keeps the ink alone — issue #37 (two identical
+	 * plates stacked on System -> System otherwise). chrome.md, "os-chrome.js". */
+	.os-sidebar ul.nav > li.active > a:not(.active) { color: var(--os-accent); }
+
+	/* --os-focus-ring-solo: none of these flips a border on focus, so the ring alone must clear
+	 * 3:1 — the tinted ring reads only 1.15-1.29:1 (two-ring contract, 02-tokens.css). */
+	.os-railtoggle:focus-visible,
+	.os-themerow:focus-visible,
+	.os-logout:focus-visible,
+	.os-sidebar ul.nav a:focus-visible {
+		outline: none;
+		box-shadow: var(--os-focus-ring-solo);
+	}
+
+	/* accent-color reaches a foreign app's native checkbox/radio/progress — the theme's own are
+	 * appearance:none and never see it. */
+	::selection { background: var(--os-accent); color: var(--os-on-accent); }
+	:root { caret-color: var(--os-accent); accent-color: var(--os-accent); }
+}
