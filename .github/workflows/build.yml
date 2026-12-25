@@ -135,14 +135,14 @@ jobs:
           make package/luci-theme-openstrap/compile FORCE=1 V=s
 
           mkdir -p "$SRC/dist"
-          find bin -name 'luci-theme-openstrap*' \( -name '*.ipk' -o -name '*.apk' \) -exec cp -v {} "$SRC/dist/" \;
+          find bin \( -name 'luci-theme-openstrap*' -o -name 'luci-i18n-openstrap*' \) \( -name '*.ipk' -o -name '*.apk' \) -exec cp -v {} "$SRC/dist/" \;
           ls -la "$SRC/dist/"
 
       - name: Upload package artifact (${{ matrix.branch }} ${{ matrix.fmt }})
         uses: actions/upload-artifact@v4
         with:
           name: luci-theme-openstrap-${{ matrix.branch }}-${{ matrix.fmt }}
-          path: dist/luci-theme-openstrap*
+          path: dist/luci-*openstrap*
 
   release:
     name: Publish GitHub Release

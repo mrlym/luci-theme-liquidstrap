@@ -29,11 +29,12 @@
 	@media (max-width: 1120px) { .pv-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	@media (max-width: 560px) {
 		.pv-grid-4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+		.pv-stat-card { padding: 12px; gap: 8px; }
+		.pv-stat-top { flex-direction: column; align-items: flex-start; gap: 2px; }
+		.pv-stat-val { font-size: 1.2rem; }
 		.pv-latency-card { padding: 10px 12px; gap: 8px; }
 		.pv-lat-bars { display: none; }
 		.pv-lat-meta { margin-left: auto; }
-		.pv-stat-card { padding: 12px; }
-		.pv-stat-val { font-size: 1.15rem; }
 	}
 	.pv-stat-card {
 		background: var(--os-glass-inset);
@@ -399,6 +400,47 @@
 						<button type="button" class="btn cbi-button cbi-button-reset">复位</button>
 						<button type="button" class="btn cbi-button cbi-button-save">保存</button>
 						<button type="button" class="btn cbi-button cbi-button-apply">保存并应用</button>
+					</div>
+				</section>
+
+				<!-- Open-Box Settings & Badges Showcase -->
+				<section class="cbi-section">
+					<div class="pv-section-head">
+						<div class="pv-section-title">
+							<span>OpenStrap 设置</span>
+							<span class="label success">运行中</span>
+							<span class="label notice">已生效</span>
+							<span class="label warning">警告</span>
+						</div>
+					</div>
+					<ul class="cbi-tabmenu" style="margin-bottom:14px;">
+						<li class="cbi-tab"><a href="#scheme">配色方案</a></li>
+						<li><a href="#interface">界面</a></li>
+						<li><a href="#background">背景</a></li>
+						<li><a href="#colours">颜色</a></li>
+					</ul>
+					<div class="cbi-value">
+						<label class="cbi-value-title">直连不进内核</label>
+						<div class="cbi-value-field">
+							<span class="cbi-checkbox"><input type="checkbox" checked></span>
+							<div class="cbi-value-description">开关与状态徽章遵循 Open-Box 的翡翠绿视觉规范，自动跟随系统语言切换中英文。</div>
+						</div>
+					</div>
+					<div class="cbi-value">
+						<label class="cbi-value-title">主题调色板</label>
+						<div class="cbi-value-field">
+							<select aria-label="调色板">
+								<option selected>OpenStrap (毛玻璃)</option>
+								<option>Footstrap</option>
+								<option>Hi-Contrast</option>
+							</select>
+						</div>
+					</div>
+					<div class="cbi-value">
+						<label class="cbi-value-title">自定义网段</label>
+						<div class="cbi-value-field">
+							<input type="text" value="192.168.1.1/24" aria-label="网段">
+						</div>
 					</div>
 				</section>
 			</div>

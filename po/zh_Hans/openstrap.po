@@ -3,6 +3,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: zh_Hans\n"
 
+#: OpenStrap chrome & navigation
 msgctxt "openstrap"
 msgid "Load"
 msgstr "负载"
@@ -20,10 +21,6 @@ msgid "Toggle theme"
 msgstr "切换明暗主题"
 
 msgctxt "openstrap"
-msgid "Theme"
-msgstr "主题"
-
-msgctxt "openstrap"
 msgid "Quick navigation"
 msgstr "快捷导航"
 
@@ -31,150 +28,415 @@ msgctxt "openstrap"
 msgid "More"
 msgstr "更多"
 
-msgctxt "openstrap"
-msgid "Colour scheme"
-msgstr "配色方案"
-
-msgctxt "openstrap"
-msgid "Mode"
-msgstr "模式"
-
-msgctxt "openstrap"
-msgid "Auto"
-msgstr "跟随系统"
-
-msgctxt "openstrap"
-msgid "Light"
-msgstr "浅色"
-
-msgctxt "openstrap"
-msgid "Dark"
-msgstr "深色"
-
-msgctxt "openstrap"
-msgid "Palette"
-msgstr "调色板"
-
+#: OpenStrap Appearance settings & search
 msgctxt "openstrap"
 msgid "Accent"
 msgstr "强调色"
 
 msgctxt "openstrap"
-msgid "Interface"
-msgstr "界面"
-
-msgctxt "openstrap"
-msgid "Layout"
-msgstr "布局"
-
-msgctxt "openstrap"
-msgid "Sidebar"
-msgstr "侧边栏"
-
-msgctxt "openstrap"
-msgid "Top"
-msgstr "顶部栏"
-
-msgctxt "openstrap"
-msgid "Submenus"
-msgstr "子菜单"
-
-msgctxt "openstrap"
-msgid "Keep open"
-msgstr "保持展开"
-
-msgctxt "openstrap"
-msgid "Auto-collapse"
-msgstr "自动折叠"
-
-msgctxt "openstrap"
-msgid "Open submenus"
-msgstr "展开方式"
-
-msgctxt "openstrap"
-msgid "On hover"
-msgstr "悬停展开"
-
-msgctxt "openstrap"
-msgid "On click"
-msgstr "点击展开"
-
-msgctxt "openstrap"
-msgid "Density"
-msgstr "紧凑度"
-
-msgctxt "openstrap"
-msgid "Compact"
-msgstr "紧凑"
-
-msgctxt "openstrap"
-msgid "Normal"
-msgstr "默认"
-
-msgctxt "openstrap"
-msgid "Large"
-msgstr "宽松"
-
-msgctxt "openstrap"
-msgid "Text size"
-msgstr "文字大小"
-
-msgctxt "openstrap"
-msgid "Content width"
-msgstr "内容宽度"
-
-msgctxt "openstrap"
-msgid "Rounding"
-msgstr "圆角"
-
-msgctxt "openstrap"
-msgid "Remove"
-msgstr "移除"
-
-msgctxt "openstrap"
-msgid "Choose image"
-msgstr "选择图片"
-
-msgctxt "openstrap"
-msgid "Choose SVG"
-msgstr "选择 SVG"
-
-msgctxt "openstrap"
-msgid "Pattern"
-msgstr "平铺纹理"
-
-msgctxt "openstrap"
-msgid "Scale"
-msgstr "缩放"
-
-msgctxt "openstrap"
-msgid "Strength"
-msgstr "强度"
-
-msgctxt "openstrap"
-msgid "Colours"
-msgstr "着色"
+msgid "Acrylic"
+msgstr "亚克力"
 
 msgctxt "openstrap"
 msgid "As in file"
 msgstr "保留原色"
 
 msgctxt "openstrap"
-msgid "File"
-msgstr "背景图片"
+msgid "Auto"
+msgstr "跟随系统"
+
+msgctxt "openstrap"
+msgid "Auto-collapse"
+msgstr "自动折叠"
+
+msgctxt "openstrap"
+msgid "Background"
+msgstr "背景"
+
+msgctxt "openstrap"
+msgid "Barely visible %s"
+msgstr "几乎不可见 %s"
+
+msgctxt "openstrap"
+msgid "Blur"
+msgstr "模糊度"
+
+msgctxt "openstrap"
+msgid "Borders"
+msgstr "边框"
+
+msgctxt "openstrap"
+msgid "Card opacity"
+msgstr "卡片不透明度"
+
+msgctxt "openstrap"
+msgid "Cards"
+msgstr "卡片"
+
+msgctxt "openstrap"
+msgid "Choose SVG"
+msgstr "选择 SVG"
+
+msgctxt "openstrap"
+msgid "Choose image"
+msgstr "选择图片"
+
+msgctxt "openstrap"
+msgid "Cleaned before upload: removed %d unsafe element(s) and %d external reference(s)."
+msgstr "上传前已清理：移除了 %d 个不安全元素和 %d 个外部引用。"
+
+msgctxt "openstrap"
+msgid "Colour scheme"
+msgstr "配色方案"
+
+msgctxt "openstrap"
+msgid "Colours"
+msgstr "颜色"
+
+msgctxt "openstrap"
+msgid "Colours the page so you can tell routers apart."
+msgstr "为页面底色着色，方便区分多台路由器。"
+
+msgctxt "openstrap"
+msgid "Compact"
+msgstr "紧凑"
+
+msgctxt "openstrap"
+msgid "Confirm reset"
+msgstr "确认重置"
+
+msgctxt "openstrap"
+msgid "Content width"
+msgstr "内容宽度"
+
+msgctxt "openstrap"
+msgid "Contrast %s:1 (WCAG AA wants %s:1 here)"
+msgstr "对比度 %s:1（WCAG AA 建议此处达到 %s:1）"
+
+msgctxt "openstrap"
+msgid "Controls"
+msgstr "控件"
+
+msgctxt "openstrap"
+msgid "Could not process the image."
+msgstr "无法处理该图片。"
+
+msgctxt "openstrap"
+msgid "Could not save to the router. Reload the page and try again."
+msgstr "无法保存到路由器，请刷新页面后重试。"
+
+msgctxt "openstrap"
+msgid "Danger"
+msgstr "危险"
+
+msgctxt "openstrap"
+msgid "Dark"
+msgstr "深色"
+
+msgctxt "openstrap"
+msgid "Density"
+msgstr "密度"
 
 msgctxt "openstrap"
 msgid "Dim"
 msgstr "遮罩浓度"
 
 msgctxt "openstrap"
-msgid "on a card"
-msgstr "在卡片上"
+msgid "File"
+msgstr "图片文件"
+
+msgctxt "openstrap"
+msgid "Flat"
+msgstr "纯平"
+
+msgctxt "openstrap"
+msgid "OpenStrap needs OpenWrt 24.10.3 or newer."
+msgstr "OpenStrap 需要 OpenWrt 24.10.3 或更新版本。"
+
+msgctxt "openstrap"
+msgid "OpenStrap theme settings apply at once and are stored permanently in this browser."
+msgstr "OpenStrap 主题设置会立即生效，并永久保存在当前浏览器中。"
+
+msgctxt "openstrap"
+msgid "Frosted"
+msgstr "毛玻璃"
+
+msgctxt "openstrap"
+msgid "Good"
+msgstr "正常"
+
+msgctxt "openstrap"
+msgid "Hard to read %s — large text only"
+msgstr "不易阅读 %s —— 仅适合大号文字"
+
+msgctxt "openstrap"
+msgid "Interface"
+msgstr "界面"
+
+msgctxt "openstrap"
+msgid "Keep open"
+msgstr "保持展开"
+
+msgctxt "openstrap"
+msgid "Large"
+msgstr "宽松"
+
+msgctxt "openstrap"
+msgid "Layout"
+msgstr "布局"
+
+msgctxt "openstrap"
+msgid "Light"
+msgstr "浅色"
+
+msgctxt "openstrap"
+msgid "Material"
+msgstr "材质"
+
+msgctxt "openstrap"
+msgid "Menu opacity"
+msgstr "菜单不透明度"
+
+msgctxt "openstrap"
+msgid "Mode"
+msgstr "模式"
+
+msgctxt "openstrap"
+msgid "No pages found"
+msgstr "未找到页面"
+
+msgctxt "openstrap"
+msgid "Normal"
+msgstr "默认"
+
+msgctxt "openstrap"
+msgid "Off"
+msgstr "关闭"
+
+msgctxt "openstrap"
+msgid "On click"
+msgstr "点击展开"
+
+msgctxt "openstrap"
+msgid "On hover"
+msgstr "悬停展开"
+
+msgctxt "openstrap"
+msgid "Open submenus"
+msgstr "子菜单展开方式"
+
+msgctxt "openstrap"
+msgid "Pages"
+msgstr "页面"
+
+msgctxt "openstrap"
+msgid "Palette"
+msgstr "调色板"
+
+msgctxt "openstrap"
+msgid "Pattern"
+msgstr "平铺纹理"
+
+msgctxt "openstrap"
+msgid "Please choose an SVG file."
+msgstr "请选择 SVG 文件。"
+
+msgctxt "openstrap"
+msgid "Please choose an image file."
+msgstr "请选择图片文件。"
+
+msgctxt "openstrap"
+msgid "Recently visited"
+msgstr "最近访问"
+
+msgctxt "openstrap"
+msgid "Remove"
+msgstr "移除"
+
+msgctxt "openstrap"
+msgid "Reset to built-in"
+msgstr "恢复内置默认"
+
+msgctxt "openstrap"
+msgid "Reset to built-in — go back to the look the theme ships with."
+msgstr "恢复内置默认 —— 还原为主题出厂自带的外观。"
+
+msgctxt "openstrap"
+msgid "Reset to router"
+msgstr "恢复路由器默认"
+
+msgctxt "openstrap"
+msgid "Reset to router — drop this browser's changes and follow the router."
+msgstr "恢复路由器默认 —— 清除当前浏览器修改，跟随路由器配置。"
+
+msgctxt "openstrap"
+msgid "Rounding"
+msgstr "圆角"
+
+msgctxt "openstrap"
+msgid "Save to router"
+msgstr "保存到路由器"
+
+msgctxt "openstrap"
+msgid "Save to router — store this look on the router. Browsers with a look of their own keep it."
+msgstr "保存到路由器 —— 将当前外观设为路由器默认；已单独自定义的浏览器保持不变。"
+
+msgctxt "openstrap"
+msgid "Saved to router"
+msgstr "已保存到路由器"
+
+msgctxt "openstrap"
+msgid "Saving"
+msgstr "保存与重置"
+
+msgctxt "openstrap"
+msgid "Scale"
+msgstr "缩放"
+
+msgctxt "openstrap"
+msgid "Search pages"
+msgstr "搜索页面"
+
+msgctxt "openstrap"
+msgid "Search pages…"
+msgstr "搜索页面…"
+
+msgctxt "openstrap"
+msgid "Sidebar"
+msgstr "侧边栏"
+
+msgctxt "openstrap"
+msgid "Sidebar and bar"
+msgstr "侧边栏与顶栏"
+
+msgctxt "openstrap"
+msgid "Start typing to find a page"
+msgstr "输入关键词以查找页面"
+
+msgctxt "openstrap"
+msgid "Strength"
+msgstr "强度"
+
+msgctxt "openstrap"
+msgid "Submenus"
+msgstr "子菜单"
+
+msgctxt "openstrap"
+msgid "Surfaces"
+msgstr "表面"
+
+msgctxt "openstrap"
+msgid "Text size"
+msgstr "文字大小"
+
+msgctxt "openstrap"
+msgid "That SVG had nothing left once the unsafe parts were removed."
+msgstr "移除不安全内容后，该 SVG 已无有效图形。"
+
+msgctxt "openstrap"
+msgid "That file could not be read."
+msgstr "无法读取该文件。"
+
+msgctxt "openstrap"
+msgid "That file is not a readable image."
+msgstr "该文件不是可读取的图片。"
+
+msgctxt "openstrap"
+msgid "That file is not an SVG image."
+msgstr "该文件不是有效的 SVG 图片。"
+
+msgctxt "openstrap"
+msgid "That file is too large."
+msgstr "文件过大。"
+
+msgctxt "openstrap"
+msgid "That image is too large."
+msgstr "图片过大。"
+
+msgctxt "openstrap"
+msgid "The router refused to delete the file (ubus status %d)."
+msgstr "路由器拒绝删除该文件（ubus 状态码 %d）。"
+
+msgctxt "openstrap"
+msgid "The system asks for less transparency (on Windows: Transparency effects), so the router's opacity is not used here. Set it in this browser to turn the glass on anyway."
+msgstr "系统已关闭透明效果（Windows 设置中的“透明效果”），因此忽略路由器端的不透明度设置。你仍可在此浏览器手动调整以开启毛玻璃效果。"
+
+msgctxt "openstrap"
+msgid "The system asks for more contrast, so surfaces stay solid."
+msgstr "系统要求高对比度，因此界面表面保持不透明。"
+
+msgctxt "openstrap"
+msgid "Theme"
+msgstr "主题"
+
+msgctxt "openstrap"
+msgid "This browser is not storing preferences (site data is blocked), so a change here lasts until you reload. Saving to the router still works and applies to every browser."
+msgstr "当前浏览器禁用了本地存储，这里的更改仅在刷新前有效；保存到路由器仍可生效并应用到所有浏览器。"
+
+msgctxt "openstrap"
+msgid "This theme is not translated on this router yet."
+msgstr "当前路由器尚未安装此主题的语言包。"
+
+msgctxt "openstrap"
+msgid "Tint"
+msgstr "底色色调"
+
+msgctxt "openstrap"
+msgid "Tint strength"
+msgstr "色调强度"
+
+msgctxt "openstrap"
+msgid "Too faint to read %s"
+msgstr "颜色过浅无法阅读 %s"
+
+msgctxt "openstrap"
+msgid "Top"
+msgstr "顶部栏"
+
+msgctxt "openstrap"
+msgid "Transparency"
+msgstr "透明度"
+
+msgctxt "openstrap"
+msgid "Upload failed."
+msgstr "上传失败。"
+
+msgctxt "openstrap"
+msgid "Uploading…"
+msgstr "正在上传…"
 
 msgctxt "openstrap"
 msgid "Use the palette's"
 msgstr "恢复调色板"
 
 msgctxt "openstrap"
+msgid "Wallpaper"
+msgstr "壁纸"
+
+msgctxt "openstrap"
+msgid "Warning"
+msgstr "警告"
+
+msgctxt "openstrap"
 msgid "Your own surface colours on the Colours tab override the palette."
-msgstr "您在「色彩」标签页自定义的表面颜色会覆盖当前调色板。"
+msgstr "你在「颜色」标签页自定义的表面颜色会覆盖当前调色板。"
+
+msgctxt "openstrap"
+msgid "in the sidebar"
+msgstr "在侧边栏中"
+
+msgctxt "openstrap"
+msgid "on a card"
+msgstr "在卡片上"
+
+msgctxt "openstrap"
+msgid "on a control"
+msgstr "在控件上"
+
+msgctxt "openstrap"
+msgid "on the canvas"
+msgstr "在画布上"
+
+msgctxt "openstrap"
+msgid "the uploaded file could not be removed either; it is still on the router."
+msgstr "已上传的文件也无法删除，仍保留在路由器上。"

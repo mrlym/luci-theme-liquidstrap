@@ -4,6 +4,9 @@
 'require os-fit as fit';
 'require os-prefs as prefs';
 'require os-menutree as tree';
+'require os-i18n as i18n';
+
+const _ = (m, c) => i18n.tr(m, c);
 
 /* The chrome around the content: the main menu, the mode menu, the section tabs, the rail toggle
  * and the measurements deciding how much room each gets. menu-openstrap.js calls wireMenu()

@@ -6,6 +6,9 @@
 'require os-router as router';
 'require os-assets as assets';
 'require os-version as ver';
+'require os-i18n as i18n';
+
+const _ = (m, c) => i18n.tr(m, c);
 
 /* System -> OpenStrap, dispatched by menu.d: the DOM that presents the axes. It owns no preference:
  * os-prefs.js and os-axes.js hold the axes and os-version.js the version string. The controls live in

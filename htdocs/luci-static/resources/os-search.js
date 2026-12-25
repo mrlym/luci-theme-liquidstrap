@@ -3,6 +3,9 @@
 'require os-menutree as tree';
 'require os-prefs as prefs';
 'require os-router as router';
+'require os-i18n as i18n';
+
+const _ = (m, c) => i18n.tr(m, c);
 
 /* Find a page by typing its name instead of knowing which section owns it: a loaded router carries
  * ~200 menu nodes across 11 sections. */

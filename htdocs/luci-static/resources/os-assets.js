@@ -3,6 +3,9 @@
 'require rpc';
 'require ui';
 'require os-axes as axes';
+'require os-i18n as i18n';
+
+const _ = (m, c) => i18n.tr(m, c);
 
 /* os-assets — putting a file on the router and taking it off again: the pattern and login-photo uploads,
  * the SVG sanitizer, the rollback. A module of its own: only the Appearance page needs these ~4 KB. */

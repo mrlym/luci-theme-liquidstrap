@@ -19,6 +19,24 @@
 	import { getuid, getspnam } from 'luci.core';
 
 	const boardinfo = ubus.call('system', 'board') ?? {};
+	const os_lang = lc(replace(`${dispatcher.lang ?? ''}`, '_', '-'));
+	const os_zh = (os_lang == 'zh-cn' || os_lang == 'zh-hans' || os_lang == 'zh' || index(os_lang, 'zh-hans') == 0);
+	const os_tr = (m) => {
+		let t = _(m, 'openstrap');
+		if (t != m) return t;
+		if (os_zh) {
+			const zh = {
+				'Load': '负载',
+				'Memory': '内存',
+				'Free': '空闲',
+				'Toggle theme': '切换明暗主题',
+				'Theme': '主题',
+				'Quick navigation': '快捷导航'
+			};
+			if (zh[m]) return zh[m];
+		}
+		return t;
+	};
 	/* The router's saved Appearance defaults (/etc/config/openstrap): head.ut stamps them before
 	   paint and the client's localStorage overrides every one. Absent = the built-in defaults.
 	   Handed over as the whole section: head.ut validates every key it reads, so no list of axes
@@ -136,15 +154,15 @@
 					</div>
 					<div class="os-sb-metrics">
 						<div class="os-sb-m">
-							<span>{{ _('Load', 'openstrap') }}</span>
+							<span>{{ os_tr('Load') }}</span>
 							<strong id="os-sb-load" class="is-good">--</strong>
 						</div>
 						<div class="os-sb-m">
-							<span>{{ _('Memory', 'openstrap') }}</span>
+							<span>{{ os_tr('Memory') }}</span>
 							<strong id="os-sb-mem">--</strong>
 						</div>
 						<div class="os-sb-m">
-							<span>{{ _('Free', 'openstrap') }}</span>
+							<span>{{ os_tr('Free') }}</span>
 							<strong id="os-sb-free" class="is-info">--</strong>
 						</div>
 					</div>
@@ -156,10 +174,10 @@
 				</div>
 
 				<div class="os-sb-actions">
-					<button type="button" class="os-mode-btn" id="os-mode-btn" title="{{ _('Toggle theme', 'openstrap') }}" aria-label="{{ _('Toggle theme', 'openstrap') }}">
+					<button type="button" class="os-mode-btn" id="os-mode-btn" title="{{ os_tr('Toggle theme') }}" aria-label="{{ os_tr('Toggle theme') }}">
 						<svg class="os-ico os-ico-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
 						<svg class="os-ico os-ico-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-						<span class="os-label">{{ _('Theme', 'openstrap') }}</span>
+						<span class="os-label">{{ os_tr('Theme') }}</span>
 					</button>
 					<button type="button" class="os-themerow" id="os-search-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="os-search-ov" title="{{ _('Search') }}" aria-label="{{ _('Search') }}">
 						<svg class="os-ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
@@ -177,7 +195,7 @@
 			{# Mobile floating bottom glass pill dock (populated by os-chrome.js) #}
 			<div class="os-dock-backdrop" id="os-dock-backdrop" data-os-chrome aria-hidden="true"></div>
 			<div class="os-dock-sheet" id="os-dock-sheet" data-os-chrome role="dialog" aria-label="{{ _('Menu') }}"></div>
-			<nav class="os-dock" id="os-dock" data-os-chrome aria-label="{{ _('Quick navigation', 'openstrap') }}"></nav>
+			<nav class="os-dock" id="os-dock" data-os-chrome aria-label="{{ os_tr('Quick navigation') }}"></nav>
 
 			<main class="os-main" id="maincontent" tabindex="-1">
 				<header class="os-topbar" data-os-chrome>

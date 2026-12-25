@@ -730,24 +730,92 @@
 		background: #ffffff;
 	}
 
-	/* Tab bars: translucent pill strip with glowing emerald active pill */
+	/* Tab bars: Open-Box calm frosted steel-blue pill for page-level tabs, emerald pill for nested segmented tabs */
 	.tabs,
 	.cbi-tabmenu {
 		border-radius: var(--os-radius-pill);
-		padding: var(--os-space-1-5);
+		padding: var(--os-space-1) var(--os-space-1-5);
 		gap: var(--os-space-1);
 	}
 	.tabs > li > a,
 	.cbi-tabmenu > li > a {
 		border-radius: var(--os-radius-pill);
-		padding: var(--os-space-1-5) var(--os-space-4);
+		border: 1px solid transparent;
+		padding: var(--os-space-1-5) var(--os-space-3-5);
+		transition: background var(--os-dur), border-color var(--os-dur), color var(--os-dur), box-shadow var(--os-dur);
 	}
 	.tabs > li.active > a,
 	.cbi-tabmenu > li.cbi-tab > a {
-		background: var(--os-accent);
-		color: var(--os-on-accent);
+		background: var(--os-nav-pill-bg);
+		border-color: var(--os-nav-pill-border);
+		box-shadow: var(--os-nav-pill-shadow);
+		color: var(--os-text);
 		font-weight: var(--os-weight-bold);
-		box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--os-accent) 50%, transparent);
+	}
+	:root[data-darkmode="true"] .tabs > li.active > a,
+	:root[data-darkmode="true"] .cbi-tabmenu > li.cbi-tab > a {
+		color: #ffffff;
+	}
+	.cbi-section .tabs > li.active > a,
+	.cbi-section .cbi-tabmenu:not(.mode):not(.map) > li.cbi-tab > a {
+		background: var(--os-accent);
+		border-color: transparent;
+		color: var(--os-on-accent);
+		box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--os-accent) 48%, transparent);
+	}
+
+	/* Soft-tinted Open-Box status badges (运行中 / 开启 / 已生效 / 正常) */
+	.label {
+		padding: 2px 10px;
+		border-radius: var(--os-radius-pill);
+		font-weight: var(--os-weight-bold);
+		font-size: var(--os-type-xs);
+		background: var(--os-glass-inset);
+		border: 1px solid var(--os-glass-border);
+		color: var(--os-dim);
+	}
+	.label.success {
+		background: color-mix(in srgb, var(--os-good) 14%, transparent);
+		border-color: color-mix(in srgb, var(--os-good) 32%, transparent);
+		color: var(--os-good);
+	}
+	.label.important,
+	.label.notice {
+		background: color-mix(in srgb, var(--os-accent) 14%, transparent);
+		border-color: color-mix(in srgb, var(--os-accent) 32%, transparent);
+		color: var(--os-accent);
+	}
+	.label.warning {
+		background: color-mix(in srgb, var(--os-warn) 15%, transparent);
+		border-color: color-mix(in srgb, var(--os-warn) 34%, transparent);
+		color: var(--os-warn);
+	}
+	.label.danger,
+	.label.error {
+		background: color-mix(in srgb, var(--os-danger) 14%, transparent);
+		border-color: color-mix(in srgb, var(--os-danger) 32%, transparent);
+		color: var(--os-danger);
+	}
+	.ifacebadge {
+		border-radius: var(--os-radius-pill);
+		background: var(--os-glass-inset);
+		border-color: var(--os-glass-border);
+		padding: 2px 10px;
+	}
+
+	/* Open-Box settings rows: crisp title ink + delicate divider */
+	.cbi-value {
+		border-bottom: 1px solid var(--os-row-line);
+		padding-block: var(--os-space-3);
+	}
+	.cbi-value-title {
+		color: var(--os-text);
+		font-weight: var(--os-weight);
+	}
+	.cbi-value-description {
+		color: var(--os-faint);
+		margin-top: var(--os-space-1);
+		line-height: 1.5;
 	}
 
 	/* Progress bars: glowing emerald track; place value above bar so long readings never clip */
@@ -780,27 +848,52 @@
 		transform: none;
 	}
 
-	/* Primary buttons & page actions */
+	/* Primary buttons & pill controls (matching Open-Box settings buttons) */
+	.cbi-button,
+	.btn {
+		border-radius: var(--os-radius-pill);
+	}
 	.cbi-button-action,
 	.cbi-button-action.important,
+	.cbi-button-positive,
 	.cbi-page-actions .cbi-button-apply,
 	.btn.primary,
+	.btn.success,
 	.os-login .cbi-page-actions .btn,
 	.os-login .cbi-page-actions input[type="submit"] {
-		box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--os-accent) 45%, transparent);
+		box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--os-accent) 42%, transparent);
 	}
 	.cbi-page-actions .cbi-button,
 	.cbi-page-actions .btn {
 		border-radius: var(--os-radius-pill);
 	}
 
-	/* Inputs & selects: frosted recessed fields */
+	/* Inputs & selects: Open-Box soft pill fields */
 	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
-	textarea,
 	select,
 	.cbi-select:not(select) {
 		background-color: var(--os-glass-inset);
 		border-color: var(--os-glass-border);
+		border-radius: var(--os-radius-pill);
+		padding-inline: var(--os-space-3-5);
+	}
+	select,
+	.cbi-select:not(select) {
+		padding-inline-end: var(--os-space-8);
+	}
+	textarea {
+		background-color: var(--os-glass-inset);
+		border-color: var(--os-glass-border);
+		border-radius: var(--os-radius-lg);
+	}
+
+	/* Open-Box airy tables */
+	.cbi-section .table .td,
+	.cbi-section .table .th {
+		border-bottom-color: var(--os-row-line);
+	}
+	.cbi-section .table:is([id], .os-dt) .tr:not(.table-titles):not(.placeholder):hover .td {
+		background: color-mix(in srgb, var(--os-text) 4%, transparent);
 	}
 
 	.cbi-section .table:is([id], .os-dt) .td {
