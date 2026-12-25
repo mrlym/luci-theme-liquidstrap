@@ -1,0 +1,166 @@
+name: Build OpenWrt Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: "Publish built packages as a GitHub Release"
+        required: false
+        type: boolean
+        default: false
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    name: Verify CSS, Build Pipeline & JSON
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build & verify CSS, token/class mangling, and stripping
+        run: |
+          set -eu
+          TMP=/tmp/os-pkg-verify
+          rm -rf "$TMP"
+          mkdir -p "$TMP/htdocs/luci-static/openstrap" "$TMP/htdocs/luci-static/resources" "$TMP/ucode" "$TMP/root"
+          cp -r htdocs/luci-static/openstrap/* "$TMP/htdocs/luci-static/openstrap/"
+          cp -r htdocs/luci-static/resources/* "$TMP/htdocs/luci-static/resources/"
+          cp -r ucode/* "$TMP/ucode/"
+          cp -r root/* "$TMP/root/"
+          ./build-css.sh "$TMP/htdocs/luci-static/openstrap/cascade.css"
+          ./mangle-tokens.sh "$TMP/htdocs/luci-static/openstrap/cascade.css" "$TMP/htdocs/luci-static/resources" "$TMP/ucode"
+          ./mangle-classes.sh "$TMP/htdocs/luci-static/openstrap/cascade.css" "$TMP/htdocs/luci-static/resources" "$TMP/ucode"
+          ./strip-build.sh templates "$TMP/ucode"
+          ./strip-build.sh shell "$TMP/root"
+          ./strip-build.sh assets "$TMP/htdocs/luci-static/openstrap"
+          mkdir -p dist
+          cp "$TMP/htdocs/luci-static/openstrap/cascade.css" dist/cascade.css
+          rm -rf "$TMP"
+
+      - name: Validate JSON metadata
+        run: |
+          python3 -c "
+          import json, pathlib
+          for p in pathlib.Path('.').rglob('*.json'):
+              json.loads(p.read_text(encoding='utf-8'))
+              print('JSON OK:', p)
+          "
+
+      - name: Upload built cascade.css
+        uses: actions/upload-artifact@v4
+        with:
+          name: openstrap-cascade-css
+          path: dist/cascade.css
+
+  build-package:
+    name: Build OpenWrt ${{ matrix.branch }} (${{ matrix.fmt }})
+    runs-on: ubuntu-latest
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - branch: "24.10"
+            fmt: ipk
+          - branch: "25.12"
+            fmt: apk
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install host prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            build-essential gawk gettext git libncurses5-dev libssl-dev \
+            python3 rsync unzip wget zstd file
+
+      - name: Download latest OpenWrt ${{ matrix.branch }} SDK (x86_64)
+        run: |
+          set -eu
+          BRANCH="${{ matrix.branch }}"
+          # Discover latest stable point release for the requested OpenWrt branch
+          REL=$(curl -fsSL https://downloads.openwrt.org/releases/ \
+            | grep -oE "href=\"${BRANCH}\.[0-9]+/\"" \
+            | sed 's/href="//;s#/\"##' \
+            | sort -V | tail -n1)
+          if [ -z "$REL" ]; then
+            echo "No release found for ${BRANCH}, falling back to ${BRANCH}-SNAPSHOT"
+            SDK_BASE="https://downloads.openwrt.org/releases/${BRANCH}-SNAPSHOT/targets/x86/64"
+          else
+            SDK_BASE="https://downloads.openwrt.org/releases/${REL}/targets/x86/64"
+          fi
+          echo "Using SDK base: $SDK_BASE"
+          SDK_FILE=$(curl -fsSL "${SDK_BASE}/sha256sums" \
+            | grep -oE 'openwrt-sdk-[^ ]+\.Linux-x86_64\.tar\.(zst|xz)' \
+            | head -n1)
+          echo "Downloading $SDK_FILE ..."
+          curl -fsSL -o "/tmp/${SDK_FILE}" "${SDK_BASE}/${SDK_FILE}"
+          EXPECTED=$(curl -fsSL "${SDK_BASE}/sha256sums" | grep -F " *${SDK_FILE}" | awk '{print $1}')
+          ACTUAL=$(sha256sum "/tmp/${SDK_FILE}" | awk '{print $1}')
+          test -n "$EXPECTED" && test "$EXPECTED" = "$ACTUAL"
+          mkdir -p /tmp/ow-sdk
+          tar -xf "/tmp/${SDK_FILE}" -C /tmp/ow-sdk --strip-components=1
+          rm -f "/tmp/${SDK_FILE}"
+
+      - name: Prepare LuCI feed & compile luci-theme-openstrap
+        run: |
+          set -eu
+          SRC="$PWD"
+          cd /tmp/ow-sdk
+          ./scripts/feeds update luci
+          ./scripts/feeds install -a -p luci >/dev/null 2>&1 || true
+
+          DEST="feeds/luci/themes/luci-theme-openstrap"
+          rm -rf "$DEST"
+          mkdir -p "$DEST"
+          cp -a "$SRC"/. "$DEST"/
+          rm -rf "$DEST/.git" "$DEST/.github" "$DEST/assets" "$DEST/docs" "$DEST/dist"
+          chmod -R u=rwX,go=rX "$DEST"
+
+          ./scripts/feeds update -i luci
+          ./scripts/feeds install luci-theme-openstrap
+
+          mkdir -p staging_dir/host
+          touch staging_dir/host/.prereq-build
+          make defconfig FORCE=1
+          make package/luci-theme-openstrap/compile FORCE=1 V=s
+
+          mkdir -p "$SRC/dist"
+          find bin -name 'luci-theme-openstrap*' \( -name '*.ipk' -o -name '*.apk' \) -exec cp -v {} "$SRC/dist/" \;
+          ls -la "$SRC/dist/"
+
+      - name: Upload package artifact (${{ matrix.branch }} ${{ matrix.fmt }})
+        uses: actions/upload-artifact@v4
+        with:
+          name: luci-theme-openstrap-${{ matrix.branch }}-${{ matrix.fmt }}
+          path: dist/luci-theme-openstrap*
+
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: build-package
+    if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.create_release == true
+    steps:
+      - name: Download all built packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          pattern: luci-theme-openstrap-*
+          merge-multiple: true
+
+      - name: Create/Update Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
+          name: OpenStrap ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
+          files: release-assets/*
+          generate_release_notes: true
