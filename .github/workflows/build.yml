@@ -116,7 +116,7 @@ jobs:
           set -eu
           SRC="$PWD"
           cd /tmp/ow-sdk
-          ./scripts/feeds update luci
+          ./scripts/feeds update base luci
           ./scripts/feeds install -a -p luci >/dev/null 2>&1 || true
 
           DEST="feeds/luci/themes/luci-theme-openstrap"
