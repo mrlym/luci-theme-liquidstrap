@@ -116,13 +116,21 @@
 			-webkit-backdrop-filter: blur(0.4px) saturate(1.2) !important;
 			transform: translateZ(0);
 		}
-		/* Pure OLED black (#000000) backing on active/selected items inside dark dropdowns */
+		/* Pure OLED black (#000000) backing + curved accent left rail on active/selected dropdown items */
 		:root[data-darkmode="true"] .cbi-dropdown[open] > ul.dropdown > li[selected],
 		:root[data-darkmode="true"] .os-sidebar ul.nav ul a.active,
 		:root[data-darkmode="true"] .dropdown-menu a.active {
 			background: #000000 !important;
 			color: var(--os-accent);
 			box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 1px 4px rgb(0 0 0 / .45);
+		}
+		:root[data-darkmode="true"] .cbi-dropdown:not([multiple])[open] > ul.dropdown > li[selected] {
+			box-shadow: var(--os-row-rail), inset 0 1px 0 rgb(255 255 255 / .16), 0 1px 4px rgb(0 0 0 / .45);
+		}
+		:root:not([data-darkmode="true"]) .cbi-dropdown:not([multiple])[open] > ul.dropdown > li[selected] {
+			background: var(--os-lg-pill-active);
+			color: var(--os-accent);
+			box-shadow: var(--os-row-rail);
 		}
 		:root[data-darkmode="true"] .cbi-dropdown[open] > ul.dropdown > li:hover:not([selected]),
 		:root[data-darkmode="true"] .cbi-dropdown[open] > ul.dropdown > li.focus:not([selected]),

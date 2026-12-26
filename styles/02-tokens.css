@@ -9,7 +9,7 @@
 		--os-focus-ring-solo: 0 0 0 2px var(--os-panel), 0 0 0 5px var(--os-accent);
 		--os-focus-ring-invalid: 0 0 0 3px var(--os-danger-fill);
 		/* opaque, not a tint (4.21:1 in dark) */
-		--os-row-rail: inset 2px 0 0 var(--os-accent);
+		--os-row-rail: inset 3px 0 0 var(--os-accent);
 
 		/* every separator is this one line, stated once rather than in 69 longhand declarations */
 		--os-hairline: 1px solid var(--os-border);
