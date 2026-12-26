@@ -125,19 +125,22 @@ jobs:
           rm -rf "$DEST/.git" "$DEST/.github" "$DEST/assets" "$DEST/docs" "$DEST/dist"
           chmod -R u=rwX,go=rX "$DEST"
 
-          ./scripts/feeds update -i luci
-          ./scripts/feeds install luci-theme-liquidstrap
-
-          mkdir -p staging_dir/host
-          touch staging_dir/host/.prereq-build
           VER="${GITHUB_REF_NAME#v}"
           case "$VER" in
             [0-9]*.[0-9]*) ;;
             *) VER="1.0.0" ;;
           esac
           echo "Building package version: $VER"
+          sed -i "s/^PKG_VERSION[?:]*=.*/PKG_VERSION:=${VER}/" "$DEST/Makefile"
+          sed -i "s/^PKG_SRC_VERSION[?:]*=.*/PKG_SRC_VERSION:=${VER}/" "$DEST/Makefile"
+
+          ./scripts/feeds update -i luci
+          ./scripts/feeds install luci-theme-liquidstrap
+
+          mkdir -p staging_dir/host
+          touch staging_dir/host/.prereq-build
           make defconfig FORCE=1
-          make package/luci-theme-liquidstrap/compile FORCE=1 PKG_VERSION="$VER" PKG_SRC_VERSION="$VER" V=s
+          make package/luci-theme-liquidstrap/compile FORCE=1 V=s
 
           mkdir -p "$SRC/dist"
           find bin \( -name 'luci-theme-liquidstrap*' -o -name 'luci-i18n-liquidstrap*' \) \( -name '*.ipk' -o -name '*.apk' \) -exec cp -v {} "$SRC/dist/" \;
