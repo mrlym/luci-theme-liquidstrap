@@ -102,9 +102,9 @@
 	 * (os-chrome.js) nudges one back inside near the inline-end edge, every bar state. */
 	.os-sidebar ul.nav ul {
 		display: none; list-style: none;
-		position: absolute; inset-inline: 0 auto; top: calc(100% + 8px); z-index: var(--os-z-flyout);
-		width: max-content; min-width: 200px; max-width: calc(100vw - 32px);
-		margin: 0; padding: var(--os-space-2);
+		position: absolute; inset-inline: -7px auto; top: calc(100% + 8px); z-index: var(--os-z-flyout);
+		width: max-content; min-width: 0; max-width: calc(100vw - 32px);
+		margin: 0; padding: 6px;
 		background: var(--os-panel);
 		border: var(--os-hairline);
 		border-radius: var(--os-radius-lg); box-shadow: var(--os-shadow-pop);
@@ -126,7 +126,7 @@
 	/* a submenu link is the same link in every layout, the accordion included. */
 	.os-sidebar ul.nav ul a {
 		display: block; padding: var(--os-space-2) var(--os-space-3); border-radius: var(--os-radius-sm);
-		color: var(--os-dim); font-size: var(--os-type); font-weight: var(--os-weight);
+		color: var(--os-dim); font-size: var(--os-type); font-weight: var(--os-weight); white-space: nowrap;
 	}
 
 	/* right cluster: the poll pill, then Search and Log out as square icon buttons.

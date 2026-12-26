@@ -374,9 +374,11 @@ function clampDropdown(li) {
 		 * sits at -130 px); both edges use the logical property. */
 		const rtl = window.getComputedStyle(menu).direction === 'rtl';
 		const over = rtl ? EDGE_GAP - r.left : r.right - (window.innerWidth - EDGE_GAP);
-		if (over > 0)
-			menu.style.insetInlineStart = -Math.min(over,
-				rtl ? window.innerWidth - EDGE_GAP - r.right : r.left - EDGE_GAP) + 'px';
+		if (over > 0) {
+			const base = parseFloat(window.getComputedStyle(menu).insetInlineStart) || 0;
+			menu.style.insetInlineStart = (base - Math.min(over,
+				rtl ? window.innerWidth - EDGE_GAP - r.right : r.left - EDGE_GAP)) + 'px';
+		}
 	});
 }
 function clearClamps() {
@@ -571,7 +573,7 @@ function closeDockSheet() {
 	if (sheet) sheet.classList.remove('open');
 	if (back) back.classList.remove('open');
 }
-function openDockSheet(title, groups) {
+function openDockSheet(title, groups, anchorEl) {
 	const sheet = document.getElementById('os-dock-sheet');
 	const back = document.getElementById('os-dock-backdrop');
 	if (!sheet || !back) return;
@@ -593,6 +595,15 @@ function openDockSheet(title, groups) {
 	});
 	sheet.classList.add('open');
 	back.classList.add('open');
+	if (anchorEl) {
+		const ar = anchorEl.getBoundingClientRect();
+		const sw = sheet.offsetWidth;
+		const vw = document.documentElement.clientWidth || window.innerWidth;
+		const cx = ar.left + ar.width / 2;
+		sheet.style.left = Math.max(14, Math.min(vw - sw - 14, Math.round(cx - sw / 2))) + 'px';
+	} else {
+		sheet.style.left = '14px';
+	}
 }
 function renderDock(root) {
 	const dock = document.getElementById('os-dock');
@@ -642,7 +653,7 @@ function renderDock(root) {
 						href: L.url(baseUrl, sec.name, k.name),
 						active: isAct && curSub === k.name
 					}))
-				}]);
+				}], btn);
 			});
 		}
 		dock.appendChild(btn);
@@ -676,7 +687,7 @@ function renderDock(root) {
 						}))
 						: [{ title: _(sec.title), href: L.url(baseUrl, sec.name), active: curSec === sec.name }]
 				};
-			}));
+			}), moreBtn);
 		});
 		dock.appendChild(moreBtn);
 	}
