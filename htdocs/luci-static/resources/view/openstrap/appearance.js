@@ -319,7 +319,7 @@ function build() {
 
 		group(_('Palette', 'openstrap'), (label) => selectCtl(axes.palette.current(), [
 			[ 'openstrap', 'Liquid Glass' ],
-			[ 'openbox', 'Open-Box' ],
+			[ 'openbox', 'Liquid Green' ],
 			[ 'footstrap', 'Footstrap (Primer)' ],
 			[ 'hicontrast', 'Hi-Contrast' ],
 			[ 'bootstrap', 'Bootstrap' ],

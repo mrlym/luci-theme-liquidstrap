@@ -43,7 +43,7 @@ msgstr "保留原色"
 
 msgctxt "openstrap"
 msgid "Auto"
-msgstr "跟随系统"
+msgstr "自动"
 
 msgctxt "openstrap"
 msgid "Auto-collapse"

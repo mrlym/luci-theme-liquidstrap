@@ -19,7 +19,7 @@ const ZH_CN = {
 	'Accent': '强调色',
 	'Acrylic': '亚克力',
 	'As in file': '保留原色',
-	'Auto': '跟随系统',
+	'Auto': '自动',
 	'Auto-collapse': '自动折叠',
 	'Background': '背景',
 	'Barely visible %s': '几乎不可见 %s',
