@@ -265,6 +265,21 @@
 			border: 1px solid var(--os-lg-rim);
 			box-shadow: var(--os-lg-shadow);
 		}
+		/* Restore footstrap's 3px semantic left accent stripe on alert banners & toasts
+		 * (e.g. "正在等待配置被应用..."), overriding the uniform 1px glass border above. */
+		:root:not([data-glass]) .alert-message:not(.btn) {
+			border-inline-start: 3px solid var(--os-accent);
+		}
+		:root:not([data-glass]) .alert-message.warning:not(.btn) {
+			border-inline-start-color: var(--os-warn);
+		}
+		:root:not([data-glass]) .alert-message.error:not(.btn),
+		:root:not([data-glass]) .alert-message.danger:not(.btn) {
+			border-inline-start-color: var(--os-danger);
+		}
+		:root:not([data-glass]) .alert-message.success:not(.btn) {
+			border-inline-start-color: var(--os-good);
+		}
 		/* Third-party LuCI service apps (Open-Box, OpenClash, Nikki, honk, PassWall, etc.):
 		 * keep the page canvas on pure OLED #000 / #f2f2f7, refine nested service cards with
 		 * obsidian glass rims, and harmonize standard success/running status badges with --os-good. */
