@@ -278,10 +278,50 @@
 			background-color: var(--os-good);
 		}
 		/* Harmonize hard-coded dark grey page backgrounds injected inside LuCI service pages */
-		:root[data-darkmode="true"]:not([data-wallpaper]):not([data-palette="openbox"]) #view > :is(div, section)[class*="openbox"],
-		:root[data-darkmode="true"]:not([data-wallpaper]):not([data-palette="openbox"]) #view > :is(div, section)[class*="open-box"] {
+		:root[data-darkmode="true"]:not([data-wallpaper="file"]):not([data-palette="openbox"]) #view > :is(div, section)[class*="openbox"],
+		:root[data-darkmode="true"]:not([data-wallpaper="file"]):not([data-palette="openbox"]) #view > :is(div, section)[class*="open-box"] {
 			background-color: transparent;
 		}
+		/* Adapt OpenClash (.oc) to OpenStrap's active palette. Layered !important beats
+		 * OpenClash's unlayered oc-common.css variables cleanly across dark/light & all palettes. */
+		:root[data-darkmode="true"] .oc,
+		:root:not([data-darkmode="true"]) .oc {
+			--bg-white: var(--os-panel) !important;
+			--bg-light: var(--os-panel2) !important;
+			--bg-gray: var(--os-track) !important;
+			--editor-bg: var(--os-panel) !important;
+			--hover-bg: var(--os-panel2) !important;
+			--text-primary: var(--os-text) !important;
+			--text-secondary: var(--os-dim) !important;
+			--text-title: var(--os-text) !important;
+			--border-color: var(--os-lg-rim) !important;
+			--border-light: var(--os-lg-rim) !important;
+			--primary-color: var(--os-accent) !important;
+			--info-color: var(--os-accent) !important;
+			--success-color: var(--os-good) !important;
+			--success-dark: var(--os-good) !important;
+			--error-color: var(--os-danger) !important;
+			--text-on-primary: var(--os-on-accent) !important;
+			--btn-primary-hover: var(--os-accent) !important;
+			--switch-off-bg: var(--os-track) !important;
+			--primary-a5: color-mix(in srgb, var(--os-accent) 5%, transparent) !important;
+			--primary-a10: color-mix(in srgb, var(--os-accent) 10%, transparent) !important;
+			--primary-a20: color-mix(in srgb, var(--os-accent) 20%, transparent) !important;
+			--primary-a30: color-mix(in srgb, var(--os-accent) 30%, transparent) !important;
+			--primary-a40: color-mix(in srgb, var(--os-accent) 40%, transparent) !important;
+			--primary-a50: color-mix(in srgb, var(--os-accent) 50%, transparent) !important;
+			--primary-a60: color-mix(in srgb, var(--os-accent) 60%, transparent) !important;
+			--success-a5: color-mix(in srgb, var(--os-good) 5%, transparent) !important;
+			--success-a10: color-mix(in srgb, var(--os-good) 10%, transparent) !important;
+			--success-a20: color-mix(in srgb, var(--os-good) 20%, transparent) !important;
+			--success-a50: color-mix(in srgb, var(--os-good) 50%, transparent) !important;
+			--announcement-end: color-mix(in srgb, var(--os-accent) 68%, #000) !important;
+			--radius-sm: var(--os-radius-sm) !important;
+			--radius-md: var(--os-radius) !important;
+			--radius-lg: var(--os-radius-lg) !important;
+			font-family: var(--os-font-sans) !important;
+		}
+		.oc .oc-txt-good { color: var(--os-good) !important; }
 		/* Lift any card holding an open .cbi-dropdown above following siblings so popovers never clip */
 		:is(.cbi-section, .panel):is(:hover, :focus-within) {
 			position: relative;

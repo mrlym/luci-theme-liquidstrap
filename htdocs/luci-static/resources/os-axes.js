@@ -328,7 +328,7 @@ function tokenOk(t) { return BG_TOKEN_RE.test(t); }
 
 /* The pattern and the login-bg photo are the same shape twice: a router-saved cache-bust token,
  * read back through prefs.sd(), that sets or clears one url() custom property. */
-function tokenAsset(sdKey, serve, prop) {
+function tokenAsset(sdKey, serve, prop, readyAttr) {
 	const current = () => {
 		const t = prefs.sd(sdKey);
 		return (typeof t === 'string' && BG_TOKEN_RE.test(t)) ? t : '';
@@ -336,8 +336,13 @@ function tokenAsset(sdKey, serve, prop) {
 	const url = (tok) => serve + '?v=' + tok;
 	const apply = (tok) => {
 		const root = document.documentElement;
-		if (tok) root.style.setProperty(prop, 'url("' + url(tok) + '")');
-		else root.style.removeProperty(prop);
+		if (tok) {
+			root.style.setProperty(prop, 'url("' + url(tok) + '")');
+			if (readyAttr) root.setAttribute(readyAttr, '');
+		} else {
+			root.style.removeProperty(prop);
+			if (readyAttr) root.removeAttribute(readyAttr);
+		}
 		prefs.setSD(sdKey, tok || '');
 	};
 	return { current, url, apply };
@@ -345,7 +350,7 @@ function tokenAsset(sdKey, serve, prop) {
 
 /* Not a /www symlink, unlike LOGIN_BG: an SVG served as a plain static file is a same-origin
  * document that runs script opened directly. */
-const PATTERN = tokenAsset('pattern', '/cgi-bin/luci-theme-openstrap-pattern', '--os-pattern-url');
+const PATTERN = tokenAsset('pattern', '/cgi-bin/luci-theme-openstrap-pattern', '--os-pattern-url', 'data-pattern-ready');
 
 /* Plain /www symlink, extension-less, so uhttpd serves it as octet-stream (the uci-default says why). */
 const LOGIN_BG = tokenAsset('login_bg', '/luci-static/openstrap/bg', '--os-login-bg-url');

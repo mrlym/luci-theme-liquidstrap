@@ -10,9 +10,9 @@
 	:root:is([data-wallpaper="pattern"], [data-wallpaper="file"]) .os-main { background-color: transparent; }
 	:root:is([data-wallpaper="pattern"], [data-wallpaper="file"]) footer.os-footer { background: transparent; }
 
-	/* --os-pattern-url is `none` until an upload exists (head.ut/os-prefs.js) — the axis picked
-	 * with no file is a bare canvas, not a broken tile. */
-	:root[data-wallpaper="pattern"] .os-pattern {
+	/* --os-pattern-url is `none` until an upload exists (head.ut/os-prefs.js) — require
+	 * [data-pattern-ready] so picking Pattern with no SVG never paints an unmasked 20% white veil. */
+	:root[data-wallpaper="pattern"][data-pattern-ready] .os-pattern {
 		display: block;
 		position: fixed;
 		inset: 0;
@@ -22,14 +22,14 @@
 	}
 	/* Theme ink (default): file's own colours discarded, only alpha used through the mask —
 	 * design-system.md, "The appearance axes". */
-	:root[data-wallpaper="pattern"]:not([data-pattern-ink="original"]) .os-pattern {
+	:root[data-wallpaper="pattern"][data-pattern-ready]:not([data-pattern-ink="original"]) .os-pattern {
 		background-color: var(--os-text);
 		mask-image: var(--os-pattern-url);
 		mask-repeat: repeat;
 		mask-size: var(--os-pattern-size) auto;
 	}
 	/* original: the file's own palette, plain tiled background, no mask. */
-	:root[data-wallpaper="pattern"][data-pattern-ink="original"] .os-pattern {
+	:root[data-wallpaper="pattern"][data-pattern-ready][data-pattern-ink="original"] .os-pattern {
 		background-image: var(--os-pattern-url);
 		background-repeat: repeat;
 		background-size: var(--os-pattern-size) auto;

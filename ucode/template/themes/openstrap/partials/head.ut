@@ -185,7 +185,10 @@
 					   that runs script opened directly (OpenWrt forum thread 251930); this path
 					   is the CGI handler that answers with CSP 'none' + sandbox instead — see
 					   the serve path of os-axes.js's PATTERN, which this string must keep matching. */
-					if (sd.pattern) prop('--os-pattern-url', 'url("/cgi-bin/luci-theme-openstrap-pattern?v=' + sd.pattern + '")');
+					if (sd.pattern) {
+						prop('--os-pattern-url', 'url("/cgi-bin/luci-theme-openstrap-pattern?v=' + sd.pattern + '")');
+						attr('pattern-ready', '');
+					}
 					num('pattern-size', 40, 1600, 440, '--os-pattern-size', 'px');
 					num('pattern-strength', 0, 100, 20, '--os-pattern-strength');
 					list('pattern-ink', [ 'original' ]);
