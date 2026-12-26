@@ -1016,6 +1016,52 @@ function wireMenu() {
 	});
 }
 
+/* Harmonize Open-Box's hardcoded running-green badge (#2e9e4f) with --os-good (blue in Liquid Glass).
+ * Only runs on body[data-page="admin-services-openbox"]; tags elements so palette switches stay live. */
+function isGreenRgb(str) {
+	const m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/.exec(str || '');
+	if (!m) return false;
+	const r = +m[1], g = +m[2], b = +m[3];
+	return g > 110 && g - r > 35 && g - b > 35;
+}
+function scanOpenBoxBadges() {
+	if (document.body.getAttribute('data-page') !== 'admin-services-openbox') return;
+	const view = document.getElementById('view');
+	if (!view) return;
+	view.querySelectorAll('span, div, i').forEach((el) => {
+		if (el.hasAttribute('data-os-badge-ok') || el.hasAttribute('data-os-dot-ok') || el.hasAttribute('data-os-before-ok')) return;
+		if (el.matches('button, .btn, .cbi-button, .cbi-section, .panel, .card, .cbi-map, .cbi-tabcontainer')) return;
+		if (el.querySelector('button, .btn, .cbi-button, .cbi-section, .panel, .card')) return;
+		const cs = window.getComputedStyle(el);
+		const bef = window.getComputedStyle(el, '::before');
+		if (bef && bef.content && bef.content !== 'none' && isGreenRgb(bef.backgroundColor)) {
+			el.setAttribute('data-os-before-ok', '');
+		}
+		if (!el.children.length && !el.textContent.trim() && isGreenRgb(cs.backgroundColor)) {
+			el.setAttribute('data-os-dot-ok', '');
+		} else if (
+			(parseFloat(cs.borderTopWidth) > 0 && isGreenRgb(cs.borderTopColor)) ||
+			(isGreenRgb(cs.color) && (!el.parentElement || !el.parentElement.closest('[data-os-badge-ok]')))
+		) {
+			el.setAttribute('data-os-badge-ok', '');
+		}
+	});
+}
+function wireOpenBoxCompat() {
+	let obs = null;
+	const attach = () => {
+		if (obs) { obs.disconnect(); obs = null; }
+		if (document.body.getAttribute('data-page') !== 'admin-services-openbox') return;
+		scanOpenBoxBadges();
+		const view = document.getElementById('view');
+		if (!view) return;
+		obs = new MutationObserver(() => scanOpenBoxBadges());
+		obs.observe(view, { childList: true, subtree: true, attributes: true, attributeFilter: [ 'class', 'style' ] });
+	};
+	attach();
+	new MutationObserver(attach).observe(document.body, { attributes: true, attributeFilter: [ 'data-page' ] });
+}
+
 /* The one call the theme's init() makes once the menu tree is loaded; the bar's fit joins os-fit
  * (re-run on every #view resize and mutation) before the first measure. */
 function start() {
@@ -1026,6 +1072,7 @@ function start() {
 	wireDock();
 	wireIndicatorCounts();
 	wireSidebarStats();
+	wireOpenBoxCompat();
 }
 
 return baseclass.extend({

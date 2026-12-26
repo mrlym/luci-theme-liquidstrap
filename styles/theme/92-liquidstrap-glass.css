@@ -282,15 +282,20 @@
 		:root[data-darkmode="true"]:not([data-wallpaper="file"]):not([data-palette="openbox"]) #view > :is(div, section)[class*="open-box"] {
 			background-color: transparent;
 		}
-		/* Open-Box LuCI page (admin-services-openbox): adapt running green badge/dot to --os-good */
+		/* Open-Box LuCI page (admin-services-openbox): adapt running green badge/dot (#2e9e4f, etc.) to --os-good */
+		body[data-page="admin-services-openbox"] [data-os-badge-ok],
 		body[data-page="admin-services-openbox"] :is(.label.success, .badge, .pill, span, div):not(button):not(.btn):not(.cbi-button):not(.cbi-section):not(.panel):not(.card):is([class*="ok"], [class*="run"], [class*="good"], [class*="green"], [class*="online"]),
-		body[data-page="admin-services-openbox"] :is(span, div):not(button):not(.btn):not(.cbi-button):not(.cbi-section):not(.panel):not(.card):is([style*="#22c55e"], [style*="#10b981"], [style*="#16a34a"], [style*="#4ade80"], [style*="#34d399"], [style*="#2ea043"], [style*="#3fb950"], [style*="#30d158"], [style*="#059669"], [style*="#15803d"], [style*="34, 197, 94"], [style*="34,197,94"], [style*="16, 185, 129"], [style*="16,185,129"], [style*="22, 163, 74"], [style*="22,163,74"], [style*="63, 185, 80"], [style*="63,185,80"], [style*="48, 209, 88"], [style*="48,209,88"], [style*="52, 211, 153"], [style*="52,211,153"]) {
+		body[data-page="admin-services-openbox"] :is(span, div):not(button):not(.btn):not(.cbi-button):not(.cbi-section):not(.panel):not(.card):is([style*="#2e9e4f" i], [style*="46, 158, 79"], [style*="46,158,79"], [style*="#22c55e" i], [style*="#10b981" i], [style*="#16a34a" i], [style*="#4ade80" i], [style*="#34d399" i], [style*="#2ea043" i], [style*="#3fb950" i], [style*="#30d158" i], [style*="#059669" i], [style*="#15803d" i], [style*="34, 197, 94"], [style*="34,197,94"], [style*="16, 185, 129"], [style*="16,185,129"], [style*="22, 163, 74"], [style*="22,163,74"], [style*="63, 185, 80"], [style*="63,185,80"], [style*="48, 209, 88"], [style*="48,209,88"], [style*="52, 211, 153"], [style*="52,211,153"]) {
 			color: var(--os-good) !important;
 			border-color: color-mix(in srgb, var(--os-good) 55%, transparent) !important;
 			background-color: var(--os-good-soft) !important;
 		}
+		body[data-page="admin-services-openbox"] [data-os-before-ok]::before {
+			background-color: var(--os-good) !important;
+		}
+		body[data-page="admin-services-openbox"] [data-os-dot-ok],
 		body[data-page="admin-services-openbox"] :is([class*="ok"], [class*="run"], [class*="good"], [class*="green"], [class*="online"]):not(.cbi-section):not(.panel):not(.card) :is(span:empty, [class*="dot"], i),
-		body[data-page="admin-services-openbox"] :is(span, i):empty:is([style*="#22c55e"], [style*="#10b981"], [style*="#16a34a"], [style*="#4ade80"], [style*="#34d399"], [style*="#30d158"], [style*="34, 197, 94"], [style*="16, 185, 129"], [style*="48, 209, 88"]) {
+		body[data-page="admin-services-openbox"] :is(span, i):empty:is([style*="#2e9e4f" i], [style*="46, 158, 79"], [style*="46,158,79"], [style*="#22c55e" i], [style*="#10b981" i], [style*="#16a34a" i], [style*="#4ade80" i], [style*="#34d399" i], [style*="#30d158" i], [style*="34, 197, 94"], [style*="16, 185, 129"], [style*="48, 209, 88"]) {
 			background-color: var(--os-good) !important;
 			border-color: transparent !important;
 		}

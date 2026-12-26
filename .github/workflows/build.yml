@@ -130,8 +130,14 @@ jobs:
 
           mkdir -p staging_dir/host
           touch staging_dir/host/.prereq-build
+          VER="${GITHUB_REF_NAME#v}"
+          case "$VER" in
+            [0-9]*.[0-9]*) ;;
+            *) VER="1.0.0" ;;
+          esac
+          echo "Building package version: $VER"
           make defconfig FORCE=1
-          make package/luci-theme-liquidstrap/compile FORCE=1 V=s
+          make package/luci-theme-liquidstrap/compile FORCE=1 PKG_VERSION="$VER" PKG_SRC_VERSION="$VER" V=s
 
           mkdir -p "$SRC/dist"
           find bin \( -name 'luci-theme-liquidstrap*' -o -name 'luci-i18n-liquidstrap*' \) \( -name '*.ipk' -o -name '*.apk' \) -exec cp -v {} "$SRC/dist/" \;
