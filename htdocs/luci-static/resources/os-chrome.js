@@ -701,10 +701,11 @@ function moveLens(key, container, target, lensSel, animate) {
 		lens.classList.remove('is-ready');
 		return;
 	}
-	const x = tRect.left - cRect.left + container.scrollLeft;
-	const y = tRect.top - cRect.top + container.scrollTop;
-	const w = tRect.width;
-	const h = tRect.height;
+	const useOffset = target.offsetParent === container;
+	const x = useOffset ? target.offsetLeft : (tRect.left - cRect.left + container.scrollLeft);
+	const y = useOffset ? target.offsetTop : (tRect.top - cRect.top + container.scrollTop);
+	const w = useOffset ? target.offsetWidth : tRect.width;
+	const h = useOffset ? target.offsetHeight : tRect.height;
 	const prev = _lensState[key];
 	const shouldMorph = animate && prev && (Math.abs(prev.x - x) > 2 || Math.abs(prev.y - y) > 2);
 

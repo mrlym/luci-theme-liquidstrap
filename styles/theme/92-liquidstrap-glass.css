@@ -723,35 +723,54 @@
 			}
 			:root:not([data-mobile-nav="top"]) .os-dock {
 				display: flex;
-				align-items: center;
-				justify-content: space-around;
-				gap: 4px;
+				align-items: stretch;
+				justify-content: space-between;
+				gap: 0;
 				position: fixed;
 				left: 50%;
 				bottom: max(14px, env(safe-area-inset-bottom));
 				transform: translateX(-50%);
 				z-index: var(--os-z-header);
-				width: min(calc(100% - 28px), 390px);
-				padding: 5px;
+				width: min(calc(100% - 36px), 372px);
+				padding: 4px;
 				border-radius: var(--os-radius-pill);
+				border: 0;
 				background-color: var(--os-lg-surface-elev);
 				background-image: var(--os-lg-sheen);
-				border: 1px solid var(--os-lg-rim);
 				box-shadow: var(--os-lg-shadow);
 				backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
 				-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+			}
+			:root[data-darkmode="true"]:not([data-mobile-nav="top"]) .os-dock {
+				background-color: rgba(30, 30, 32, 0.88);
+				background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 76%, rgba(255, 255, 255, 0.05) 100%);
+				box-shadow:
+					inset 0 1px 0 rgba(255, 255, 255, 0.24),
+					inset 0 -1px 0 rgba(255, 255, 255, 0.16),
+					inset 0 0 0 0.5px rgba(255, 255, 255, 0.08),
+					0 12px 32px rgba(0, 0, 0, 0.45);
+			}
+			:root:not([data-darkmode="true"]):not([data-mobile-nav="top"]) .os-dock {
+				background-color: rgba(255, 255, 255, 0.82);
+				background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 76%, rgba(255, 255, 255, 0.25) 100%);
+				box-shadow:
+					inset 0 1px 0 rgba(255, 255, 255, 0.90),
+					inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+					inset 0 0 0 0.5px rgba(0, 0, 0, 0.08),
+					0 10px 28px rgba(0, 0, 0, 0.14);
 			}
 			.os-dock-lens {
 				position: absolute;
 				top: 0;
 				left: 0;
 				z-index: 0;
+				box-sizing: border-box;
 				opacity: 0;
 				pointer-events: none;
 				border-radius: var(--os-radius-pill);
 				background: var(--os-lg-pill-active);
-				border: 1px solid var(--os-lg-rim);
-				box-shadow: inset 0 1px 0 var(--os-lg-rim-hi), 0 2px 10px -2px rgb(0 0 0 / .32);
+				border: 1px solid transparent;
+				box-shadow: none;
 				transition: transform 0.44s var(--os-lg-spring), width 0.44s var(--os-lg-spring), height 0.36s var(--os-lg-spring), opacity 0.22s ease, scale 0.34s var(--os-lg-spring), background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 				will-change: transform, width, scale;
 			}
@@ -759,7 +778,7 @@
 				opacity: 1;
 			}
 			.os-dock-lens.is-moving {
-				scale: 1.08 1.20;
+				scale: 1.08 1.14;
 				background: var(--os-lg-lens-bg);
 				border-color: rgb(255 255 255 / .68);
 				box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .78), inset 0 -1px 0 rgb(255 255 255 / .30), var(--os-lg-lens-glow);
@@ -771,14 +790,14 @@
 				z-index: 1;
 				flex: 1 1 0;
 				min-width: 44px;
-				min-height: 48px;
+				min-height: 54px;
 				display: flex;
 				flex-direction: column;
 				align-items: center;
 				justify-content: center;
-				gap: 2px;
-				padding: 5px 8px;
-				border: 1px solid transparent;
+				gap: 3px;
+				padding: 6px 4px 5px;
+				border: 0;
 				border-radius: var(--os-radius-pill);
 				background: transparent;
 				color: var(--os-text);
@@ -791,14 +810,14 @@
 				transition: background var(--os-dur), color 0.22s ease, box-shadow var(--os-dur), scale 0.22s var(--os-lg-spring);
 			}
 			.os-dock-item:active { scale: 0.92; }
-			.os-dock-item .os-ico { width: 21px; height: 21px; flex: 0 0 auto; transition: scale 0.28s var(--os-lg-spring); }
+			.os-dock-item .os-ico { width: 22px; height: 22px; flex: 0 0 auto; transition: scale 0.28s var(--os-lg-spring); }
 			.os-dock-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 			.os-dock-item.active {
 				background: var(--os-lg-pill-active);
-				border-color: var(--os-lg-rim);
+				border: 0;
 				color: var(--os-accent);
 				font-weight: 600;
-				box-shadow: inset 0 1px 0 var(--os-lg-rim), 0 1px 2px rgb(0 0 0 / .28);
+				box-shadow: none;
 			}
 			.os-dock-item.active .os-ico { scale: 1.06; }
 			.os-dock:has(.os-dock-lens.is-ready) .os-dock-item.active {
