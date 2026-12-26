@@ -16,7 +16,7 @@
 	let _sd = {};
 	for (let k, l in {
 		layout: [ 'sidebar', 'top' ], darkmode: [ 'auto', 'light', 'dark' ],
-		palette: [ 'openstrap', 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ], wallpaper: [ 'off', 'pattern', 'file' ],
+		palette: [ 'openstrap', 'openbox', 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ], wallpaper: [ 'off', 'pattern', 'file' ],
 		pattern_ink: [ 'theme', 'original' ], autocollapse: [ 'on', 'off' ], submenu_open: [ 'hover', 'click' ],
 		density: [ 'compact', 'normal', 'large' ], material: [ 'flat', 'frosted', 'acrylic' ]
 	})
@@ -174,7 +174,7 @@
 						prop(p, unit ? v + unit : v / 100);
 						return true;
 					};
-					list('palette', [ 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ]);
+					list('palette', [ 'openbox', 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ]);
 
 					/* Wallpaper: off | pattern (the uploaded SVG, tiled and recoloured) | file (the
 					   uploaded photo). The url() and the two pattern numbers are set BEFORE the
@@ -201,7 +201,7 @@
 					/* Text size: <html>'s font-size as a share of the browser's own (every rem token). */
 					num('text-size', 80, 150, 100, '--os-text-size', '%');
 					/* Rounding 0-20px (the control and chip radii derive from it). */
-					num('radius', 0, 20, 16, '--os-radius-base', 'px', 'rounding');
+					num('radius', 0, 20, 14, '--os-radius-base', 'px', 'rounding');
 					/* The five colour axes: Tint (page canvas), Accent and the three status colours. Each
 					   is off, a hue 1-360 rotating the palette colour, or #rrggbb replacing it; mirrors
 					   colorAxis()/normColor(). The property is set BEFORE the attribute that switches the
@@ -318,7 +318,7 @@
 			tag from the live body background. One tag, no `media` pair: a media-qualified tag would
 			win for a viewer whose OS is dark but who chose light HERE.
 		#}
-		<meta name="theme-color" content="#232b36">
+		<meta name="theme-color" content="#000000">
 		{#
 			The sheet link below is emitted only when the TOKEN says the sheet exists: set the option
 			after the file, never before. A preload is not in the stylesheet, so dropping the

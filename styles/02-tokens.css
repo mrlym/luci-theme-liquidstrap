@@ -47,11 +47,12 @@
 		/* direction flips by mode: light darkens, dark brightens (`filter` recolours the ink too) */
 		--os-hover-lift: brightness(.90);
 
-		/* four durations, no easing token. docs/design-system.md "Scales" ("Motion") */
+		/* four durations + Apple spring easing (apple-design-skill tokens.md) */
 		--os-dur: .15s;		/* a state change: colour, border, shadow, background, filter */
-		--os-dur-move: .2s;	/* something that moves or unfolds: transform, max-height */
+		--os-dur-move: .30s;	/* something that moves or unfolds: Apple 0.3–0.4s sheet curve */
 		--os-dur-fade: .25s;	/* a transient thing fading in or out: spinner, notification */
 		--os-dur-fill: .4s;	/* a progress bar growing to its value */
+		--os-ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
 		--os-content-max: 1280px;	/* content column cap */
 		/* <html>'s font-size, so every rem token: a share of the browser's own size. The Text size
 		 * axis writes it inline. */
@@ -74,47 +75,72 @@
 		/* logo box, .os-themerow controls, Log out and the poll pill share this size */
 		--os-btn-size: calc(2.125rem * var(--os-density-box));
 
-		/* one base (Appearance -> Rounding); four radii scale from it */
-		--os-radius-base: 16px;
-		--os-radius-xl: calc(var(--os-radius-base) + 4px);	/* outer glass panels (20 @16) */
-		--os-radius-lg: var(--os-radius-base);				/* cards, panels, modals, table frame, popovers (16 @16) */
-		--os-radius: calc(var(--os-radius-base) * 3 / 4);	/* controls: inputs, buttons, dropdowns, tabs (12 @16) */
-		--os-radius-sm: calc(var(--os-radius-base) * 5 / 8);	/* chips, code, small insets, rail toggle (10 @16) */
-		--os-radius-pill: 999px;					/* pills, toggles, badges, nav dock — always round */
+		/* one base (Appearance -> Rounding); concentric Apple radii: 22 / 14 / 10 / pill */
+		--os-radius-base: 14px;
+		--os-radius-xl: calc(var(--os-radius-base) + 8px);	/* grouped cards, panels, sheets (22 @14) */
+		--os-radius-lg: var(--os-radius-base);				/* controls, fields, buttons, modals (14 @14) */
+		--os-radius: var(--os-radius-base);					/* controls (14 @14) */
+		--os-radius-sm: max(6px, calc(var(--os-radius-base) - 4px));	/* chips, code, small insets (10 @14) */
+		--os-radius-pill: 999px;					/* pills, toggles, badges, floating dock — always round */
 
 		/* .cbi-section's own gutter; theme/45-misc.css reads it back to undo it (bleed to the card edge) */
 		--os-card-pad: calc(16px * var(--os-density-space));
 		/* vertical rhythm between cards: .cbi-section, tab groups, alerts, action bars */
 		--os-card-gap: calc(16px * var(--os-density-space));
 
-		--os-font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-		--os-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+		--os-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+		--os-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-		/* OpenStrap frosted glass & ambient shell tokens (calibrated against liandu2024/Open-Box) */
-		--os-info: #0284c7;
-		--os-nav-pill-bg: linear-gradient(180deg, rgba(162, 181, 206, 0.56), rgba(144, 166, 194, 0.44));
-		--os-nav-pill-border: rgba(120, 142, 172, 0.34);
-		--os-nav-pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 10px -4px rgba(15, 23, 42, 0.12);
+		/* iOS Liquid Glass tokens — calibrated from dickwu/apple-design-skill (tokens.md & liquid-glass.md)
+		 * Two-layer model: opaque/elevated content cards vs. translucent Liquid Glass floating chrome. */
+		--os-info: #007aff;
+		--os-accent-fill: #0071ec;		/* prominent button fill (white text >= 4.5:1) */
+		--os-red-fill: #de332a;			/* destructive button fill (white text >= 4.5:1) */
+		--os-switch-off: #e9e9eb;
+		--os-switch-on: #34c759;
+		--os-segment-track: rgba(118, 118, 128, 0.12);
+		--os-segment-selected: #ffffff;
+		--os-separator: rgba(60, 60, 67, 0.22);
+		--os-row-line: rgba(60, 60, 67, 0.14);
+		--os-fill-neutral: rgba(120, 120, 128, 0.12);
+		--os-fill-strong: rgba(120, 120, 128, 0.20);
+		--os-bg-elevated: #f2f2f7;
+
+		/* Liquid Glass (Regular variant: 24px blur, 180% saturation, specular edge highlight) */
 		--os-glass-blur: 24px;
-		--os-glass-sat: 155%;
-		--os-glass-surface: rgba(255, 255, 255, 0.84);
-		--os-glass-inset: rgba(244, 247, 251, 0.78);
-		--os-glass-border: rgba(15, 23, 42, 0.085);
-		--os-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.90);
-		--os-glass-shadow: 0 8px 28px -14px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.04);
-		--os-row-line: rgba(15, 23, 42, 0.065);
-		--os-bar-glass: rgba(255, 255, 255, 0.78);
-		--os-sidebar-glass: rgba(229, 234, 240, 0.86);
-		--os-dock-bg: rgba(255, 255, 255, 0.80);
-		--os-dock-border: rgba(15, 23, 42, 0.10);
-		--os-dock-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+		--os-glass-sat: 180%;
+		--os-glass-bg: rgba(255, 255, 255, 0.62);
+		--os-glass-bg-thick: rgba(247, 247, 250, 0.72);
+		--os-glass-border: rgba(255, 255, 255, 0.72);
+		--os-glass-highlight: rgba(255, 255, 255, 0.90);
+		--os-glass-shadow: inset 0 1px 0 var(--os-glass-highlight), inset 0 -0.5px 0 rgba(0, 0, 0, 0.05), 0 8px 32px -10px rgba(0, 0, 0, 0.12);
+
+		/* Content layer (Apple grouped surfaces — crisp, NOT blurred glass-on-glass) */
+		--os-glass-surface: #ffffff;
+		--os-glass-inset: rgba(120, 120, 128, 0.08);
+		--os-glass-edge: inset 0 0.5px 0 rgba(255, 255, 255, 0.8);
+		--os-card-border: rgba(60, 60, 67, 0.08);
+		--os-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 6px 20px -12px rgba(0, 0, 0, 0.08);
+
+		/* Nav active pill (subtle translucent glass capsule) */
+		--os-nav-pill-bg: rgba(120, 120, 128, 0.14);
+		--os-nav-pill-border: rgba(255, 255, 255, 0.65);
+		--os-nav-pill-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.8), 0 2px 8px -3px rgba(0, 0, 0, 0.08);
+
+		--os-bar-glass: var(--os-glass-bg);
+		--os-sidebar-glass: var(--os-glass-bg-thick);
+		--os-dock-bg: rgba(255, 255, 255, 0.66);
+		--os-dock-border: rgba(255, 255, 255, 0.82);
+		--os-dock-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -0.5px 0 rgba(0, 0, 0, 0.06), 0 10px 36px -8px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.05);
+
+		/* Soft luminous backdrop behind floating Liquid Glass so the material refracts gentle colour */
 		--os-ambient-bg:
-			radial-gradient(ellipse 58% 48% at 86% 6%, rgba(235, 118, 86, 0.30), rgba(235, 152, 118, 0.12) 45%, transparent 74%),
-			radial-gradient(ellipse 52% 46% at 14% 12%, rgba(98, 192, 186, 0.24), transparent 72%),
-			radial-gradient(ellipse 48% 46% at 8% 72%, rgba(164, 192, 224, 0.22), transparent 72%),
-			radial-gradient(ellipse 62% 42% at 72% 96%, rgba(226, 174, 146, 0.20), transparent 72%),
-			linear-gradient(155deg, #f3f6fa 0%, #eef2f6 52%, #f1f4f8 100%);
-		--os-dock-h: 4.75rem;
+			radial-gradient(ellipse 60% 45% at 88% 4%, rgba(10, 132, 255, 0.14), transparent 72%),
+			radial-gradient(ellipse 52% 42% at 8% 12%, rgba(52, 199, 89, 0.10), transparent 70%),
+			radial-gradient(ellipse 58% 42% at 14% 90%, rgba(175, 82, 222, 0.08), transparent 72%),
+			radial-gradient(ellipse 52% 40% at 88% 92%, rgba(255, 149, 0, 0.09), transparent 72%),
+			#f2f2f7;
+		--os-dock-h: 5.25rem;
 
 		/* three multipliers, one knob each for text/air/boxes */
 		--os-density-type: 1;
@@ -261,30 +287,53 @@
 	:root[data-darkmode="true"] {
 		/* palette colours are in 03-palettes.css; only mode-level tokens live here */
 		--os-disabled-opacity: .45;
-		/* dark fill is light, so brightening (not darkening) moves it away from page AND ink */
 		--os-hover-lift: brightness(1.12);
-		/* OpenStrap dark frosted glass tokens (calibrated against liandu2024/Open-Box dark theme) */
-		--os-info: #38bdf8;
-		--os-nav-pill-bg: linear-gradient(180deg, rgba(132, 148, 194, 0.46), rgba(96, 114, 158, 0.36));
-		--os-nav-pill-border: rgba(255, 255, 255, 0.22);
-		--os-nav-pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 16px -6px rgba(0, 0, 0, 0.38);
-		--os-glass-surface: rgba(42, 51, 65, 0.56);
-		--os-glass-inset: rgba(255, 255, 255, 0.055);
-		--os-glass-border: rgba(255, 255, 255, 0.125);
-		--os-glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.13);
-		--os-glass-shadow: 0 16px 38px -18px rgba(0, 0, 0, 0.52);
-		--os-row-line: rgba(255, 255, 255, 0.075);
-		--os-bar-glass: rgba(34, 42, 53, 0.68);
-		--os-sidebar-glass: rgba(32, 40, 51, 0.76);
-		--os-dock-bg: rgba(32, 40, 52, 0.74);
+
+		/* iOS Liquid Glass dark mode tokens (apple-design-skill tokens.md & liquid-glass.md) */
+		--os-info: #0a84ff;
+		--os-accent-fill: #0974df;		/* prominent button fill (white text >= 4.5:1) */
+		--os-red-fill: #d83b31;			/* destructive button fill (white text >= 4.5:1) */
+		--os-switch-off: #39393d;
+		--os-switch-on: #30d158;
+		--os-segment-track: rgba(118, 118, 128, 0.24);
+		--os-segment-selected: #636366;
+		--os-separator: rgba(84, 84, 88, 0.56);
+		--os-row-line: rgba(84, 84, 88, 0.38);
+		--os-fill-neutral: rgba(120, 120, 128, 0.24);
+		--os-fill-strong: rgba(120, 120, 128, 0.36);
+		--os-bg-elevated: #1c1c1e;
+
+		/* Liquid Glass (Regular dark: translucent charcoal refracting content beneath) */
+		--os-glass-bg: rgba(30, 30, 34, 0.58);
+		--os-glass-bg-thick: rgba(24, 24, 28, 0.68);
+		--os-glass-border: rgba(255, 255, 255, 0.14);
+		--os-glass-highlight: rgba(255, 255, 255, 0.20);
+		--os-glass-shadow: inset 0 1px 0 var(--os-glass-highlight), inset 0 -0.5px 0 rgba(255, 255, 255, 0.05), 0 14px 40px -12px rgba(0, 0, 0, 0.58);
+
+		/* Content layer (Apple OLED dark grouped surfaces — crisp, NOT blurred glass-on-glass) */
+		--os-glass-surface: rgba(28, 28, 30, 0.92);
+		--os-glass-inset: rgba(120, 120, 128, 0.18);
+		--os-glass-edge: inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+		--os-card-border: rgba(255, 255, 255, 0.08);
+		--os-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 10px 28px -16px rgba(0, 0, 0, 0.55);
+
+		--os-nav-pill-bg: rgba(120, 120, 128, 0.28);
+		--os-nav-pill-border: rgba(255, 255, 255, 0.18);
+		--os-nav-pill-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.22), 0 4px 12px -4px rgba(0, 0, 0, 0.38);
+
+		--os-bar-glass: var(--os-glass-bg);
+		--os-sidebar-glass: var(--os-glass-bg-thick);
+		--os-dock-bg: rgba(34, 34, 38, 0.62);
 		--os-dock-border: rgba(255, 255, 255, 0.18);
-		--os-dock-shadow: 0 18px 44px -10px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+		--os-dock-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -0.5px 0 rgba(255, 255, 255, 0.06), 0 18px 46px -10px rgba(0, 0, 0, 0.68), 0 2px 10px rgba(0, 0, 0, 0.36);
+
+		/* Subtle OLED dark luminous ambience behind floating Liquid Glass */
 		--os-ambient-bg:
-			radial-gradient(ellipse 58% 50% at 80% 6%, rgba(214, 118, 68, 0.36), rgba(168, 92, 62, 0.15) 42%, transparent 74%),
-			radial-gradient(ellipse 30% 44% at 96% 42%, rgba(204, 128, 84, 0.22), transparent 72%),
-			radial-gradient(ellipse 54% 52% at 14% 48%, rgba(92, 118, 168, 0.25), transparent 72%),
-			radial-gradient(ellipse 68% 44% at 50% 98%, rgba(20, 184, 134, 0.15), transparent 72%),
-			linear-gradient(155deg, #212934 0%, #26303d 48%, #202833 100%);
+			radial-gradient(ellipse 58% 46% at 86% 6%, rgba(10, 132, 255, 0.20), transparent 72%),
+			radial-gradient(ellipse 46% 42% at 10% 18%, rgba(48, 209, 88, 0.12), transparent 70%),
+			radial-gradient(ellipse 54% 44% at 16% 88%, rgba(109, 124, 255, 0.15), transparent 72%),
+			radial-gradient(ellipse 50% 42% at 88% 92%, rgba(255, 159, 10, 0.10), transparent 72%),
+			#000000;
 		color-scheme: dark;
 	}
 

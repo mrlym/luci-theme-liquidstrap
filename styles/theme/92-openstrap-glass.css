@@ -1,12 +1,19 @@
 @layer theme {
-	/* OPENSTRAP GLASSMORPHISM & AMBIENT DESIGN LAYER
-	 * Loaded at 92-* (after 20-shell, 25-progressbar, 30-tables, 40-tabs, 55-buttons,
-	 * 60-inputs, 90-responsive) so overrides apply cleanly by source order without hacks.
-	 * Implements the frosted slate glass aesthetic with warm/cool ambient aurora glow,
-	 * periwinkle pill navigation, emerald accents, sidebar telemetry dock, top utility bar,
-	 * and floating mobile bottom glass pill navigation dock. */
+	/* APPLE iOS LIQUID GLASS DESIGN LAYER
+	 * Distilled from dickwu/apple-design-skill (references/hig/liquid-glass.md, tokens.md,
+	 * assets/apple-style.css). Loaded at 92-* (after 20-shell, 25-progressbar, 30-tables,
+	 * 40-tabs, 55-buttons, 60-inputs, 90-responsive).
+	 *
+	 * Architecture — strictly TWO layers:
+	 *   1. Content layer  (.cbi-section, .panel, cards, lists, tables): crisp Apple grouped
+	 *      surfaces (#ffffff light / #1c1c1e dark), concentric 22/14/10 radii, 0.5px separators.
+	 *      NO Liquid Glass stacked on content containers.
+	 *   2. Functional layer (.os-sidebar, .os-topbar, .os-dock, .os-dock-sheet, .modal,
+	 *      .os-search-box, dropdown popovers): true Regular Liquid Glass — backdrop-filter
+	 *      blur(24px) saturate(180%), neutral translucent fill, 0.5px specular border, top-edge
+	 *      highlight, scroll edge fade, and opaque accessibility fallbacks. */
 
-	/* ---------- Ambient frosted background mesh ---------- */
+	/* ---------- Luminous backdrop layer (gives Liquid Glass rich ambient light to refract) ---------- */
 	.os-ambient {
 		position: fixed;
 		inset: 0;
@@ -25,54 +32,52 @@
 		:root:not([data-wallpaper]) footer.os-footer {
 			background: transparent;
 		}
-		:root:not([data-wallpaper]) .os-main {
-			background-color: transparent;
-		}
 		:root:not([data-wallpaper]) {
 			background-color: var(--os-bg);
+			-webkit-font-smoothing: antialiased;
+			text-rendering: optimizeLegibility;
 		}
 	}
 
-	/* ---------- Glassmorphism outer panels & cards ---------- */
+	/* ---------- Opt-in Open-Box palette ambient override ---------- */
+	:root[data-palette="openbox"] {
+		--os-ambient-bg:
+			radial-gradient(ellipse 58% 48% at 86% 6%, rgba(235, 118, 86, 0.28), transparent 74%),
+			radial-gradient(ellipse 52% 46% at 14% 12%, rgba(98, 192, 186, 0.22), transparent 72%),
+			#eef2f6;
+		--os-glass-surface: rgba(255, 255, 255, 0.84);
+		--os-sidebar-glass: rgba(229, 234, 240, 0.86);
+	}
+	:root[data-palette="openbox"][data-darkmode="true"] {
+		--os-ambient-bg:
+			radial-gradient(ellipse 58% 50% at 80% 6%, rgba(214, 118, 68, 0.34), transparent 74%),
+			radial-gradient(ellipse 54% 52% at 14% 48%, rgba(92, 118, 168, 0.24), transparent 72%),
+			radial-gradient(ellipse 68% 44% at 50% 98%, rgba(20, 184, 134, 0.14), transparent 72%),
+			#212934;
+		--os-glass-surface: rgba(42, 51, 65, 0.62);
+		--os-sidebar-glass: rgba(32, 40, 51, 0.76);
+	}
+
+	/* ---------- 1. CONTENT LAYER: Apple grouped elevated surfaces (NO glass blur stacking) ---------- */
 	@media screen {
 		:root:not([data-wallpaper]):not([data-palette]) .cbi-section,
 		:root:not([data-wallpaper]):not([data-palette]) .panel,
-		:root:not([data-wallpaper]):not([data-palette]) .os-login,
 		:root:not([data-wallpaper]):not([data-palette]) .cbi-map > h2,
 		:root:not([data-wallpaper]):not([data-palette]) #view > h2,
 		:root:not([data-wallpaper]):not([data-palette]) h2 + .cbi-map-descr,
-		:root:not([data-wallpaper]):not([data-palette]) .tabs,
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-tabmenu,
 		:root:not([data-wallpaper]):not([data-palette]) .alert-message:not(.btn) {
 			background-color: var(--os-glass-surface);
-			border-color: var(--os-glass-border);
-			box-shadow: var(--os-glass-edge), var(--os-glass-shadow);
-			backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
-			-webkit-backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
+			border: 0.5px solid var(--os-card-border);
+			box-shadow: var(--os-glass-edge), var(--os-card-shadow);
 		}
-
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section,
-		:root:not([data-wallpaper]):not([data-palette]) .os-login {
+		:root:not([data-wallpaper]):not([data-palette]) .cbi-section {
+			border-radius: var(--os-radius-xl);
+			padding: var(--os-space-5);
+		}
+		:root:not([data-wallpaper]):not([data-palette]) .cbi-map > h2,
+		:root:not([data-wallpaper]):not([data-palette]) #view > h2 {
 			border-radius: var(--os-radius-xl);
 		}
-
-		/* Nested elements inside a glass panel get a crisp recessed glass inset (no double blur) */
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .cbi-section,
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .panel,
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .tabs,
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .cbi-tabmenu:not(.mode):not(.map),
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .ifacebox,
-		:root:not([data-wallpaper]):not([data-palette]) .os-seg {
-			background-color: var(--os-glass-inset);
-			border-color: var(--os-glass-border);
-			box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-			backdrop-filter: none;
-			-webkit-backdrop-filter: none;
-		}
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .ifacebox {
-			border-radius: var(--os-radius-lg);
-		}
-
 		:root:not([data-wallpaper]):not([data-palette]) .cbi-map > h2:has(+ .cbi-map-descr),
 		:root:not([data-wallpaper]):not([data-palette]) #view > h2:has(+ .cbi-map-descr) {
 			border-radius: var(--os-radius-xl) var(--os-radius-xl) 0 0;
@@ -81,35 +86,57 @@
 		:root:not([data-wallpaper]):not([data-palette]) .cbi-map > h2 + .cbi-map-descr,
 		:root:not([data-wallpaper]):not([data-palette]) #view > h2 + .cbi-map-descr {
 			border-radius: 0 0 var(--os-radius-xl) var(--os-radius-xl);
-			box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.45);
 		}
 
-		:root:not([data-wallpaper]):not([data-palette]) .modal,
-		:root:not([data-wallpaper]):not([data-palette]) .os-search-box,
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-dropdown[open] > ul.dropdown {
-			background-color: color-mix(in srgb, var(--os-panel) 92%, transparent);
-			border-color: var(--os-glass-border);
-			box-shadow: var(--os-glass-edge), var(--os-shadow-pop);
-			backdrop-filter: blur(26px) saturate(150%);
-			-webkit-backdrop-filter: blur(26px) saturate(150%);
+		/* Nested items inside a grouped card use Apple neutral fill (--os-fill-neutral) */
+		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .cbi-section,
+		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .panel,
+		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .ifacebox {
+			background-color: var(--os-glass-inset);
+			border: 0.5px solid var(--os-card-border);
+			box-shadow: none;
+			border-radius: var(--os-radius-lg);
+		}
+
+		/* Open-Box opt-in palette keeps frosted glass on outer panels */
+		:root:not([data-wallpaper])[data-palette="openbox"] .cbi-section,
+		:root:not([data-wallpaper])[data-palette="openbox"] .panel,
+		:root:not([data-wallpaper])[data-palette="openbox"] .os-login {
+			background-color: var(--os-glass-surface);
+			backdrop-filter: blur(22px) saturate(145%);
+			-webkit-backdrop-filter: blur(22px) saturate(145%);
+			border-radius: 20px;
 		}
 	}
 
-	/* ---------- Frosted Sidebar & Top Bar Chrome ---------- */
+	/* ---------- 2. FUNCTIONAL LAYER: True Regular Liquid Glass ---------- */
 	@media screen {
-		:root:not([data-wallpaper]) .os-sidebar {
-			background-color: var(--os-bar-glass);
-			border-color: var(--os-glass-border);
-			backdrop-filter: blur(26px) saturate(150%);
-			-webkit-backdrop-filter: blur(26px) saturate(150%);
+		:root:not([data-wallpaper]) .os-sidebar,
+		:root:not([data-wallpaper]) .os-login,
+		:root:not([data-wallpaper]) .modal,
+		:root:not([data-wallpaper]) .os-search-box,
+		:root:not([data-wallpaper]) .cbi-dropdown[open] > ul.dropdown {
+			background-color: var(--os-glass-bg);
+			border: 0.5px solid var(--os-glass-border);
+			box-shadow: var(--os-glass-shadow);
+			backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
+			-webkit-backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
+		}
+		:root:not([data-wallpaper]) .os-login {
+			border-radius: 28px;
+		}
+		:root:not([data-wallpaper]) .modal,
+		:root:not([data-wallpaper]) .os-search-box {
+			border-radius: var(--os-radius-xl);
 		}
 	}
 
+	/* Brand logo container — preserves default Footstrap OpenWrt icon */
 	.os-logo {
 		width: var(--os-btn-size);
 		height: var(--os-btn-size);
-		border: 1px solid var(--os-glass-border);
-		background: var(--os-glass-inset);
+		border: 0.5px solid var(--os-card-border);
+		background: var(--os-fill-neutral);
 		border-radius: var(--os-radius-sm);
 		display: flex;
 		align-items: center;
@@ -122,11 +149,11 @@
 		display: block;
 	}
 	.os-wordmark {
-		letter-spacing: 0.02em;
+		letter-spacing: -0.015em;
 		font-weight: var(--os-weight-bold);
 	}
 
-	/* Desktop top utility bar inside .os-main (sidebar mode) */
+	/* ---------- Floating Liquid Glass Top Toolbar (Desktop >= 768px) ---------- */
 	.os-topbar {
 		display: none;
 	}
@@ -139,12 +166,15 @@
 			position: sticky;
 			top: 0;
 			z-index: var(--os-z-sticky);
-			min-height: 3.125rem;
-			padding: var(--os-space-2) var(--os-content-pad);
-			background: var(--os-bar-glass);
-			border-bottom: 1px solid var(--os-glass-border);
-			backdrop-filter: blur(22px) saturate(145%);
-			-webkit-backdrop-filter: blur(22px) saturate(145%);
+			min-height: 3.25rem;
+			margin: 12px var(--os-content-pad) 0;
+			padding: var(--os-space-2) var(--os-space-4);
+			border-radius: var(--os-radius-pill);
+			background: var(--os-glass-bg);
+			border: 0.5px solid var(--os-glass-border);
+			box-shadow: var(--os-glass-shadow);
+			backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
+			-webkit-backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
 		}
 	}
 	.os-topbar-left {
@@ -159,24 +189,25 @@
 		width: 7px;
 		height: 7px;
 		border-radius: 50%;
-		background: var(--os-accent);
-		box-shadow: 0 0 8px color-mix(in srgb, var(--os-accent) 65%, transparent);
+		background: var(--os-switch-on);
+		box-shadow: 0 0 8px color-mix(in srgb, var(--os-switch-on) 55%, transparent);
 		flex: 0 0 auto;
 	}
 	.os-topbar-title {
 		color: var(--os-text);
-		font-weight: var(--os-weight-bold);
+		font-weight: 600;
+		letter-spacing: -0.01em;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
 	.os-topbar-sep {
-		color: var(--os-glass-border);
+		color: var(--os-separator);
 		user-select: none;
 	}
 	.os-topbar-accent {
-		color: var(--os-accent);
-		font-weight: var(--os-weight);
+		color: var(--os-dim);
+		font-weight: 500;
 		white-space: nowrap;
 	}
 	.os-topbar-right {
@@ -185,31 +216,37 @@
 		gap: var(--os-space-2);
 		flex: 0 0 auto;
 	}
+	/* Monochrome pill on Liquid Glass (Apple HIG: keep brand color off secondary toolbar controls) */
 	.os-topbar-link {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--os-space-1-5);
-		padding: var(--os-space-1) var(--os-space-2-5);
+		padding: 5px 12px;
 		border-radius: var(--os-radius-pill);
 		font-size: var(--os-type-xs);
-		font-weight: var(--os-weight);
-		color: var(--os-accent);
+		font-weight: 600;
+		color: var(--os-text);
 		text-decoration: none;
-		border: 1px solid color-mix(in srgb, var(--os-accent) 26%, transparent);
-		background: color-mix(in srgb, var(--os-accent) 10%, transparent);
-		transition: background var(--os-dur), border-color var(--os-dur);
+		border: 0.5px solid var(--os-card-border);
+		background: var(--os-fill-neutral);
+		transition: background var(--os-dur), transform var(--os-dur) var(--os-ease-spring);
 	}
 	.os-topbar-link:hover {
-		background: color-mix(in srgb, var(--os-accent) 18%, transparent);
-		border-color: color-mix(in srgb, var(--os-accent) 44%, transparent);
+		background: var(--os-fill-strong);
 		text-decoration: none;
 	}
+	.os-topbar-link:active {
+		transform: scale(0.96);
+	}
 
-	/* ---------- Sidebar Pill Navigation (Desktop >= 768px) ---------- */
+	/* ---------- Desktop Floating Liquid Glass Sidebar (>= 768px) ---------- */
 	@media (min-width: 768px) {
 		:root[data-sb] .os-sidebar {
 			background-color: var(--os-sidebar-glass);
-			border-inline-end: 1px solid var(--os-glass-border);
+			border-inline-end: 0.5px solid var(--os-separator);
+			border-block: 0;
+			border-inline-start: 0;
+			box-shadow: none;
 			padding: var(--os-space-4) var(--os-space-3);
 		}
 		:root[data-sb] .os-brandrow {
@@ -217,78 +254,85 @@
 			padding-block: 0 var(--os-space-4);
 		}
 		:root[data-sb] .os-railtoggle {
-			border: 1px solid var(--os-glass-border);
-			background: rgba(255, 255, 255, 0.04);
-			border-radius: var(--os-radius-sm);
+			border: 0.5px solid var(--os-card-border);
+			background: var(--os-fill-neutral);
+			border-radius: var(--os-radius-pill);
 			color: var(--os-dim);
+			transition: background var(--os-dur), color var(--os-dur), transform var(--os-dur) var(--os-ease-spring);
 		}
 		:root[data-sb] .os-railtoggle:hover {
-			background: rgba(255, 255, 255, 0.10);
+			background: var(--os-fill-strong);
 			color: var(--os-text);
-			border-color: rgba(255, 255, 255, 0.22);
 		}
+		:root[data-sb] .os-railtoggle:active { transform: scale(0.94); }
 
+		/* Monochrome navigation items on Liquid Glass sidebar (Apple HIG Sidebars) */
 		:root[data-sb] .os-sidebar ul.nav > li > a {
+			min-height: 40px;
 			border-radius: var(--os-radius-pill);
-			border: 1px solid transparent;
-			padding: var(--os-space-2-5) var(--os-space-3-5);
+			border: 0.5px solid transparent;
+			padding: var(--os-space-2) var(--os-space-3-5);
+			color: var(--os-text);
+			font-weight: 500;
+			transition: background var(--os-dur), border-color var(--os-dur), color var(--os-dur), transform var(--os-dur) var(--os-ease-spring);
+		}
+		:root[data-sb] .os-sidebar ul.nav > li > a .os-ico {
 			color: var(--os-dim);
-			font-weight: var(--os-weight);
-			transition: background var(--os-dur), border-color var(--os-dur), color var(--os-dur), box-shadow var(--os-dur);
+			transition: color var(--os-dur);
 		}
 		:root[data-sb] .os-sidebar ul.nav > li > a:hover {
-			background: var(--os-glass-inset);
-			color: var(--os-text);
+			background: var(--os-fill-neutral);
 		}
-
-		/* Active frosted periwinkle glass pill (Open-Box signature) */
+		:root[data-sb] .os-sidebar ul.nav > li > a:active {
+			transform: scale(0.98);
+		}
+		/* Active selection: subtle elevated glass pill + Apple system blue icon/label */
 		:root[data-sb] .os-sidebar ul.nav > li > a.active,
 		:root[data-sb] .os-sidebar ul.nav > li.active > a:not(.active) {
 			background: var(--os-nav-pill-bg);
 			border-color: var(--os-nav-pill-border);
 			box-shadow: var(--os-nav-pill-shadow);
-			color: var(--os-text);
+			color: var(--os-accent);
+			font-weight: 600;
 		}
-		:root[data-darkmode="true"][data-sb] .os-sidebar ul.nav > li > a.active,
-		:root[data-darkmode="true"][data-sb] .os-sidebar ul.nav > li.active > a:not(.active) {
-			color: #ffffff;
+		:root[data-sb] .os-sidebar ul.nav > li > a.active .os-ico,
+		:root[data-sb] .os-sidebar ul.nav > li.active > a:not(.active) .os-ico {
+			color: var(--os-accent);
 		}
 		:root[data-sb] .os-sidebar ul.nav ul a {
-			border-radius: var(--os-radius-pill);
+			border-radius: var(--os-radius-sm);
 			padding: var(--os-space-1-5) var(--os-space-3);
-			font-weight: var(--os-weight);
+			font-weight: 400;
+			color: var(--os-dim);
 			transition: background var(--os-dur), color var(--os-dur);
 		}
 		:root[data-sb] .os-sidebar ul.nav ul a:hover {
-			background: var(--os-glass-inset);
+			background: var(--os-fill-neutral);
 			color: var(--os-text);
 		}
 		:root[data-sb] .os-sidebar ul.nav ul a.active {
-			background: color-mix(in srgb, var(--os-accent) 18%, transparent);
+			background: var(--os-accent-soft);
 			color: var(--os-accent);
-			font-weight: var(--os-weight-bold);
+			font-weight: 600;
 		}
 		:root[data-sb] .os-sidebar ul.nav > li.open > ul {
-			border-inline-start: 1px solid var(--os-glass-border);
+			border-inline-start: 0.5px solid var(--os-separator);
 			margin-inline-start: var(--os-space-6);
 		}
 	}
 
-	/* ---------- Sidebar Compact Telemetry Widget ---------- */
-	.os-sb-stats {
-		display: none;
-	}
+	/* ---------- Sidebar Compact Telemetry Card ---------- */
+	.os-sb-stats { display: none; }
 	@media (min-width: 768px) {
 		:root[data-sb]:not([data-rail]) .os-sb-stats {
 			display: flex;
 			flex-direction: column;
 			gap: var(--os-space-2);
 			margin: var(--os-space-2) 0 var(--os-space-2-5);
-			padding: var(--os-space-2-5) var(--os-space-3);
+			padding: var(--os-space-3);
 			border-radius: var(--os-radius-lg);
-			background: var(--os-glass-inset);
-			border: 1px solid var(--os-glass-border);
-			box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+			background: var(--os-fill-neutral);
+			border: 0.5px solid var(--os-card-border);
 			font-variant-numeric: tabular-nums;
 		}
 	}
@@ -298,23 +342,23 @@
 		justify-content: space-between;
 		gap: var(--os-space-2);
 		font-size: var(--os-type-xs);
-		font-weight: var(--os-weight-bold);
+		font-weight: 600;
 		color: var(--os-text);
 	}
 	.os-sb-badge {
 		display: inline-flex;
 		align-items: center;
 		gap: 5px;
-		color: var(--os-accent);
-		font-size: var(--os-type-2xs);
-		font-weight: var(--os-weight-bold);
+		color: var(--os-text);
+		font-size: var(--os-type-xs);
+		font-weight: 600;
 	}
 	.os-sb-badge::before {
 		content: "";
 		width: 6px;
 		height: 6px;
 		border-radius: 50%;
-		background: var(--os-accent);
+		background: var(--os-switch-on);
 	}
 	.os-sb-metrics {
 		display: grid;
@@ -329,46 +373,46 @@
 	}
 	.os-sb-m span {
 		font-size: var(--os-type-2xs);
-		color: var(--os-faint);
+		color: var(--os-dim);
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
 	.os-sb-m strong {
 		font-size: var(--os-type-xs);
-		font-weight: var(--os-weight-bold);
+		font-weight: 600;
 		color: var(--os-text);
 		white-space: nowrap;
 	}
-	.os-sb-m strong.is-good { color: var(--os-accent); }
+	.os-sb-m strong.is-good { color: var(--os-good); }
 	.os-sb-m strong.is-warn { color: var(--os-warn); }
-	.os-sb-m strong.is-info { color: var(--os-info); }
+	.os-sb-m strong.is-info { color: var(--os-accent); }
 	.os-sb-bar {
 		display: flex;
 		height: 5px;
 		border-radius: var(--os-radius-pill);
-		background: var(--os-track);
+		background: var(--os-fill-strong);
 		overflow: hidden;
 		gap: 1px;
 	}
 	.os-sb-bar-used {
-		background: var(--os-accent);
+		background: var(--os-switch-on);
 		height: 100%;
 		border-radius: var(--os-radius-pill) 0 0 var(--os-radius-pill);
-		transition: width var(--os-dur-fill);
+		transition: width var(--os-dur-fill) var(--os-ease-spring);
 	}
 	.os-sb-bar-buf {
 		background: var(--os-warn);
 		height: 100%;
-		transition: width var(--os-dur-fill);
+		transition: width var(--os-dur-fill) var(--os-ease-spring);
 	}
 	.os-sb-bar-cache {
 		background: var(--os-info);
 		height: 100%;
-		transition: width var(--os-dur-fill);
+		transition: width var(--os-dur-fill) var(--os-ease-spring);
 	}
 
-	/* Quick theme mode toggle + sidebar circular icon row */
+	/* Quick theme mode toggle & circular glass action buttons */
 	.os-mode-btn {
 		display: flex;
 		align-items: center;
@@ -377,25 +421,17 @@
 		width: var(--os-btn-size);
 		height: var(--os-btn-size);
 		padding: 0;
-		border: var(--os-hairline);
+		border: 0.5px solid var(--os-card-border);
 		border-radius: var(--os-radius-pill);
-		background: transparent;
-		color: var(--os-dim);
+		background: var(--os-fill-neutral);
+		color: var(--os-text);
 		cursor: pointer;
-		transition: background var(--os-dur), border-color var(--os-dur), color var(--os-dur);
+		transition: background var(--os-dur), transform var(--os-dur) var(--os-ease-spring), color var(--os-dur);
 	}
-	.os-mode-btn:hover {
-		background: var(--os-glass-inset);
-		border-color: var(--os-accent);
-		color: var(--os-accent);
-	}
-	.os-mode-btn .os-ico {
-		width: 1.0625rem;
-		height: 1.0625rem;
-	}
-	.os-mode-btn .os-label {
-		display: none;
-	}
+	.os-mode-btn:hover { background: var(--os-fill-strong); }
+	.os-mode-btn:active { transform: scale(0.94); }
+	.os-mode-btn .os-ico { width: 1.0625rem; height: 1.0625rem; }
+	.os-mode-btn .os-label { display: none; }
 	.os-ico-sun { display: none; }
 	:root[data-darkmode="true"] .os-ico-moon { display: none; }
 	:root[data-darkmode="true"] .os-ico-sun { display: block; }
@@ -420,39 +456,31 @@
 			padding: 0;
 			justify-content: center;
 			border-radius: var(--os-radius-pill);
-			border: 1px solid var(--os-glass-border);
-			background: var(--os-glass-inset);
-			color: var(--os-dim);
+			border: 0.5px solid var(--os-card-border);
+			background: var(--os-fill-neutral);
+			color: var(--os-text);
+			transition: background var(--os-dur), transform var(--os-dur) var(--os-ease-spring), color var(--os-dur);
+		}
+		:root[data-sb]:not([data-rail]) .os-sb-actions .os-themerow:hover,
+		:root[data-sb]:not([data-rail]) .os-sb-actions .os-mode-btn:hover {
+			background: var(--os-fill-strong);
+			color: var(--os-text);
+		}
+		:root[data-sb]:not([data-rail]) .os-sb-actions .os-logout:hover {
+			background: color-mix(in srgb, var(--os-danger) 16%, transparent);
+			color: var(--os-danger);
 		}
 		:root[data-sb]:not([data-rail]) .os-sb-actions .os-themerow .os-label,
 		:root[data-sb]:not([data-rail]) .os-sb-actions .os-mode-btn .os-label,
-		:root[data-sb]:not([data-rail]) .os-sb-actions .os-logout .os-label {
-			display: none;
-		}
+		:root[data-sb]:not([data-rail]) .os-sb-actions .os-logout .os-label { display: none; }
 		:root[data-sb][data-rail] .os-sb-actions {
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			gap: var(--os-space-1-5);
 		}
-		:root[data-sb][data-rail] .os-sb-actions .os-logout {
-			margin-inline-start: 0;
-		}
-		:root[data-sb][data-rail] .os-mode-btn {
-			border: 0;
-			background: transparent;
-		}
-		:root[data-sb] .os-sb-actions .os-themerow:hover,
-		:root[data-sb] .os-sb-actions .os-mode-btn:hover {
-			border-color: var(--os-accent);
-			color: var(--os-accent);
-			background: color-mix(in srgb, var(--os-accent) 12%, transparent);
-		}
-		:root[data-sb] .os-sb-actions .os-logout:hover {
-			border-color: var(--os-danger);
-			color: var(--os-danger);
-			background: color-mix(in srgb, var(--os-danger) 12%, transparent);
-		}
+		:root[data-sb][data-rail] .os-sb-actions .os-logout { margin-inline-start: 0; }
+		:root[data-sb][data-rail] .os-mode-btn { border: 0; background: transparent; }
 	}
 
 	/* Top layout (desktop) */
@@ -463,9 +491,7 @@
 		order: 2;
 		margin-inline-start: auto;
 	}
-	:root:not([data-sb]) .os-sidebar #indicators:not(:empty) ~ .os-sb-actions {
-		margin-inline-start: 0;
-	}
+	:root:not([data-sb]) .os-sidebar #indicators:not(:empty) ~ .os-sb-actions { margin-inline-start: 0; }
 	:root:not([data-sb]) .os-themerow,
 	:root:not([data-sb]) .os-logout,
 	:root:not([data-sb]) .os-mode-btn {
@@ -473,14 +499,12 @@
 		margin-inline-start: 0;
 	}
 
-	/* ---------- Mobile Layout & Floating Bottom Glass Pill Dock (<= 767px) ---------- */
+	/* ---------- Mobile Layout & iOS Floating Liquid Glass Tab Bar (<= 767px) ---------- */
 	.os-dock,
 	.os-dock-sheet,
-	.os-dock-backdrop {
-		display: none;
-	}
+	.os-dock-backdrop { display: none; }
+
 	@media (max-width: 767px) {
-		/* Always render compact horizontal top header on phones even before JS stamps data-narrow */
 		:root[data-sb] .os-shell,
 		.os-shell {
 			flex-direction: column;
@@ -499,10 +523,13 @@
 			align-items: center;
 			justify-content: space-between;
 			gap: var(--os-space-2);
-			padding: var(--os-space-2) var(--os-space-3-5);
-			background-color: var(--os-bar-glass);
+			padding: var(--os-space-2) var(--os-space-4);
+			background-color: var(--os-glass-bg);
 			border-inline-end: 0;
-			border-bottom: 1px solid var(--os-glass-border);
+			border-bottom: 0.5px solid var(--os-separator);
+			box-shadow: inset 0 1px 0 var(--os-glass-highlight);
+			backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
+			-webkit-backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
 			overflow: visible;
 		}
 		:root[data-sb] .os-brandrow,
@@ -524,9 +551,8 @@
 		.os-spacer,
 		.os-railtoggle,
 		.os-sb-stats,
-		.os-modemenu {
-			display: none;
-		}
+		.os-modemenu { display: none; }
+
 		:root[data-sb] .os-sb-actions,
 		.os-sb-actions {
 			display: flex;
@@ -544,20 +570,19 @@
 		.os-sb-actions .os-mode-btn,
 		.os-sb-actions .os-themerow,
 		.os-sb-actions .os-logout {
-			width: var(--os-btn-size);
-			height: var(--os-btn-size);
+			width: 36px;
+			height: 36px;
 			padding: 0;
 			justify-content: center;
 			margin-inline-start: 0;
 			border-radius: var(--os-radius-pill);
-			border: 1px solid var(--os-glass-border);
-			background: var(--os-glass-inset);
-			color: var(--os-dim);
+			border: 0.5px solid var(--os-card-border);
+			background: var(--os-fill-neutral);
+			color: var(--os-text);
 		}
 		:root[data-sb] .os-sb-actions .os-label,
-		.os-sb-actions .os-label {
-			display: none;
-		}
+		.os-sb-actions .os-label { display: none; }
+
 		:root[data-sb] .os-main,
 		.os-main {
 			height: auto;
@@ -565,52 +590,65 @@
 			padding-bottom: calc(var(--os-dock-h) + env(safe-area-inset-bottom));
 		}
 
-		/* Floating bottom glass pill navigation dock */
+		/* Scroll edge fade so scrolling content softens gently beneath the floating tab bar */
+		.os-dock::before {
+			content: "";
+			position: fixed;
+			left: 50%;
+			bottom: calc(-1 * max(14px, env(safe-area-inset-bottom)));
+			transform: translateX(-50%);
+			width: 100vw;
+			height: 92px;
+			z-index: -1;
+			pointer-events: none;
+			background: linear-gradient(to top, color-mix(in srgb, var(--os-bg) 52%, transparent) 0%, transparent 100%);
+		}
+
+		/* iOS 26 Floating Liquid Glass Capsule Tab Bar */
 		.os-dock {
 			display: flex;
 			align-items: center;
-			justify-content: space-between;
+			justify-content: space-around;
 			gap: 4px;
 			position: fixed;
 			left: 50%;
-			bottom: max(12px, env(safe-area-inset-bottom));
+			bottom: max(14px, env(safe-area-inset-bottom));
 			transform: translateX(-50%);
 			z-index: var(--os-z-header);
-			width: min(calc(100% - 24px), 420px);
-			padding: 6px;
-			border-radius: var(--os-radius-pill);
+			width: min(calc(100% - 28px), 390px);
+			padding: 5px;
+			border-radius: 32px;
 			background: var(--os-dock-bg);
-			border: 1px solid var(--os-dock-border);
+			border: 0.5px solid var(--os-dock-border);
 			box-shadow: var(--os-dock-shadow);
-			backdrop-filter: blur(28px) saturate(170%);
-			-webkit-backdrop-filter: blur(28px) saturate(170%);
+			backdrop-filter: blur(28px) saturate(190%);
+			-webkit-backdrop-filter: blur(28px) saturate(190%);
 		}
 		.os-dock-item {
 			flex: 1 1 0;
-			min-width: 0;
+			min-width: 44px;
+			min-height: 48px;
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-			gap: 3px;
-			padding: 8px 6px;
-			border: 1px solid transparent;
-			border-radius: var(--os-radius-pill);
+			gap: 2px;
+			padding: 6px 8px;
+			border: 0.5px solid transparent;
+			border-radius: 26px;
 			background: transparent;
 			color: var(--os-dim);
 			font-family: var(--os-font-sans);
-			font-size: 11px;
-			font-weight: var(--os-weight);
+			font-size: 10.5px;
+			font-weight: 500;
+			letter-spacing: 0.01em;
 			line-height: 1.1;
 			text-decoration: none;
 			cursor: pointer;
-			transition: background var(--os-dur), border-color var(--os-dur), color var(--os-dur), box-shadow var(--os-dur);
+			transition: background var(--os-dur) var(--os-ease-spring), color var(--os-dur), transform var(--os-dur) var(--os-ease-spring), box-shadow var(--os-dur);
 		}
-		.os-dock-item .os-ico {
-			width: 20px;
-			height: 20px;
-			flex: 0 0 auto;
-		}
+		.os-dock-item:active { transform: scale(0.92); }
+		.os-dock-item .os-ico { width: 22px; height: 22px; flex: 0 0 auto; }
 		.os-dock-item span {
 			max-width: 100%;
 			overflow: hidden;
@@ -625,11 +663,8 @@
 			background: var(--os-nav-pill-bg);
 			border-color: var(--os-nav-pill-border);
 			box-shadow: var(--os-nav-pill-shadow);
-			color: #ffffff;
-			font-weight: var(--os-weight-bold);
-		}
-		:root:not([data-darkmode="true"]) .os-dock-item.active {
-			color: var(--os-text);
+			color: var(--os-accent);
+			font-weight: 600;
 		}
 
 		.os-dock-backdrop.open {
@@ -637,37 +672,37 @@
 			position: fixed;
 			inset: 0;
 			z-index: calc(var(--os-z-header) - 2);
-			background: rgba(0, 0, 0, 0.28);
+			background: rgba(0, 0, 0, 0.24);
 		}
 		.os-dock-sheet.open {
 			display: flex;
 			flex-direction: column;
-			gap: 6px;
+			gap: 4px;
 			position: fixed;
 			left: 50%;
-			bottom: calc(max(12px, env(safe-area-inset-bottom)) + 72px);
+			bottom: calc(max(14px, env(safe-area-inset-bottom)) + 74px);
 			transform: translateX(-50%);
 			z-index: calc(var(--os-z-header) - 1);
-			width: min(calc(100% - 28px), 400px);
+			width: min(calc(100% - 28px), 390px);
 			max-height: min(62dvh, 460px);
 			overflow-y: auto;
 			padding: 12px;
-			border-radius: var(--os-radius-xl);
+			border-radius: 26px;
 			background: var(--os-dock-bg);
-			border: 1px solid var(--os-dock-border);
+			border: 0.5px solid var(--os-dock-border);
 			box-shadow: var(--os-dock-shadow);
-			backdrop-filter: blur(28px) saturate(165%);
-			-webkit-backdrop-filter: blur(28px) saturate(165%);
-			animation: os-fade var(--os-dur-move);
+			backdrop-filter: blur(28px) saturate(190%);
+			-webkit-backdrop-filter: blur(28px) saturate(190%);
+			animation: os-fade var(--os-dur-move) var(--os-ease-spring);
 		}
 		.os-dock-sheet-title {
-			padding: 4px 10px 6px;
+			padding: 4px 12px 8px;
 			font-size: var(--os-type-xs);
-			font-weight: var(--os-weight-bold);
-			letter-spacing: 0.08em;
+			font-weight: 600;
+			letter-spacing: 0.04em;
 			text-transform: uppercase;
-			color: var(--os-accent);
-			border-bottom: 1px solid var(--os-glass-border);
+			color: var(--os-dim);
+			border-bottom: 0.5px solid var(--os-separator);
 		}
 		.os-dock-sheet-group {
 			display: flex;
@@ -676,30 +711,29 @@
 			padding-top: 4px;
 		}
 		.os-dock-sheet-group-label {
-			padding: 6px 10px 2px;
+			padding: 6px 12px 2px;
 			font-size: 11px;
-			font-weight: var(--os-weight-bold);
-			color: var(--os-faint);
+			font-weight: 600;
+			color: var(--os-dim);
 		}
 		.os-dock-sheet a {
 			display: flex;
 			align-items: center;
-			padding: 10px 12px;
-			border-radius: var(--os-radius-pill);
+			min-height: 44px;
+			padding: 10px 14px;
+			border-radius: var(--os-radius-lg);
 			color: var(--os-text);
 			font-size: var(--os-type);
-			font-weight: var(--os-weight);
+			font-weight: 500;
 			text-decoration: none;
 			transition: background var(--os-dur), color var(--os-dur);
 		}
 		.os-dock-sheet a:hover,
-		.os-dock-sheet a:active {
-			background: var(--os-glass-inset);
-		}
+		.os-dock-sheet a:active { background: var(--os-fill-neutral); }
 		.os-dock-sheet a.active {
-			background: color-mix(in srgb, var(--os-accent) 20%, transparent);
+			background: var(--os-accent-soft);
 			color: var(--os-accent);
-			font-weight: var(--os-weight-bold);
+			font-weight: 600;
 		}
 
 		footer.os-footer {
@@ -708,137 +742,168 @@
 		}
 	}
 
-	/* ---------- Signature Controls ---------- */
+	/* ---------- Authentic iOS Controls (apple-design-skill apple-style.css) ---------- */
 
-	/* Toggle switches: crisp emerald pill track + large pure-white thumb (loaded AFTER 60-inputs.css!) */
+	/* iOS 51x31px Toggle Switch — System Green ON, pure white knob with dual shadow */
 	.cbi-checkbox > input[type="checkbox"] {
-		--os-sw-w: calc(2.75rem * var(--os-density-box));
-		--os-sw-h: calc(24px * var(--os-density-box));
-		--os-sw-knob: calc(1.125rem * var(--os-density-box));
-		--os-sw-pad: calc(2px * var(--os-density-box));
-		background: var(--os-track);
-		border-color: var(--os-glass-border);
-		box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.16);
+		--os-sw-w: 51px;
+		--os-sw-h: 31px;
+		--os-sw-knob: 27px;
+		--os-sw-pad: 2px;
+		--os-sw-travel: 20px;
+		width: 51px;
+		height: 31px;
+		border: 0;
+		border-radius: var(--os-radius-pill);
+		background: var(--os-switch-off);
+		box-shadow: none;
+		transition: background 0.25s ease-out;
 	}
 	.cbi-checkbox > input[type="checkbox"]::after {
-		background: rgba(255, 255, 255, 0.88);
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+		top: 2px;
+		inset-inline-start: 2px;
+		width: 27px;
+		height: 27px;
+		background: #ffffff;
+		box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.16);
+		transition: transform 0.28s var(--os-ease-spring);
 	}
 	.cbi-checkbox > input[type="checkbox"]:checked {
-		background: var(--os-accent);
+		background: var(--os-switch-on);
 		border-color: transparent;
-		box-shadow: 0 0 10px color-mix(in srgb, var(--os-accent) 35%, transparent);
+		box-shadow: none;
 	}
 	.cbi-checkbox > input[type="checkbox"]:checked::after {
 		background: #ffffff;
+		transform: translateX(20px);
+	}
+	:root[dir="rtl"] .cbi-checkbox > input[type="checkbox"]:checked::after {
+		transform: translateX(-20px);
 	}
 
-	/* Tab bars: Open-Box calm frosted steel-blue pill for page-level tabs, emerald pill for nested segmented tabs */
+	/* Tab Bars: Apple segmented capsule strip (neutral glass pill selection) */
 	.tabs,
 	.cbi-tabmenu {
 		border-radius: var(--os-radius-pill);
-		padding: var(--os-space-1) var(--os-space-1-5);
-		gap: var(--os-space-1);
+		padding: 3px;
+		gap: 2px;
+		background: var(--os-segment-track);
+		border: 0.5px solid var(--os-card-border);
 	}
 	.tabs > li > a,
 	.cbi-tabmenu > li > a {
 		border-radius: var(--os-radius-pill);
-		border: 1px solid transparent;
-		padding: var(--os-space-1-5) var(--os-space-3-5);
-		transition: background var(--os-dur), border-color var(--os-dur), color var(--os-dur), box-shadow var(--os-dur);
+		border: 0.5px solid transparent;
+		padding: 6px 14px;
+		color: var(--os-dim);
+		font-weight: 500;
+		transition: background var(--os-dur) var(--os-ease-spring), color var(--os-dur), box-shadow var(--os-dur);
 	}
 	.tabs > li.active > a,
 	.cbi-tabmenu > li.cbi-tab > a {
-		background: var(--os-nav-pill-bg);
+		background: var(--os-segment-selected);
 		border-color: var(--os-nav-pill-border);
-		box-shadow: var(--os-nav-pill-shadow);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 8px rgba(0, 0, 0, 0.06);
 		color: var(--os-text);
-		font-weight: var(--os-weight-bold);
+		font-weight: 600;
 	}
 	:root[data-darkmode="true"] .tabs > li.active > a,
 	:root[data-darkmode="true"] .cbi-tabmenu > li.cbi-tab > a {
 		color: #ffffff;
 	}
-	.cbi-section .tabs > li.active > a,
-	.cbi-section .cbi-tabmenu:not(.mode):not(.map) > li.cbi-tab > a {
-		background: var(--os-accent);
-		border-color: transparent;
-		color: var(--os-on-accent);
-		box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--os-accent) 48%, transparent);
+
+	/* Apple Segmented Control (.os-seg) — zero radio dots, tactile raised selection */
+	.os-seg {
+		border-radius: var(--os-radius-pill);
+		padding: 2px;
+		gap: 2px;
+		background: var(--os-segment-track);
+		border: 0.5px solid var(--os-card-border);
+	}
+	.os-seg span {
+		border-radius: var(--os-radius-pill);
+		padding: 5px 14px;
+		font-weight: 500;
+		color: var(--os-dim);
+	}
+	.os-seg input:checked + span {
+		background: var(--os-segment-selected);
+		color: var(--os-text);
+		font-weight: 600;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 8px rgba(0, 0, 0, 0.06);
+	}
+	:root[data-darkmode="true"] .os-seg input:checked + span {
+		color: #ffffff;
 	}
 
-	/* Soft-tinted Open-Box status badges (运行中 / 开启 / 已生效 / 正常) */
+	/* Soft-tinted status badges */
 	.label {
 		padding: 2px 10px;
 		border-radius: var(--os-radius-pill);
-		font-weight: var(--os-weight-bold);
+		font-weight: 600;
 		font-size: var(--os-type-xs);
-		background: var(--os-glass-inset);
-		border: 1px solid var(--os-glass-border);
+		background: var(--os-fill-neutral);
+		border: 0.5px solid var(--os-card-border);
 		color: var(--os-dim);
 	}
 	.label.success {
 		background: color-mix(in srgb, var(--os-good) 14%, transparent);
-		border-color: color-mix(in srgb, var(--os-good) 32%, transparent);
+		border-color: color-mix(in srgb, var(--os-good) 28%, transparent);
 		color: var(--os-good);
 	}
 	.label.important,
 	.label.notice {
 		background: color-mix(in srgb, var(--os-accent) 14%, transparent);
-		border-color: color-mix(in srgb, var(--os-accent) 32%, transparent);
+		border-color: color-mix(in srgb, var(--os-accent) 28%, transparent);
 		color: var(--os-accent);
 	}
 	.label.warning {
 		background: color-mix(in srgb, var(--os-warn) 15%, transparent);
-		border-color: color-mix(in srgb, var(--os-warn) 34%, transparent);
+		border-color: color-mix(in srgb, var(--os-warn) 30%, transparent);
 		color: var(--os-warn);
 	}
 	.label.danger,
 	.label.error {
 		background: color-mix(in srgb, var(--os-danger) 14%, transparent);
-		border-color: color-mix(in srgb, var(--os-danger) 32%, transparent);
+		border-color: color-mix(in srgb, var(--os-danger) 28%, transparent);
 		color: var(--os-danger);
 	}
 	.ifacebadge {
 		border-radius: var(--os-radius-pill);
-		background: var(--os-glass-inset);
-		border-color: var(--os-glass-border);
+		background: var(--os-fill-neutral);
+		border: 0.5px solid var(--os-card-border);
 		padding: 2px 10px;
 	}
 
-	/* Open-Box settings rows: crisp title ink + delicate divider */
+	/* Grouped settings rows: crisp 0.5px Apple separators */
 	.cbi-value {
-		border-bottom: 1px solid var(--os-row-line);
+		border-bottom: 0.5px solid var(--os-row-line);
 		padding-block: var(--os-space-3);
 	}
 	.cbi-value-title {
 		color: var(--os-text);
-		font-weight: var(--os-weight);
+		font-weight: 500;
 	}
 	.cbi-value-description {
-		color: var(--os-faint);
+		color: var(--os-dim);
 		margin-top: var(--os-space-1);
-		line-height: 1.5;
+		line-height: 1.45;
 	}
 
-	/* Progress bars: glowing emerald track; place value above bar so long readings never clip */
+	/* Progress bars: sleek rounded iOS track, value above bar (never clipped) */
 	.cbi-progressbar {
-		height: 8px;
-		background: var(--os-track);
+		height: 7px;
+		background: var(--os-fill-strong);
 		border-radius: var(--os-radius-pill);
 	}
 	.cbi-progressbar > div {
-		background: linear-gradient(90deg, color-mix(in srgb, var(--os-accent) 82%, #059669), var(--os-accent));
-		box-shadow: 0 0 10px color-mix(in srgb, var(--os-accent) 28%, transparent);
+		background: var(--os-accent);
+		border-radius: var(--os-radius-pill);
+		box-shadow: none;
+		transition: width var(--os-dur-fill) var(--os-ease-spring);
 	}
-	.cbi-progressbar[data-os-level="warn"] > div {
-		background: linear-gradient(90deg, color-mix(in srgb, var(--os-warn) 82%, #b45309), var(--os-warn));
-		box-shadow: 0 0 10px color-mix(in srgb, var(--os-warn) 28%, transparent);
-	}
-	.cbi-progressbar[data-os-level="danger"] > div {
-		background: linear-gradient(90deg, color-mix(in srgb, var(--os-danger) 82%, #dc2626), var(--os-danger));
-		box-shadow: 0 0 10px color-mix(in srgb, var(--os-danger) 28%, transparent);
-	}
+	.cbi-progressbar[data-os-level="warn"] > div { background: var(--os-warn); }
+	.cbi-progressbar[data-os-level="danger"] > div { background: var(--os-danger); }
 	.cbi-value-field > .cbi-progressbar {
 		width: 100%;
 		margin-inline-end: 0;
@@ -851,80 +916,87 @@
 		transform: none;
 	}
 
-	/* Primary buttons & pill controls (matching Open-Box settings buttons) */
+	/* Buttons: Apple rounded pills, accessible --os-accent-fill & --os-red-fill, tactile spring press */
 	.cbi-button,
 	.btn {
 		border-radius: var(--os-radius-pill);
+		transition: background var(--os-dur), transform var(--os-dur) var(--os-ease-spring), opacity var(--os-dur);
+	}
+	.cbi-button:active,
+	.btn:active {
+		transform: scale(0.97);
+		opacity: 0.88;
 	}
 	.cbi-button-action,
 	.cbi-button-action.important,
-	.cbi-button-positive,
 	.cbi-page-actions .cbi-button-apply,
 	.btn.primary,
-	.btn.success,
 	.os-login .cbi-page-actions .btn,
 	.os-login .cbi-page-actions input[type="submit"] {
-		box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--os-accent) 42%, transparent);
+		background: var(--os-accent-fill);
+		color: #ffffff;
+		border-color: transparent;
+		box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--os-accent-fill) 45%, transparent);
 	}
-	.cbi-page-actions .cbi-button,
-	.cbi-page-actions .btn {
-		border-radius: var(--os-radius-pill);
+	.cbi-button-negative,
+	.cbi-button-negative.important,
+	.cbi-button-remove,
+	.btn.danger,
+	.btn.error {
+		background: var(--os-red-fill);
+		color: #ffffff;
+		border-color: transparent;
+	}
+	.cbi-button-positive,
+	.btn.success {
+		background: var(--os-switch-on);
+		color: #00210b;
+		border-color: transparent;
+	}
+	.cbi-page-actions .cbi-button-save {
+		background: var(--os-fill-neutral);
+		border: 0.5px solid var(--os-card-border);
+		color: var(--os-accent);
+	}
+	.cbi-page-actions .cbi-button-reset {
+		background: color-mix(in srgb, var(--os-danger) 12%, transparent);
+		border: 0.5px solid color-mix(in srgb, var(--os-danger) 28%, transparent);
+		color: var(--os-danger);
 	}
 
-	/* Inputs & selects: Open-Box soft pill fields */
+	/* Inputs & selects: borderless Apple fill-2 style (concentric 14px / pill) */
 	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
 	select,
 	.cbi-select:not(select) {
-		background-color: var(--os-glass-inset);
-		border-color: var(--os-glass-border);
-		border-radius: var(--os-radius-pill);
+		background-color: var(--os-fill-neutral);
+		border: 0.5px solid var(--os-card-border);
+		border-radius: var(--os-radius-lg);
 		padding-inline: var(--os-space-3-5);
+		min-height: 40px;
 	}
 	select,
-	.cbi-select:not(select) {
-		padding-inline-end: var(--os-space-8);
-	}
+	.cbi-select:not(select) { padding-inline-end: var(--os-space-8); }
 	textarea {
-		background-color: var(--os-glass-inset);
-		border-color: var(--os-glass-border);
+		background-color: var(--os-fill-neutral);
+		border: 0.5px solid var(--os-card-border);
 		border-radius: var(--os-radius-lg);
 	}
 
-	/* Open-Box airy tables */
+	/* Tables: crisp Apple horizontal separators */
 	.cbi-section .table .td,
-	.cbi-section .table .th {
-		border-bottom-color: var(--os-row-line);
-	}
+	.cbi-section .table .th { border-bottom: 0.5px solid var(--os-row-line); }
+	.cbi-section .table:is([id], .os-dt) .td { font-variant-numeric: tabular-nums; }
 	.cbi-section .table:is([id], .os-dt) .tr:not(.table-titles):not(.placeholder):hover .td {
-		background: color-mix(in srgb, var(--os-text) 4%, transparent);
-	}
-
-	.cbi-section .table:is([id], .os-dt) .td {
-		font-variant-numeric: tabular-nums;
-	}
-	:root:not([data-wallpaper]):not([data-palette]) .cbi-section .table[id],
-	:root:not([data-wallpaper]):not([data-palette]) #view .table[id],
-	:root:not([data-wallpaper]):not([data-palette]) .cbi-section .table.os-dt,
-	:root:not([data-wallpaper]):not([data-palette]) :is(table, div).os-dt {
-		border-color: var(--os-glass-border);
+		background: var(--os-fill-neutral);
 	}
 
 	#view div[style]:has(> svg) {
-		border-color: var(--os-glass-border) !important;
+		border-color: var(--os-card-border) !important;
 		border-radius: var(--os-radius-lg);
-		background: var(--os-glass-inset) !important;
+		background: var(--os-fill-neutral) !important;
 	}
 
-	:where(#view)[data-page="admin-status-overview"] .ifacebox:has(img[src*="/port_"]) {
-		border: 1px solid var(--os-glass-border);
-		border-radius: var(--os-radius-lg);
-		padding: var(--os-space-2) var(--os-space-3);
-	}
-	:where(#view)[data-page="admin-status-overview"] .ifacebox:has(img[src*="/port_"]) > .ifacebox-body:nth-child(2) {
-		font-variant-numeric: tabular-nums;
-	}
-
-	/* Login page: centered frosted glass card with isometric OpenStrap badge */
+	/* Login page: Liquid Glass floating card with Footstrap default OpenWrt emblem */
 	.os-login-brand {
 		display: flex;
 		flex-direction: column;
@@ -933,48 +1005,62 @@
 		margin-bottom: var(--os-space-5);
 	}
 	.os-login-logo {
-		width: 56px;
-		height: 56px;
+		width: 60px;
+		height: 60px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		border-radius: 16px;
-		background: var(--os-glass-inset);
-		border: 1px solid var(--os-glass-border);
-		box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.35);
+		border-radius: 18px;
+		background: var(--os-fill-neutral);
+		border: 0.5px solid var(--os-glass-border);
+		box-shadow: inset 0 1px 0 var(--os-glass-highlight), 0 8px 24px -8px rgba(0, 0, 0, 0.25);
 	}
-	.os-login-logo svg {
-		width: 34px;
-		height: 34px;
-		display: block;
-	}
-	.os-login .os-login-host {
-		margin: 0;
-	}
+	.os-login-logo svg { width: 34px; height: 34px; display: block; }
+	.os-login .os-login-host { margin: 0; letter-spacing: -0.02em; }
 	.os-login-sub {
 		margin: -4px 0 0;
 		font-size: var(--os-type-xs);
-		color: var(--os-faint);
-		letter-spacing: 0.08em;
+		color: var(--os-dim);
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
 	}
-	.os-login .cbi-page-actions .btn,
-	.os-login .cbi-page-actions input[type="submit"] {
-		border-radius: var(--os-radius-pill);
-	}
 
-	.os-seg {
-		border-radius: var(--os-radius-pill);
-		padding: 3px;
+	/* ---------- Accessibility states (apple-design-skill liquid-glass.md Review Checklist #5) ---------- */
+	@media (prefers-reduced-transparency: reduce) {
+		:root:not([data-wallpaper]) .os-sidebar,
+		:root:not([data-wallpaper]) .os-topbar,
+		:root:not([data-wallpaper]) .os-dock,
+		:root:not([data-wallpaper]) .os-dock-sheet,
+		:root:not([data-wallpaper]) .os-login,
+		:root:not([data-wallpaper]) .modal,
+		:root:not([data-wallpaper]) .os-search-box,
+		:root:not([data-wallpaper]) .cbi-dropdown[open] > ul.dropdown {
+			background: var(--os-bg-elevated);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
 	}
-	.os-seg span {
-		border-radius: var(--os-radius-pill);
+	@media (prefers-contrast: more) {
+		:root {
+			--os-separator: rgba(60, 60, 67, 0.65);
+			--os-row-line: rgba(60, 60, 67, 0.45);
+			--os-card-border: rgba(60, 60, 67, 0.35);
+		}
+		:root[data-darkmode="true"] {
+			--os-separator: rgba(235, 235, 245, 0.50);
+			--os-row-line: rgba(235, 235, 245, 0.32);
+			--os-card-border: rgba(235, 235, 245, 0.28);
+		}
 	}
-	/* Match Footstrap's raised neutral active pill on segmented radio controls */
-	.os-seg input:checked + span {
-		background: var(--os-panel);
-		color: var(--os-text);
-		font-weight: var(--os-weight-bold);
-		box-shadow: 0 0 0 1px var(--os-border), 0 1px 2px rgb(0 0 0 / .12);
+	@media (prefers-reduced-motion: reduce) {
+		.os-dock-item,
+		.os-sidebar ul.nav > li > a,
+		.cbi-button,
+		.btn,
+		.cbi-checkbox > input[type="checkbox"],
+		.cbi-checkbox > input[type="checkbox"]::after {
+			transition: none !important;
+			animation: none !important;
+		}
 	}
 }

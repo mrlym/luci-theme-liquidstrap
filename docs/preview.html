@@ -27,14 +27,16 @@
 		gap: 12px;
 	}
 	@media (max-width: 1120px) { .pv-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (max-width: 640px) {
+		.pv-lat-bars { display: none; }
+		.pv-lat-meta { margin-left: auto; }
+	}
 	@media (max-width: 560px) {
 		.pv-grid-4 { grid-template-columns: 1fr 1fr; gap: 10px; }
 		.pv-stat-card { padding: 12px; gap: 8px; }
 		.pv-stat-top { flex-direction: column; align-items: flex-start; gap: 2px; }
 		.pv-stat-val { font-size: 1.2rem; }
 		.pv-latency-card { padding: 10px 12px; gap: 8px; }
-		.pv-lat-bars { display: none; }
-		.pv-lat-meta { margin-left: auto; }
 	}
 	.pv-stat-card {
 		background: var(--os-glass-inset);
@@ -449,7 +451,8 @@
 						<label class="cbi-value-title">主题调色板</label>
 						<div class="cbi-value-field">
 							<select aria-label="调色板">
-								<option selected>OpenStrap (毛玻璃)</option>
+								<option selected>Liquid Glass (默认)</option>
+								<option>Open-Box</option>
 								<option>Footstrap</option>
 								<option>Hi-Contrast</option>
 							</select>

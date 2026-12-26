@@ -49,21 +49,22 @@
 		--os-blur: 1;
 		/* floor + two cos() terms, not flat chroma. docs/design-system.md "Tint and Accent". */
 		--os-tint-c: calc((.016 + .012 * max(0, cos((var(--os-tint-h) - 258) * 1deg))) * var(--os-tint-strength));
-		/* ---- openstrap — Frosted Slate & Emerald (DEFAULT), LIGHT ----
-		 * WCAG AA verified: text 14.46+, dim 7.98+, faint 5.77+, accent/good 4.84+,
-		 * warn 4.87+, danger 5.10+, white ink on all four fills 5.49/5.49/5.52/5.79. */
-		--os-bg-base: #edf1f6;
+		/* ---- openstrap — Apple iOS Liquid Glass (DEFAULT), LIGHT ----
+		 * Calibrated from dickwu/apple-design-skill tokens.md (WCAG AA >= 4.5:1):
+		 * --os-text #000000, --os-dim #44444a (73% label-2 equiv), --os-accent-base #0062ce,
+		 * --os-on-accent #fff (5.77:1 on #0062ce). */
+		--os-bg-base: #f2f2f7;
 		--os-panel-base: #ffffff;
-		--os-panel2-base: #f2f5f9;
-		--os-border-base: #d5dce6;
-		--os-text: #16202e;
-		--os-dim: #3a4a5e;
-		--os-faint: #4d5f75;
-		--os-accent-base: #087853;
-		--os-track: #e1e7f0;
-		--os-good-base: #087853;
-		--os-warn-base: #8f5f00;
-		--os-danger-base: #c22731;
+		--os-panel2-base: #f2f2f7;
+		--os-border-base: #d1d1d6;
+		--os-text: #000000;
+		--os-dim: #46464d;
+		--os-faint: #52525b;
+		--os-accent-base: #0062ce;
+		--os-track: #e5e5ea;
+		--os-good-base: #007d34;
+		--os-warn-base: #9c5b00;
+		--os-danger-base: #c9241b;
 		--os-on-accent: #fff;
 		--os-on-good: #fff;
 		--os-on-warn: #fff;
@@ -74,26 +75,24 @@
 			- .004 * max(0, cos((var(--os-tint-h) - 55) * 1deg))) * var(--os-tint-strength));
 		--os-placeholder-mix: 64%;
 		--os-accent-soft-mix: 16%;
-		/* ---- openstrap — Frosted Slate & Emerald (DEFAULT), DARK ----
-		 * Sampled from the Open-Box frosted glass design; WCAG AA verified:
-		 * text 8.62-12.68, dim 5.60-8.24, faint 4.72-6.41, accent 4.90-7.21,
-		 * good 5.01-7.37, warn 5.16-7.59, danger 4.68-5.73, on-* 8.65-9.35. */
-		--os-bg-base: #232b36;
-		--os-panel-base: #2e3847;
-		--os-panel2-base: #394557;
-		--os-border-base: #4d5c72;
-		--os-text: #edf2f7;
-		--os-dim: #b9c6d6;
-		--os-faint: #a3b7cc;
-		--os-accent-base: #1dd193;
-		--os-track: #3e4b5f;
-		--os-good-base: #22d397;
-		--os-warn-base: #ebb448;
-		--os-danger-base: #f79b9b;
-		--os-on-accent: #0b1f19;
-		--os-on-good: #0b1f19;
-		--os-on-warn: #1f1809;
-		--os-on-danger: #260f10;
+		/* ---- openstrap — Apple iOS Liquid Glass (DEFAULT), DARK ----
+		 * Calibrated from dickwu/apple-design-skill tokens.md (OLED true black #000 + #1c1c1e cell). */
+		--os-bg-base: #000000;
+		--os-panel-base: #1c1c1e;
+		--os-panel2-base: #2c2c2e;
+		--os-border-base: #3a3a3c;
+		--os-text: #ffffff;
+		--os-dim: #b5b5bd;
+		--os-faint: #9898a0;
+		--os-accent-base: #3f9eff;
+		--os-track: #39393d;
+		--os-good-base: #30d158;
+		--os-warn-base: #ff9f0a;
+		--os-danger-base: #ff6961;
+		--os-on-accent: #001429;
+		--os-on-good: #001f0c;
+		--os-on-warn: #241400;
+		--os-on-danger: #260605;
 	}
 	/* relative colour is above the browser floor; below it the token is invalid at computed-value
 	 * time and fills paint transparent, so the palette stays. Versions: docs/css.md "The browser floor". */
@@ -266,6 +265,39 @@
 		--os-on-danger: #222;
 		/* overrides --os-bar-bg: forum's own masthead navy, measured live */
 		--os-bar-bg: #002b49;
+	}
+
+	/* ---- openbox — Frosted Slate & Emerald (opt-in palette preserving Open-Box colours) ---- */
+	:root[data-palette="openbox"] {
+		--os-bg-base: #edf1f6;
+		--os-panel2-base: #f2f5f9;
+		--os-border-base: #d5dce6;
+		--os-text: #16202e;
+		--os-dim: #3a4a5e;
+		--os-faint: #4d5f75;
+		--os-accent-base: #087853;
+		--os-track: #e1e7f0;
+		--os-good-base: #087853;
+		--os-warn-base: #8f5f00;
+		--os-danger-base: #c22731;
+	}
+	:root[data-palette="openbox"][data-darkmode="true"] {
+		--os-bg-base: #232b36;
+		--os-panel-base: #2e3847;
+		--os-panel2-base: #394557;
+		--os-border-base: #4d5c72;
+		--os-text: #edf2f7;
+		--os-dim: #b9c6d6;
+		--os-faint: #a3b7cc;
+		--os-accent-base: #1dd193;
+		--os-track: #3e4b5f;
+		--os-good-base: #22d397;
+		--os-warn-base: #ebb448;
+		--os-danger-base: #f79b9b;
+		--os-on-accent: #0b1f19;
+		--os-on-good: #0b1f19;
+		--os-on-warn: #1f1809;
+		--os-on-danger: #260f10;
 	}
 
 	/* ---- footstrap — GitHub Primer (opt-in palette preserving original Footstrap colours) ---- */

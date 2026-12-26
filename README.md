@@ -16,7 +16,8 @@ A frosted dark glassmorphism LuCI theme for OpenWrt 24.10.3+ / 25.12+, redesigne
 
 ## 设计亮点 / Design Highlights
 
-- **深浅双模式毛玻璃视觉（Frosted Slate & Emerald）**：深度参考 [liandu2024/Open-Box](https://github.com/liandu2024/Open-Box) 设计体系，深色模式为深板岩灰磨砂玻璃搭配暖橙琥珀 / 冷钢蓝 / 碧绿三色环境光晕；浅色模式为瓷白毛玻璃卡片、冷雾灰侧栏与珊瑚橙 / 薄荷青环境光晕。
+- **Apple iOS Liquid Glass 液态玻璃架构**：遵循 [`dickwu/apple-design-skill`](https://github.com/dickwu/apple-design-skill) 的双层材质规范——内容层采用纯净的 Apple 分组表面（浅色 `#f2f2f7` / `#ffffff`，深色 OLED `#000000` / `#1c1c1e`），同心圆角（`22 / 14 / 10 / pill`）与 `0.5px` 发丝分隔线；功能浮层（侧边栏、顶部悬浮工具栏、移动端底部胶囊栏、弹窗、菜单与登录卡片）采用真正的 **Regular Liquid Glass**（`blur(24px) saturate(180%)`、中性半透明底色、顶边高光边沿与滚动边缘渐隐），并完整支持 `prefers-reduced-transparency`、`prefers-contrast` 与 `prefers-reduced-motion` 无障碍回退。
+- **多套可选调色板**：默认 `Liquid Glass`，同时保留 `Open-Box`（深板岩灰 + 翡翠绿毛玻璃）、`Footstrap`、`Hi-Contrast`、`Bootstrap`、`OpenWrt 2020`、`Forum` 供在 **系统 → OpenStrap** 中一键切换。
 - **自动多语言切换（开箱即用简体中文）**：完整补齐 `po/zh_Hans/openstrap.po`（109 条词条），同时内置轻量 `os-i18n.js` 回退层——即使只安装了主包 `luci-theme-openstrap.{ipk,apk}`，**系统 → OpenStrap** 设置页、搜索弹窗与侧边栏状态组件也会自动跟随 LuCI 语言在中英文之间切换（已安装 `.lmo` 语言包时优先使用 `.lmo`）。
 - **桌面端左侧毛玻璃侧边栏**：固定左侧半透明侧栏、几何立方体品牌标识、胶囊型导航项（选中项使用标志性磨砂蓝紫胶囊）、底部实时系统负载/内存条小组件与圆形快捷操作按钮（明暗切换 / 搜索 / 退出），并支持折叠为图标栏（Rail）。
 - **桌面端顶部状态栏**：精简通透的粘性顶部栏，显示当前页面标题、路由器主机名与主题设置快捷入口。

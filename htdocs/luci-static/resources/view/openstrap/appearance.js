@@ -318,7 +318,8 @@ function build() {
 		], bump(prefs.applyMode), label)),
 
 		group(_('Palette', 'openstrap'), (label) => selectCtl(axes.palette.current(), [
-			[ 'openstrap', 'OpenStrap' ],
+			[ 'openstrap', 'Liquid Glass' ],
+			[ 'openbox', 'Open-Box' ],
 			[ 'footstrap', 'Footstrap' ],
 			[ 'hicontrast', 'Hi-Contrast' ],
 			[ 'bootstrap', 'Bootstrap' ],

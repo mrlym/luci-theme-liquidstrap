@@ -54,7 +54,7 @@ function enumAxis(key, attr, on, off) {
 	return listAxis(key, attr, [ on ], off);
 }
 
-const OS_RADIUS_DEFAULT = 16;
+const OS_RADIUS_DEFAULT = 14;
 
 const OS_HEX_RE = /^#[0-9a-f]{6}$/i;
 /* 0 | 1..360 | '#rrggbb', from anything: localStorage (always a string), the router default (a uci
@@ -138,7 +138,7 @@ function propAxis(key, sdKey, prop, min, max, dfl, fmt, after) {
 /* Palette: openstrap is the default (bare :root); every other colourway is an opt-in data-palette
  * value (styles/03-palettes.css). Not the enumAxis shape. */
 
-const PALETTES = [ 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ];	/* the non-default values; 'openstrap' = bare :root */
+const PALETTES = [ 'openbox', 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ];	/* the non-default values; 'openstrap' = bare :root */
 const PALETTE = listAxis('os-palette', 'data-palette', PALETTES, 'openstrap');
 
 /* Wallpaper: off (bare canvas), pattern (the admin-uploaded SVG, tiled and recoloured) or file
