@@ -262,15 +262,15 @@
 		/* dark fill is light, so brightening (not darkening) moves it away from page AND ink */
 		--os-hover-lift: brightness(1.15);
 
-		/* iOS 27 Liquid Glass surface tokens (OLED dark mode — matte #1c1c1e cards + clear smoked floating glass + pure #000 active pill) */
-		--os-lg-surface: rgb(28 28 30 / .90);
-		--os-lg-surface-elev: rgb(28 28 30 / .56);
+		/* iOS 27 Liquid Glass surface tokens (OLED dark mode — matched to reference screenshot + pure #000 active pill) */
+		--os-lg-surface: rgb(20 20 22 / .94);
+		--os-lg-surface-elev: rgb(18 18 20 / .84);
 		--os-lg-pill-active: #000000;
-		--os-lg-rim: rgb(255 255 255 / .11);
-		--os-lg-rim-hi: rgb(255 255 255 / .26);
-		--os-lg-sheen: linear-gradient(155deg, rgb(255 255 255 / .08) 0%, rgb(255 255 255 / .01) 42%, rgb(255 255 255 / .04) 100%);
-		--os-lg-shadow: inset 0 1px 0 var(--os-lg-rim-hi), inset 0 -0.5px 0 rgb(255 255 255 / .06), 0 14px 36px -12px rgb(0 0 0 / .82);
-		--os-lg-sat: 2.1;
+		--os-lg-rim: rgb(255 255 255 / .12);
+		--os-lg-rim-hi: rgb(255 255 255 / .24);
+		--os-lg-sheen: linear-gradient(155deg, rgb(255 255 255 / .08) 0%, rgb(255 255 255 / .01) 42%, rgb(255 255 255 / .035) 100%);
+		--os-lg-shadow: inset 0 1px 0 var(--os-lg-rim-hi), inset 0 -0.5px 0 rgb(255 255 255 / .05), 0 14px 36px -12px rgb(0 0 0 / .82);
+		--os-lg-sat: 1.85;
 		--os-lg-lens-bg: rgb(255 255 255 / .14);
 		--os-lg-lens-glow: 0 0 18px rgb(10 132 255 / .34);
 

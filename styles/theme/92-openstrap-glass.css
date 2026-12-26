@@ -88,20 +88,20 @@
 			}
 		}
 
-		/* Dropdown & flyout menus: frosted Liquid Glass (50% opacity) on desktop & mobile, dark & light.
-		 * Shorthand `background: rgba(...) !important` clears inherited sheen; blur(18px) saturate(2.0)
-		 * + translateZ(0) renders vivid frosted translucency across Chrome and iOS Safari / WebKit. */
+		/* Dropdown & flyout menus: match reference screenshot's subtle crisp glass translucency
+		 * so text beneath (e.g. OpenWrt, VMware, Intel Core, x86/64) ghosts through clearly
+		 * instead of smearing into flat opaque grey. */
 		:root[data-darkmode="true"] .os-sidebar ul.nav ul,
 		:root[data-darkmode="true"] .os-sidebar ul.nav > li.has-sub.open > ul,
 		:root[data-darkmode="true"][data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul,
 		:root[data-darkmode="true"] .dropdown-menu,
 		:root[data-darkmode="true"] .cbi-dropdown[open] > ul.dropdown {
-			background: rgba(28, 28, 30, 0.50) !important;
+			background: rgba(24, 24, 26, 0.76) !important;
 			border: 1px solid var(--os-lg-rim);
 			border-radius: var(--os-radius-lg);
 			box-shadow: var(--os-lg-shadow);
-			backdrop-filter: blur(18px) saturate(2.0) !important;
-			-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
+			backdrop-filter: blur(0.4px) saturate(1.2) !important;
+			-webkit-backdrop-filter: blur(0.4px) saturate(1.2) !important;
 			transform: translateZ(0);
 		}
 		:root:not([data-darkmode="true"]) .os-sidebar ul.nav ul,
@@ -109,12 +109,12 @@
 		:root:not([data-darkmode="true"])[data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul,
 		:root:not([data-darkmode="true"]) .dropdown-menu,
 		:root:not([data-darkmode="true"]) .cbi-dropdown[open] > ul.dropdown {
-			background: rgba(255, 255, 255, 0.50) !important;
+			background: rgba(255, 255, 255, 0.78) !important;
 			border: 1px solid var(--os-lg-rim);
 			border-radius: var(--os-radius-lg);
 			box-shadow: var(--os-lg-shadow);
-			backdrop-filter: blur(18px) saturate(2.0) !important;
-			-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
+			backdrop-filter: blur(0.4px) saturate(1.2) !important;
+			-webkit-backdrop-filter: blur(0.4px) saturate(1.2) !important;
 			transform: translateZ(0);
 		}
 		/* Pure OLED black (#000000) backing on active/selected items inside dark dropdowns */
@@ -140,39 +140,39 @@
 		@media (max-width: 767px) {
 			:root[data-darkmode="true"] .os-sidebar ul.nav ul,
 			:root[data-darkmode="true"] .os-sidebar ul.nav > li.has-sub.open > ul {
-				background: rgba(28, 28, 30, 0.50) !important;
+				background: rgba(24, 24, 26, 0.76) !important;
 				border: 1px solid var(--os-lg-rim);
 				border-radius: var(--os-radius-lg);
 				box-shadow: var(--os-lg-shadow);
-				backdrop-filter: blur(18px) saturate(2.0) !important;
-				-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
+				backdrop-filter: blur(0.4px) saturate(1.2) !important;
+				-webkit-backdrop-filter: blur(0.4px) saturate(1.2) !important;
 				transform: translateZ(0);
 			}
 			:root:not([data-darkmode="true"]) .os-sidebar ul.nav ul,
 			:root:not([data-darkmode="true"]) .os-sidebar ul.nav > li.has-sub.open > ul {
-				background: rgba(255, 255, 255, 0.50) !important;
+				background: rgba(255, 255, 255, 0.78) !important;
 				border: 1px solid var(--os-lg-rim);
 				border-radius: var(--os-radius-lg);
 				box-shadow: var(--os-lg-shadow);
-				backdrop-filter: blur(18px) saturate(2.0) !important;
-				-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
+				backdrop-filter: blur(0.4px) saturate(1.2) !important;
+				-webkit-backdrop-filter: blur(0.4px) saturate(1.2) !important;
 				transform: translateZ(0);
 			}
 		}
 		@supports (appearance: base-select) {
 			:root[data-darkmode="true"] ::picker(select) {
-				background: rgba(28, 28, 30, 0.50) !important;
+				background: rgba(24, 24, 26, 0.76) !important;
 				border: 1px solid var(--os-lg-rim);
 				box-shadow: var(--os-lg-shadow);
-				backdrop-filter: blur(18px) saturate(2.0) !important;
-				-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
+				backdrop-filter: blur(0.4px) saturate(1.2) !important;
+				-webkit-backdrop-filter: blur(0.4px) saturate(1.2) !important;
 			}
 			:root:not([data-darkmode="true"]) ::picker(select) {
-				background: rgba(255, 255, 255, 0.50) !important;
+				background: rgba(255, 255, 255, 0.78) !important;
 				border: 1px solid var(--os-lg-rim);
 				box-shadow: var(--os-lg-shadow);
-				backdrop-filter: blur(18px) saturate(2.0) !important;
-				-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
+				backdrop-filter: blur(0.4px) saturate(1.2) !important;
+				-webkit-backdrop-filter: blur(0.4px) saturate(1.2) !important;
 			}
 		}
 
