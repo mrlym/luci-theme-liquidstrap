@@ -88,22 +88,20 @@
 			}
 		}
 
-		/* Dropdown & flyout menus: exact mrlym/luci-theme-liquidstrap 10% transparency (9e18cff)
-		 * on desktop (top, rail & sidebar) & mobile, dark & light.
-		 * Uses shorthand `background: rgba(...) !important` (clears any background-image sheen),
-		 * 10px blur + GPU compositing (translateZ(0)) so Chrome & iOS Safari / mobile WebKit render
-		 * backdrop-filter cleanly over page content inside the sticky .os-sidebar. */
+		/* Dropdown & flyout menus: frosted Liquid Glass (50% opacity) on desktop & mobile, dark & light.
+		 * Shorthand `background: rgba(...) !important` clears inherited sheen; blur(18px) saturate(2.0)
+		 * + translateZ(0) renders vivid frosted translucency across Chrome and iOS Safari / WebKit. */
 		:root[data-darkmode="true"] .os-sidebar ul.nav ul,
 		:root[data-darkmode="true"] .os-sidebar ul.nav > li.has-sub.open > ul,
 		:root[data-darkmode="true"][data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul,
 		:root[data-darkmode="true"] .dropdown-menu,
 		:root[data-darkmode="true"] .cbi-dropdown[open] > ul.dropdown {
-			background: rgba(28, 28, 30, 0.88) !important;
+			background: rgba(28, 28, 30, 0.50) !important;
 			border: 1px solid var(--os-lg-rim);
 			border-radius: var(--os-radius-lg);
 			box-shadow: var(--os-lg-shadow);
-			backdrop-filter: blur(10px) saturate(1.6) !important;
-			-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+			backdrop-filter: blur(18px) saturate(2.0) !important;
+			-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
 			transform: translateZ(0);
 		}
 		:root:not([data-darkmode="true"]) .os-sidebar ul.nav ul,
@@ -111,13 +109,28 @@
 		:root:not([data-darkmode="true"])[data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul,
 		:root:not([data-darkmode="true"]) .dropdown-menu,
 		:root:not([data-darkmode="true"]) .cbi-dropdown[open] > ul.dropdown {
-			background: rgba(255, 255, 255, 0.88) !important;
+			background: rgba(255, 255, 255, 0.50) !important;
 			border: 1px solid var(--os-lg-rim);
 			border-radius: var(--os-radius-lg);
 			box-shadow: var(--os-lg-shadow);
-			backdrop-filter: blur(10px) saturate(1.6) !important;
-			-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+			backdrop-filter: blur(18px) saturate(2.0) !important;
+			-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
 			transform: translateZ(0);
+		}
+		/* Pure OLED black (#000000) backing on active/selected items inside dark dropdowns */
+		:root[data-darkmode="true"] .cbi-dropdown[open] > ul.dropdown > li[selected],
+		:root[data-darkmode="true"] .os-sidebar ul.nav ul a.active,
+		:root[data-darkmode="true"] .dropdown-menu a.active {
+			background: #000000 !important;
+			color: var(--os-accent);
+			box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), 0 1px 4px rgb(0 0 0 / .45);
+		}
+		:root[data-darkmode="true"] .cbi-dropdown[open] > ul.dropdown > li:hover:not([selected]),
+		:root[data-darkmode="true"] .cbi-dropdown[open] > ul.dropdown > li.focus:not([selected]),
+		:root[data-darkmode="true"] .os-sidebar ul.nav ul a:hover:not(.active),
+		:root[data-darkmode="true"] .dropdown-menu a:hover:not(.active) {
+			background: rgba(0, 0, 0, 0.45) !important;
+			color: var(--os-text);
 		}
 		:root:not([data-sb]) .os-sidebar ul.nav > li.has-sub.open > ul,
 		:root[data-sb][data-rail] .os-sidebar ul.nav > li.has-sub.open > ul,
@@ -127,39 +140,39 @@
 		@media (max-width: 767px) {
 			:root[data-darkmode="true"] .os-sidebar ul.nav ul,
 			:root[data-darkmode="true"] .os-sidebar ul.nav > li.has-sub.open > ul {
-				background: rgba(28, 28, 30, 0.88) !important;
+				background: rgba(28, 28, 30, 0.50) !important;
 				border: 1px solid var(--os-lg-rim);
 				border-radius: var(--os-radius-lg);
 				box-shadow: var(--os-lg-shadow);
-				backdrop-filter: blur(10px) saturate(1.6) !important;
-				-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+				backdrop-filter: blur(18px) saturate(2.0) !important;
+				-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
 				transform: translateZ(0);
 			}
 			:root:not([data-darkmode="true"]) .os-sidebar ul.nav ul,
 			:root:not([data-darkmode="true"]) .os-sidebar ul.nav > li.has-sub.open > ul {
-				background: rgba(255, 255, 255, 0.88) !important;
+				background: rgba(255, 255, 255, 0.50) !important;
 				border: 1px solid var(--os-lg-rim);
 				border-radius: var(--os-radius-lg);
 				box-shadow: var(--os-lg-shadow);
-				backdrop-filter: blur(10px) saturate(1.6) !important;
-				-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+				backdrop-filter: blur(18px) saturate(2.0) !important;
+				-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
 				transform: translateZ(0);
 			}
 		}
 		@supports (appearance: base-select) {
 			:root[data-darkmode="true"] ::picker(select) {
-				background: rgba(28, 28, 30, 0.88) !important;
+				background: rgba(28, 28, 30, 0.50) !important;
 				border: 1px solid var(--os-lg-rim);
 				box-shadow: var(--os-lg-shadow);
-				backdrop-filter: blur(10px) saturate(1.6) !important;
-				-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+				backdrop-filter: blur(18px) saturate(2.0) !important;
+				-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
 			}
 			:root:not([data-darkmode="true"]) ::picker(select) {
-				background: rgba(255, 255, 255, 0.88) !important;
+				background: rgba(255, 255, 255, 0.50) !important;
 				border: 1px solid var(--os-lg-rim);
 				box-shadow: var(--os-lg-shadow);
-				backdrop-filter: blur(10px) saturate(1.6) !important;
-				-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+				backdrop-filter: blur(18px) saturate(2.0) !important;
+				-webkit-backdrop-filter: blur(18px) saturate(2.0) !important;
 			}
 		}
 
@@ -210,7 +223,7 @@
 		.os-modemenu li.active a {
 			background: var(--os-lg-pill-active);
 			color: var(--os-accent);
-			box-shadow: inset 0 1px 0 var(--os-lg-rim), 0 1px 2px rgb(0 0 0 / .28);
+			box-shadow: inset 0 1px 0 var(--os-lg-rim-hi), 0 1px 4px rgb(0 0 0 / .45);
 		}
 		/* When the sliding droplet lens is active in top layout, the lens owns the pill fill */
 		:root:not([data-sb]) .os-sidebar ul.nav:has(.os-lg-lens.is-ready) > li > a.active,
