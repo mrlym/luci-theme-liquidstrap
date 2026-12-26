@@ -187,12 +187,34 @@ jobs:
             rm -f /tmp/ow-sdk/private-key.pem
           else
             cp "$SRC/dist/"*.ipk "$FEED_DIR/"
-            (
-              cd "$FEED_DIR"
-              PATH="/tmp/ow-sdk/staging_dir/host/bin:$PATH" /tmp/ow-sdk/scripts/ipkg-make-index.sh . > Packages
-              gzip -kfn Packages
-              cp Packages Packages.manifest
-            )
+            python3 - "$FEED_DIR" <<'PY'
+          import gzip, hashlib, io, os, pathlib, sys, tarfile
+          feed = pathlib.Path(sys.argv[1])
+          stanzas = []
+          for ipk in sorted(feed.glob("*.ipk")):
+              raw = ipk.read_bytes()
+              size = len(raw)
+              sha = hashlib.sha256(raw).hexdigest()
+              ctrl_text = ""
+              with tarfile.open(fileobj=io.BytesIO(raw), mode="r:*") as outer:
+                  for m in outer.getmembers():
+                      if m.name.lstrip("./") in ("control.tar.gz", "control.tar.xz", "control.tar"):
+                          cbytes = outer.extractfile(m).read()
+                          with tarfile.open(fileobj=io.BytesIO(cbytes), mode="r:*") as inner:
+                              for im in inner.getmembers():
+                                  if im.name.lstrip("./") == "control":
+                                      ctrl_text = inner.extractfile(im).read().decode("utf-8").strip()
+                                      break
+                          break
+              if not ctrl_text:
+                  raise RuntimeError(f"control not found in {ipk}")
+              stanzas.append(f"{ctrl_text}\nFilename: {ipk.name}\nSize: {size}\nSHA256sum: {sha}\n")
+          manifest = "\n".join(stanzas) + "\n"
+          (feed / "Packages").write_text(manifest, encoding="utf-8")
+          (feed / "Packages.manifest").write_text(manifest, encoding="utf-8")
+          with gzip.open(feed / "Packages.gz", "wb") as gz:
+              gz.write(manifest.encode("utf-8"))
+          PY
           fi
           ls -la "$FEED_DIR/"
 
