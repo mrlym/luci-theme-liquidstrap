@@ -257,6 +257,31 @@
 			border: 1px solid var(--os-lg-rim);
 			box-shadow: var(--os-lg-shadow);
 		}
+		/* Third-party LuCI service apps (Open-Box, OpenClash, Nikki, honk, PassWall, etc.):
+		 * keep the page canvas on pure OLED #000 / #f2f2f7, refine nested service cards with
+		 * obsidian glass rims, and harmonize standard success/running status badges with --os-good. */
+		:root:not([data-wallpaper]):not([data-glass]) :is(.os-main, .os-content, #view) {
+			background-color: transparent;
+		}
+		:root:not([data-glass]) #view :is(.cbi-section .cbi-section, .cbi-section .panel, .card, .ob-card, .openbox-card):not(.modal *) {
+			background-color: var(--os-lg-surface);
+			border: 1px solid var(--os-lg-rim);
+			border-radius: var(--os-radius-lg);
+			box-shadow: inset 0 1px 0 var(--os-lg-rim-hi);
+		}
+		#view :is(.label.success, .badge-success, .badge.success, .status-ok, .status-running, .is-running, [data-status="running"], [data-state="running"]) {
+			color: var(--os-good);
+			border-color: color-mix(in srgb, var(--os-good) 45%, transparent);
+			background-color: var(--os-good-soft);
+		}
+		#view :is(.label.success, .badge-success, .badge.success, .status-ok, .status-running, .is-running, [data-status="running"], [data-state="running"]) :is(.dot, .status-dot) {
+			background-color: var(--os-good);
+		}
+		/* Harmonize hard-coded dark grey page backgrounds injected inside LuCI service pages */
+		:root[data-darkmode="true"]:not([data-wallpaper]):not([data-palette="openbox"]) #view > :is(div, section)[class*="openbox"],
+		:root[data-darkmode="true"]:not([data-wallpaper]):not([data-palette="openbox"]) #view > :is(div, section)[class*="open-box"] {
+			background-color: transparent;
+		}
 		/* Lift any card holding an open .cbi-dropdown above following siblings so popovers never clip */
 		:is(.cbi-section, .panel):is(:hover, :focus-within) {
 			position: relative;

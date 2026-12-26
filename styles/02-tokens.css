@@ -183,10 +183,11 @@
 		--os-z-dropdown: 1100;
 
 		/* outbound only: styles/ never reads one (nothing checks it). docs/design-system.md
-		 * "The export tier is a RAMP" */
+		 * "The export tier is a RAMP" — keep -low on --os-bg so third-party LuCI apps sit on
+		 * the OLED #000 (dark) / #f2f2f7 (light) canvas instead of grey --os-panel2. */
 		--background-color-high: var(--os-panel);
-		--background-color-medium: color-mix(in srgb, var(--os-panel) 55%, var(--os-panel2));
-		--background-color-low: var(--os-panel2);
+		--background-color-medium: var(--os-panel2);
+		--background-color-low: var(--os-bg);
 
 		--text-color-highest: var(--os-text);
 		--text-color-high: var(--os-text);
