@@ -555,6 +555,7 @@ function renderChrome() {
 		renderTabMenu(node, segs.join('/'));
 
 	renderDock(root);
+	wireNavLens(topmenu);
 	fit.schedule();
 }
 
@@ -612,6 +613,8 @@ function renderDock(root) {
 	const curSec = L.env.dispatchpath[1];
 	const curSub = L.env.dispatchpath[2];
 
+	dock.appendChild(E('span', { 'class': 'os-dock-lens', 'aria-hidden': 'true' }));
+
 	direct.forEach((sec) => {
 		const kids = ui.menu.getChildren(sec);
 		const isAct = curSec === sec.name;
@@ -623,6 +626,11 @@ function renderDock(root) {
 		});
 		btn.innerHTML = iconSvg(sec.name) + '<span></span>';
 		btn.querySelector('span').textContent = _(sec.title);
+		btn.addEventListener('click', () => {
+			dock.querySelectorAll('.os-dock-item.active').forEach((el) => el.classList.remove('active'));
+			btn.classList.add('active');
+			moveLens('dock', dock, btn, '.os-dock-lens', true);
+		});
 		if (kids.length) {
 			btn.addEventListener('click', (ev) => {
 				ev.preventDefault();
@@ -651,6 +659,9 @@ function renderDock(root) {
 		moreBtn.querySelector('span').textContent = _('More', 'openstrap');
 		moreBtn.addEventListener('click', (ev) => {
 			ev.preventDefault();
+			dock.querySelectorAll('.os-dock-item.active').forEach((el) => el.classList.remove('active'));
+			moreBtn.classList.add('active');
+			moveLens('dock', dock, moreBtn, '.os-dock-lens', true);
 			if (_dockActiveName === '__more__') { closeDockSheet(); return; }
 			_dockActiveName = '__more__';
 			openDockSheet(_('More', 'openstrap'), overflow.map((sec) => {
@@ -669,6 +680,89 @@ function renderDock(root) {
 		});
 		dock.appendChild(moreBtn);
 	}
+	window.requestAnimationFrame(() => {
+		const act = dock.querySelector('.os-dock-item.active') || dock.querySelector('.os-dock-item');
+		if (act) moveLens('dock', dock, act, '.os-dock-lens', !!_lensState.dock);
+	});
+}
+
+/* ---- iOS 27 Liquid Glass sliding droplet lens ----
+ * Tracks the active/hovered capsule pill across SPA rebuilds so switching tabs or hovering
+ * top-bar items morphs a single luminous glass bubble with elastic stretch + specular glow. */
+const _lensState = {};
+function moveLens(key, container, target, lensSel, animate) {
+	if (!container || !target) return;
+	const lens = container.querySelector(lensSel);
+	if (!lens) return;
+	const cRect = container.getBoundingClientRect();
+	const tRect = target.getBoundingClientRect();
+	if (!cRect.width || !tRect.width) {
+		lens.classList.remove('is-ready');
+		return;
+	}
+	const x = tRect.left - cRect.left + container.scrollLeft;
+	const y = tRect.top - cRect.top + container.scrollTop;
+	const w = tRect.width;
+	const h = tRect.height;
+	const prev = _lensState[key];
+	const shouldMorph = animate && prev && (Math.abs(prev.x - x) > 2 || Math.abs(prev.y - y) > 2);
+
+	if (shouldMorph && !lens.classList.contains('is-ready')) {
+		lens.style.transition = 'none';
+		lens.style.width = prev.w + 'px';
+		lens.style.height = prev.h + 'px';
+		lens.style.transform = `translate3d(${prev.x}px, ${prev.y}px, 0)`;
+		lens.classList.add('is-ready');
+		void lens.offsetWidth;
+		lens.style.transition = '';
+	}
+	if (!shouldMorph && !lens.classList.contains('is-ready')) {
+		lens.style.transition = 'none';
+		lens.style.width = w + 'px';
+		lens.style.height = h + 'px';
+		lens.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+		lens.classList.add('is-ready');
+		void lens.offsetWidth;
+		lens.style.transition = '';
+	} else {
+		lens.style.width = w + 'px';
+		lens.style.height = h + 'px';
+		lens.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+		lens.classList.add('is-ready');
+	}
+
+	if (shouldMorph) {
+		lens.classList.add('is-moving');
+		if (lens._osTimer) window.clearTimeout(lens._osTimer);
+		lens._osTimer = window.setTimeout(() => {
+			lens.classList.remove('is-moving');
+			lens._osTimer = 0;
+		}, 420);
+	}
+	_lensState[key] = { x, y, w, h };
+}
+function wireNavLens(topmenu) {
+	if (!topmenu || !prefs.isTopLayout()) return;
+	let lens = topmenu.querySelector('.os-lg-lens');
+	if (!lens) {
+		lens = E('span', { 'class': 'os-lg-lens', 'aria-hidden': 'true' });
+		topmenu.insertBefore(lens, topmenu.firstChild);
+	}
+	const items = topmenu.querySelectorAll(':scope > li > a');
+	const getActive = () => topmenu.querySelector(':scope > li > a.active') || topmenu.querySelector(':scope > li.active > a');
+	items.forEach((a) => {
+		a.addEventListener('pointerenter', () => moveLens('nav', topmenu, a, '.os-lg-lens', true));
+		a.addEventListener('focus', () => moveLens('nav', topmenu, a, '.os-lg-lens', true));
+	});
+	topmenu.addEventListener('pointerleave', () => {
+		const act = getActive();
+		if (act) moveLens('nav', topmenu, act, '.os-lg-lens', true);
+		else lens.classList.remove('is-ready');
+	});
+	window.requestAnimationFrame(() => {
+		const act = getActive();
+		if (act) moveLens('nav', topmenu, act, '.os-lg-lens', !!_lensState.nav);
+	});
 }
 function wireDock() {
 	const back = document.getElementById('os-dock-backdrop');
@@ -866,7 +960,19 @@ function wireMenu() {
 	/* a clamp computed at the old width is wrong at the new one; coalesced via fit.frame (resize fires
 	 * dozens of times a second while dragging) */
 	let lastWidth = window.innerWidth;
-	const reclamp = fit.frame(clearClamps);
+	const reclamp = fit.frame(() => {
+		clearClamps();
+		const tm = document.querySelector('#topmenu');
+		const dk = document.querySelector('#os-dock');
+		if (tm) {
+			const act = tm.querySelector(':scope > li > a.active') || tm.querySelector(':scope > li.active > a');
+			if (act) moveLens('nav', tm, act, '.os-lg-lens', false);
+		}
+		if (dk) {
+			const dact = dk.querySelector('.os-dock-item.active');
+			if (dact) moveLens('dock', dk, dact, '.os-dock-lens', false);
+		}
+	});
 	window.addEventListener('resize', () => {
 		if (window.innerWidth === lastWidth) return;
 		lastWidth = window.innerWidth;
