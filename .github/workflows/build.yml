@@ -14,6 +14,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   verify:
@@ -111,6 +113,8 @@ jobs:
           rm -f "/tmp/${SDK_FILE}"
 
       - name: Prepare LuCI feed & compile luci-theme-liquidstrap
+        env:
+          APK_SIGNING_KEY: ${{ secrets.APK_SIGNING_KEY }}
         run: |
           set -eu
           SRC="$PWD"
@@ -122,7 +126,7 @@ jobs:
           rm -rf "$DEST"
           mkdir -p "$DEST"
           cp -a "$SRC"/. "$DEST"/
-          rm -rf "$DEST/.git" "$DEST/.github" "$DEST/assets" "$DEST/docs" "$DEST/dist"
+          rm -rf "$DEST/.git" "$DEST/.github" "$DEST/assets" "$DEST/docs" "$DEST/dist" "$DEST/keys"
           chmod -R u=rwX,go=rX "$DEST"
 
           VER="${GITHUB_REF_NAME#v}"
@@ -133,6 +137,13 @@ jobs:
           echo "Building package version: $VER"
           sed -i "s/^PKG_VERSION[?:]*=.*/PKG_VERSION:=${VER}/" "$DEST/Makefile"
           sed -i "s/^PKG_SRC_VERSION[?:]*=.*/PKG_SRC_VERSION:=${VER}/" "$DEST/Makefile"
+
+          # Use persistent ECDSA key when building OpenWrt 25.12 APK packages so router trust survives upgrades
+          if [ "${{ matrix.fmt }}" = "apk" ] && [ -n "$APK_SIGNING_KEY" ]; then
+            printf '%s\n' "$APK_SIGNING_KEY" > /tmp/ow-sdk/private-key.pem
+            chmod 600 /tmp/ow-sdk/private-key.pem
+            cp "$SRC/keys/liquidstrap.pem" /tmp/ow-sdk/public-key.pem
+          fi
 
           ./scripts/feeds update -i luci
           ./scripts/feeds install luci-theme-liquidstrap
@@ -146,11 +157,136 @@ jobs:
           find bin \( -name 'luci-theme-liquidstrap*' -o -name 'luci-i18n-liquidstrap*' \) \( -name '*.ipk' -o -name '*.apk' \) -exec cp -v {} "$SRC/dist/" \;
           ls -la "$SRC/dist/"
 
+          # Build standalone repository feed directory for GitHub Pages
+          FEED_DIR="$SRC/feed-${{ matrix.branch }}"
+          rm -rf "$FEED_DIR"
+          mkdir -p "$FEED_DIR"
+          if [ "${{ matrix.fmt }}" = "apk" ]; then
+            cp "$SRC/dist/"*.apk "$FEED_DIR/"
+            if [ -s /tmp/ow-sdk/private-key.pem ]; then
+              (
+                cd "$FEED_DIR"
+                /tmp/ow-sdk/staging_dir/host/bin/apk mkndx \
+                  --keys-dir "$SRC/keys" \
+                  --allow-untrusted \
+                  --sign /tmp/ow-sdk/private-key.pem \
+                  --output packages.adb \
+                  *.apk
+              )
+              echo "Signed packages.adb generated."
+            else
+              (
+                cd "$FEED_DIR"
+                /tmp/ow-sdk/staging_dir/host/bin/apk mkndx \
+                  --allow-untrusted \
+                  --output packages.adb \
+                  *.apk
+              )
+              echo "Unsigned packages.adb generated (APK_SIGNING_KEY not set)."
+            fi
+            rm -f /tmp/ow-sdk/private-key.pem
+          else
+            cp "$SRC/dist/"*.ipk "$FEED_DIR/"
+            (
+              cd "$FEED_DIR"
+              PATH="/tmp/ow-sdk/staging_dir/host/bin:$PATH" /tmp/ow-sdk/scripts/ipkg-make-index.sh . > Packages
+              gzip -kfn Packages
+              cp Packages Packages.manifest
+            )
+          fi
+          ls -la "$FEED_DIR/"
+
       - name: Upload package artifact (${{ matrix.branch }} ${{ matrix.fmt }})
         uses: actions/upload-artifact@v7
         with:
           name: luci-theme-liquidstrap-${{ matrix.branch }}-${{ matrix.fmt }}
           path: dist/luci-*liquidstrap*
+
+      - name: Upload feed artifact (${{ matrix.branch }})
+        uses: actions/upload-artifact@v7
+        with:
+          name: liquidstrap-feed-${{ matrix.branch }}
+          path: feed-${{ matrix.branch }}
+
+  deploy-pages:
+    name: Deploy Software Feed (GitHub Pages)
+    runs-on: ubuntu-latest
+    needs: build-package
+    if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.create_release == true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout public key
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: keys
+
+      - name: Download 24.10 feed
+        uses: actions/download-artifact@v8
+        with:
+          name: liquidstrap-feed-24.10
+          path: _site/24.10
+
+      - name: Download 25.12 feed
+        uses: actions/download-artifact@v8
+        with:
+          name: liquidstrap-feed-25.12
+          path: _site/25.12
+
+      - name: Prepare Pages site
+        run: |
+          set -eu
+          cp keys/liquidstrap.pem _site/liquidstrap.pem
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="zh-cn">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <title>luci-theme-liquidstrap Feed</title>
+            <style>
+              body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#000; color:#f5f5f7; max-width:760px; margin:40px auto; padding:0 20px; line-height:1.6; }
+              h1, h2 { margin-top: 1.4em; }
+              pre { background:#141416; border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:14px 16px; overflow:auto; }
+              a { color:#0a84ff; }
+              .muted { color:#98989d; }
+            </style>
+          </head>
+          <body>
+            <h1>luci-theme-liquidstrap 软件源</h1>
+            <p class="muted">GitHub: <a href="https://github.com/mrlym/luci-theme-liquidstrap">mrlym/luci-theme-liquidstrap</a></p>
+            <h2>OpenWrt 25.12+ (apk，已签名)</h2>
+            <pre>wget -qO /etc/apk/keys/liquidstrap.pem https://mrlym.github.io/luci-theme-liquidstrap/liquidstrap.pem
+          echo 'https://mrlym.github.io/luci-theme-liquidstrap/25.12/packages.adb' >> /etc/apk/repositories.d/customfeeds.list
+          apk update
+          apk add luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn</pre>
+            <p>后续更新：<code>apk update && apk upgrade luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn</code></p>
+            <h2>OpenWrt 24.10.3+ (opkg)</h2>
+            <pre>echo 'src/gz liquidstrap https://mrlym.github.io/luci-theme-liquidstrap/24.10' >> /etc/opkg/customfeeds.conf
+          # 若提示签名校验失败，可先注释 /etc/opkg.conf 中的 option check_signature
+          opkg update
+          opkg install luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn</pre>
+            <p>后续更新：<code>opkg update && opkg upgrade luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn</code></p>
+            <h2>索引文件</h2>
+            <ul>
+              <li><a href="25.12/packages.adb">25.12/packages.adb</a></li>
+              <li><a href="24.10/Packages.gz">24.10/Packages.gz</a></li>
+              <li><a href="liquidstrap.pem">liquidstrap.pem</a></li>
+            </ul>
+          </body>
+          </html>
+          EOF
+          ls -laR _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
   release:
     name: Publish GitHub Release
@@ -158,6 +294,11 @@ jobs:
     needs: build-package
     if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.create_release == true
     steps:
+      - name: Checkout public key
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: keys
+
       - name: Download all built packages
         uses: actions/download-artifact@v8
         with:
@@ -170,5 +311,47 @@ jobs:
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
           name: Liquidstrap ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
-          files: release-assets/*
+          files: |
+            release-assets/*
+            keys/liquidstrap.pem
           generate_release_notes: true
+          body: |
+            ## 添加软件源（推荐，支持后续直接更新）
+
+            软件源地址：`https://mrlym.github.io/luci-theme-liquidstrap/`
+
+            ### OpenWrt 25.12+（`apk`，已签名）
+            ```sh
+            # 1. 添加公钥与自定义软件源（sysupgrade 会保留）
+            wget -qO /etc/apk/keys/liquidstrap.pem https://mrlym.github.io/luci-theme-liquidstrap/liquidstrap.pem
+            echo 'https://mrlym.github.io/luci-theme-liquidstrap/25.12/packages.adb' >> /etc/apk/repositories.d/customfeeds.list
+
+            # 2. 安装
+            apk update
+            apk add luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn
+
+            # 后续发布新版本后直接更新：
+            apk update && apk upgrade luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn
+            ```
+
+            ### OpenWrt 24.10.3+（`opkg`）
+            ```sh
+            # 1. 添加自定义软件源
+            echo 'src/gz liquidstrap https://mrlym.github.io/luci-theme-liquidstrap/24.10' >> /etc/opkg/customfeeds.conf
+            # 若 opkg update 提示签名校验失败，请先注释 /etc/opkg.conf 中的 option check_signature
+
+            # 2. 安装
+            opkg update
+            opkg install luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn
+
+            # 后续发布新版本后直接更新：
+            opkg update && opkg upgrade luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn
+            ```
+
+            ## 手动下载安装
+
+            从下方 Assets 下载对应版本：
+            - **OpenWrt 25.12+**：`luci-theme-liquidstrap-*.apk`（可选 `luci-i18n-liquidstrap-zh-cn-*.apk`），使用 `apk add --allow-untrusted` 安装（若已导入 `liquidstrap.pem` 则无需 `--allow-untrusted`）。
+            - **OpenWrt 24.10.3+**：`luci-theme-liquidstrap_*.ipk`（可选 `luci-i18n-liquidstrap-zh-cn_*.ipk`），使用 `opkg install` 安装。
+
+            安装或升级完成后，请按 **`Ctrl+F5`**（或清除移动端浏览器缓存）强制刷新页面。

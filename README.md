@@ -25,7 +25,43 @@ An iOS Liquid Glass LuCI theme for OpenWrt 24.10.3+ / 25.12+, redesigned on top 
 - **第三方服务插件适配**：修正导出背景色阶（`--background-color-low: var(--os-bg)`）与无纹理时的空白蒙版问题，深度适配 `OpenClash`（`.oc` 变量覆盖）与 `Open-Box` 等常见服务插件。
 - **完全独立可共存**：包名、配置与模板路径独立于 `luci-theme-footstrap`，可同时安装互不冲突。
 
-## 下载与安装 / Download & Install
+## 添加软件源自动更新 / Software Feed (Auto-Update)
+
+仓库通过 GitHub Pages 自动维护 OpenWrt 软件源索引：`https://mrlym.github.io/luci-theme-liquidstrap/`
+
+添加一次后，以后发布新版本即可在 OpenWrt 中直接更新：
+
+### OpenWrt 25.12+（`apk`，已签名）
+
+```sh
+# 1. 导入签名公钥并添加自定义软件源（sysupgrade 会保留）
+wget -qO /etc/apk/keys/liquidstrap.pem https://mrlym.github.io/luci-theme-liquidstrap/liquidstrap.pem
+echo 'https://mrlym.github.io/luci-theme-liquidstrap/25.12/packages.adb' >> /etc/apk/repositories.d/customfeeds.list
+
+# 2. 更新索引并安装
+apk update
+apk add luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn
+
+# 后续更新
+apk update && apk upgrade luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn
+```
+
+### OpenWrt 24.10.3+（`opkg`）
+
+```sh
+# 1. 添加自定义软件源
+echo 'src/gz liquidstrap https://mrlym.github.io/luci-theme-liquidstrap/24.10' >> /etc/opkg/customfeeds.conf
+# 若 opkg update 提示签名校验失败，请先注释 /etc/opkg.conf 中的 option check_signature
+
+# 2. 更新索引并安装
+opkg update
+opkg install luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn
+
+# 后续更新
+opkg update && opkg upgrade luci-theme-liquidstrap luci-i18n-liquidstrap-zh-cn
+```
+
+## 手动下载与安装 / Manual Download & Install
 
 1. 前往 [Releases](https://github.com/mrlym/luci-theme-liquidstrap/releases) 下载对应版本的安装包：
    - **OpenWrt 24.10.3+**：`luci-theme-liquidstrap_*.ipk`（可选 `luci-i18n-liquidstrap-zh-cn_*.ipk`）
