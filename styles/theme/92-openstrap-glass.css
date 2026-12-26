@@ -118,28 +118,94 @@
 		}
 	}
 
-	/* ---------- 2. FUNCTIONAL LAYER: True Regular Liquid Glass ---------- */
+	/* ---------- 2. FUNCTIONAL LAYER: True Liquid Glass (aligned with mrlym/luci-theme-liquidstrap) ---------- */
 	@media screen {
-		:root:not([data-wallpaper]) .os-sidebar,
-		:root:not([data-wallpaper]) .os-login {
-			background-color: var(--os-glass-bg);
-			border: 0.5px solid var(--os-glass-border);
-			box-shadow: var(--os-glass-shadow);
-			backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
-			-webkit-backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
+		/* Put bar/rail/mobile backdrop-filter on ::before so .os-sidebar is NOT the backdrop root
+		 * of its own dropdown menus (ul.nav ul), letting desktop & mobile dropdowns blur page content. */
+		:root:not([data-wallpaper]) .os-sidebar {
+			border-color: var(--os-lg-rim);
+			box-shadow: var(--os-lg-shadow);
 		}
-		/* Text-heavy popovers/dropdowns/modals use thicker glass (90% opaque = 10% transparent) so underlying text stays crisp */
+		:root:not([data-wallpaper]):not([data-sb]) .os-sidebar,
+		:root:not([data-wallpaper])[data-sb][data-rail] .os-sidebar {
+			background: transparent !important;
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+		:root:not([data-wallpaper]):not([data-sb]) .os-sidebar::before,
+		:root:not([data-wallpaper])[data-sb][data-rail] .os-sidebar::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			pointer-events: none;
+			background-color: var(--os-lg-surface-elev);
+			background-image: var(--os-lg-sheen);
+			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+		}
+		:root:not([data-wallpaper]) .os-login {
+			background-color: var(--os-lg-surface);
+			background-image: var(--os-lg-sheen);
+			border: 1px solid var(--os-lg-rim);
+			box-shadow: var(--os-lg-shadow);
+			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+		}
 		:root:not([data-wallpaper]) .modal,
-		:root:not([data-wallpaper]) .os-search-box,
-		:root:not([data-wallpaper]) .cbi-dropdown[open] > ul.dropdown,
-		:root:not([data-wallpaper]) .dropdown-menu,
-		:root:not([data-wallpaper]):not([data-sb]) .os-sidebar ul.nav ul,
-		:root:not([data-wallpaper])[data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul {
-			background-color: color-mix(in srgb, var(--os-panel) 90%, transparent);
-			border: 0.5px solid var(--os-glass-border);
-			box-shadow: var(--os-glass-shadow);
-			backdrop-filter: blur(28px) saturate(180%);
-			-webkit-backdrop-filter: blur(28px) saturate(180%);
+		:root:not([data-wallpaper]) .os-search-box {
+			background-color: var(--os-lg-surface-elev);
+			background-image: var(--os-lg-sheen);
+			border: 1px solid var(--os-lg-rim);
+			box-shadow: var(--os-lg-shadow);
+			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+		}
+
+		/* Dropdown & flyout menus: ~12% transparency (0.88 alpha) on desktop & mobile, dark & light.
+		 * Uses literal rgba() !important + 10px blur + translateZ(0) so Chrome & iOS Safari/WebKit
+		 * render real translucent blur over page content (matches mrlym/luci-theme-liquidstrap). */
+		:root[data-darkmode="true"]:not([data-sb]) .os-sidebar ul.nav ul,
+		:root[data-darkmode="true"]:not([data-sb]) .os-sidebar ul.nav > li.has-sub.open > ul,
+		:root[data-darkmode="true"][data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul,
+		:root[data-darkmode="true"] .dropdown-menu,
+		:root[data-darkmode="true"] .cbi-dropdown[open] > ul.dropdown {
+			background: rgba(28, 28, 30, 0.88) !important;
+			border: 1px solid var(--os-lg-rim);
+			border-radius: var(--os-radius-lg);
+			box-shadow: var(--os-lg-shadow);
+			backdrop-filter: blur(10px) saturate(1.6) !important;
+			-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+			transform: translateZ(0);
+		}
+		:root:not([data-darkmode="true"]):not([data-sb]) .os-sidebar ul.nav ul,
+		:root:not([data-darkmode="true"]):not([data-sb]) .os-sidebar ul.nav > li.has-sub.open > ul,
+		:root:not([data-darkmode="true"])[data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul,
+		:root:not([data-darkmode="true"]) .dropdown-menu,
+		:root:not([data-darkmode="true"]) .cbi-dropdown[open] > ul.dropdown {
+			background: rgba(255, 255, 255, 0.88) !important;
+			border: 1px solid var(--os-lg-rim);
+			border-radius: var(--os-radius-lg);
+			box-shadow: var(--os-lg-shadow);
+			backdrop-filter: blur(10px) saturate(1.6) !important;
+			-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+			transform: translateZ(0);
+		}
+		@supports (appearance: base-select) {
+			:root[data-darkmode="true"] ::picker(select) {
+				background: rgba(28, 28, 30, 0.88) !important;
+				border: 1px solid var(--os-lg-rim);
+				box-shadow: var(--os-lg-shadow);
+				backdrop-filter: blur(10px) saturate(1.6) !important;
+				-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+			}
+			:root:not([data-darkmode="true"]) ::picker(select) {
+				background: rgba(255, 255, 255, 0.88) !important;
+				border: 1px solid var(--os-lg-rim);
+				box-shadow: var(--os-lg-shadow);
+				backdrop-filter: blur(10px) saturate(1.6) !important;
+				-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+			}
 		}
 		:root:not([data-wallpaper]) .os-login {
 			border-radius: 28px;
@@ -261,11 +327,14 @@
 	/* ---------- Desktop Floating Liquid Glass Sidebar (>= 768px) ---------- */
 	@media (min-width: 768px) {
 		:root[data-sb] .os-sidebar {
-			background-color: var(--os-sidebar-glass);
-			border-inline-end: 0.5px solid var(--os-separator);
+			background-color: var(--os-lg-surface-elev);
+			background-image: var(--os-lg-sheen);
+			border-inline-end: 1px solid var(--os-lg-rim);
 			border-block: 0;
 			border-inline-start: 0;
-			box-shadow: none;
+			box-shadow: var(--os-lg-shadow);
+			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
 			padding: var(--os-space-4) var(--os-space-3);
 		}
 		:root[data-sb] .os-brandrow {
@@ -543,13 +612,45 @@
 			justify-content: space-between;
 			gap: var(--os-space-2);
 			padding: var(--os-space-2) var(--os-space-4);
-			background-color: var(--os-glass-bg);
+			background: transparent !important;
 			border-inline-end: 0;
-			border-bottom: 0.5px solid var(--os-separator);
-			box-shadow: inset 0 1px 0 var(--os-glass-highlight);
-			backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
-			-webkit-backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
+			border-bottom: 1px solid var(--os-lg-rim);
+			box-shadow: var(--os-lg-shadow);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
 			overflow: visible;
+		}
+		:root[data-sb] .os-sidebar::before,
+		.os-sidebar::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			pointer-events: none;
+			background-color: var(--os-lg-surface-elev);
+			background-image: var(--os-lg-sheen);
+			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+		}
+		:root[data-darkmode="true"] .os-sidebar ul.nav ul,
+		:root[data-darkmode="true"] .os-sidebar ul.nav > li.has-sub.open > ul {
+			background: rgba(28, 28, 30, 0.88) !important;
+			border: 1px solid var(--os-lg-rim);
+			border-radius: var(--os-radius-lg);
+			box-shadow: var(--os-lg-shadow);
+			backdrop-filter: blur(10px) saturate(1.6) !important;
+			-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+			transform: translateZ(0);
+		}
+		:root:not([data-darkmode="true"]) .os-sidebar ul.nav ul,
+		:root:not([data-darkmode="true"]) .os-sidebar ul.nav > li.has-sub.open > ul {
+			background: rgba(255, 255, 255, 0.88) !important;
+			border: 1px solid var(--os-lg-rim);
+			border-radius: var(--os-radius-lg);
+			box-shadow: var(--os-lg-shadow);
+			backdrop-filter: blur(10px) saturate(1.6) !important;
+			-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+			transform: translateZ(0);
 		}
 		:root[data-sb] .os-brandrow,
 		.os-brandrow {
@@ -1044,9 +1145,10 @@
 		text-transform: uppercase;
 	}
 
-	/* ---------- Accessibility states (apple-design-skill liquid-glass.md Review Checklist #5) ---------- */
-	@media (prefers-reduced-transparency: reduce) {
+	/* ---------- Accessibility states (prefers-reduced-transparency / contrast / motion) ---------- */
+	@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
 		:root:not([data-wallpaper]) .os-sidebar,
+		:root:not([data-wallpaper]) .os-sidebar::before,
 		:root:not([data-wallpaper]) .os-topbar,
 		:root:not([data-wallpaper]) .os-dock,
 		:root:not([data-wallpaper]) .os-dock-sheet,
@@ -1055,11 +1157,10 @@
 		:root:not([data-wallpaper]) .os-search-box,
 		:root:not([data-wallpaper]) .cbi-dropdown[open] > ul.dropdown,
 		:root:not([data-wallpaper]) .dropdown-menu,
-		:root:not([data-wallpaper]):not([data-sb]) .os-sidebar ul.nav ul,
-		:root:not([data-wallpaper])[data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul {
-			background: var(--os-bg-elevated);
-			backdrop-filter: none;
-			-webkit-backdrop-filter: none;
+		:root:not([data-wallpaper]) .os-sidebar ul.nav ul {
+			background: var(--os-panel) !important;
+			backdrop-filter: none !important;
+			-webkit-backdrop-filter: none !important;
 		}
 	}
 	@media (prefers-contrast: more) {

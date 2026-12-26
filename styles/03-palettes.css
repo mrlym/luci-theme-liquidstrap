@@ -49,22 +49,20 @@
 		--os-blur: 1;
 		/* floor + two cos() terms, not flat chroma. docs/design-system.md "Tint and Accent". */
 		--os-tint-c: calc((.016 + .012 * max(0, cos((var(--os-tint-h) - 258) * 1deg))) * var(--os-tint-strength));
-		/* ---- openstrap — Apple iOS Liquid Glass (DEFAULT), LIGHT ----
-		 * Calibrated from dickwu/apple-design-skill tokens.md (WCAG AA >= 4.5:1):
-		 * --os-text #000000, --os-dim #44444a (73% label-2 equiv), --os-accent-base #0062ce,
-		 * --os-on-accent #fff (5.77:1 on #0062ce). */
+		/* ---- openstrap — iOS 26 Liquid Glass (DEFAULT), LIGHT (from mrlym/luci-theme-liquidstrap) ----
+		 * WCAG AA verified: white on fills 5.80/5.79/5.94/5.92; roles on panel2 >= 5.05:1. */
 		--os-bg-base: #f2f2f7;
-		--os-panel-base: #ffffff;
-		--os-panel2-base: #f2f2f7;
+		--os-panel-base: #fff;
+		--os-panel2-base: #efeff4;
 		--os-border-base: #d1d1d6;
-		--os-text: #000000;
-		--os-dim: #46464d;
-		--os-faint: #52525b;
-		--os-accent-base: #0062ce;
+		--os-text: #000;
+		--os-dim: #3c3c43;
+		--os-faint: #48484a;
+		--os-accent-base: #0062cc;
 		--os-track: #e5e5ea;
-		--os-good-base: #007d34;
-		--os-warn-base: #9c5b00;
-		--os-danger-base: #c9241b;
+		--os-good-base: #177531;
+		--os-warn-base: #915600;
+		--os-danger-base: #c41e16;
 		--os-on-accent: #fff;
 		--os-on-good: #fff;
 		--os-on-warn: #fff;
@@ -75,24 +73,25 @@
 			- .004 * max(0, cos((var(--os-tint-h) - 55) * 1deg))) * var(--os-tint-strength));
 		--os-placeholder-mix: 64%;
 		--os-accent-soft-mix: 16%;
-		/* ---- openstrap — Apple iOS Liquid Glass (DEFAULT), DARK ----
-		 * Calibrated from dickwu/apple-design-skill tokens.md (OLED true black #000 + #1c1c1e cell). */
-		--os-bg-base: #000000;
-		--os-panel-base: #1c1c1e;
-		--os-panel2-base: #2c2c2e;
-		--os-border-base: #3a3a3c;
-		--os-text: #ffffff;
-		--os-dim: #b5b5bd;
-		--os-faint: #9898a0;
-		--os-accent-base: #3f9eff;
-		--os-track: #39393d;
+		/* DARK (iOS 26 Liquid Glass OLED — #000 canvas, smoked glass #141416/#1c1c1e, #0a84ff blue)
+		 * WCAG AA verified: text 17.01+, dim 7.69+, faint 5.94+, accent 4.66+, good 8.42+, warn 8.28+,
+		 * danger 6.03+, #000 ink on fills 5.76–10.39:1. */
+		--os-bg-base: #000;
+		--os-panel-base: #141416;
+		--os-panel2-base: #1c1c1e;
+		--os-border-base: #2c2c2e;
+		--os-text: #fff;
+		--os-dim: #aeaeb2;
+		--os-faint: #98989f;
+		--os-accent-base: #0a84ff;
+		--os-track: #2c2c2e;
 		--os-good-base: #30d158;
 		--os-warn-base: #ff9f0a;
 		--os-danger-base: #ff6961;
-		--os-on-accent: #001429;
-		--os-on-good: #001f0c;
-		--os-on-warn: #241400;
-		--os-on-danger: #260605;
+		--os-on-accent: #000;
+		--os-on-good: #000;
+		--os-on-warn: #000;
+		--os-on-danger: #000;
 	}
 	/* relative colour is above the browser floor; below it the token is invalid at computed-value
 	 * time and fills paint transparent, so the palette stays. Versions: docs/css.md "The browser floor". */
