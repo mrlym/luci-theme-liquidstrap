@@ -54,7 +54,7 @@ function enumAxis(key, attr, on, off) {
 	return listAxis(key, attr, [ on ], off);
 }
 
-const OS_RADIUS_DEFAULT = 14;
+const OS_RADIUS_DEFAULT = 18;
 
 const OS_HEX_RE = /^#[0-9a-f]{6}$/i;
 /* 0 | 1..360 | '#rrggbb', from anything: localStorage (always a string), the router default (a uci
@@ -190,7 +190,7 @@ const WARN = colorAxis('os-warn', 'data-warn', '--os-warn-h', '--os-warn', '--os
 const DANGER = colorAxis('os-danger', 'data-danger', '--os-danger-h', '--os-danger', '--os-on-danger');
 
 /* Rounding: the propAxis instance, --os-radius-base in px. */
-const RADIUS = propAxis('os-radius', 'rounding', '--os-radius-base', 0, 20, OS_RADIUS_DEFAULT, (v) => (v + 'px'));
+const RADIUS = propAxis('os-radius', 'rounding', '--os-radius-base', 0, 28, OS_RADIUS_DEFAULT, (v) => (v + 'px'));
 
 /* Content width: how far the reader lets the column grow past --os-content-max's own 1280px; the
  * range is bounded in 02-tokens.css. It re-runs the fit. */
@@ -239,7 +239,7 @@ const BAR_OP = glassAxis('os-bar-opacity', 'bar_opacity', '--os-bar-opacity', 'd
 /* Open submenus On hover / On click: 'click' keeps the bar dropdowns and rail flyouts shut until clicked, as a tap does
  * (20-shell.css drops their :hover rules, os-chrome.js stops a pointer closing them); 'hover' = bare :root */
 const SUBMENU_OPEN = enumAxis('os-submenu-open', 'data-submenu-open', 'click', 'hover');
-const MATERIALS = [ 'flat', 'acrylic' ];	/* the non-default values; 'frosted' = bare :root */
+const MATERIALS = [ 'flat', 'acrylic', 'liquid' ];	/* the non-default values; 'frosted' = bare :root */
 const MATERIAL = listAxis('os-material', 'data-material', MATERIALS, 'frosted');
 /* Frosted's and Acrylic's blur as a share of the material's own radius, 100 = as designed */
 const BLUR = propAxis('os-blur', 'blur', '--os-blur', 0, 200, 100, (v) => String(v / 100));
@@ -253,7 +253,7 @@ const saveSettings = (values) => _uciSet('openstrap', 'settings', values).then((
 /* The one list of axes. Its keys are the uci option names Save-as-default writes (and partials/head.ut
  * stamps back into window.__osSD); `key` is the localStorage key, `ax` the axis object. */
 const AXES = {
-	layout: { key: 'os-layout', ax: { current: prefs.currentLayout, def: () => prefs.sd('layout') || 'sidebar', apply: prefs.applyLayout }, builtin: 'sidebar' },
+	layout: { key: 'os-layout', ax: { current: prefs.currentLayout, def: () => prefs.sd('layout') || 'top', apply: prefs.applyLayout }, builtin: 'top' },
 	darkmode: { key: 'os-darkmode', ax: { current: prefs.currentMode, def: prefs.modeDefault, apply: prefs.applyMode }, builtin: 'dark' },
 	palette: { key: 'os-palette', ax: PALETTE, builtin: 'openstrap' },
 	wallpaper: { key: 'os-wallpaper', ax: WALLPAPER, builtin: 'off' },

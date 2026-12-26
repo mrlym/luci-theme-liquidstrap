@@ -320,7 +320,7 @@ function build() {
 		group(_('Palette', 'openstrap'), (label) => selectCtl(axes.palette.current(), [
 			[ 'openstrap', 'Liquid Glass' ],
 			[ 'openbox', 'Open-Box' ],
-			[ 'footstrap', 'Footstrap' ],
+			[ 'footstrap', 'Footstrap (Primer)' ],
 			[ 'hicontrast', 'Hi-Contrast' ],
 			[ 'bootstrap', 'Bootstrap' ],
 			/* names another package, luci-theme-openwrt-2020, whose colourway this is */
@@ -492,7 +492,8 @@ function build() {
 			group(_('Material', 'openstrap'), (lbl) => segCtl(axes.material.current(), [
 				[ 'flat',    _('Flat', 'openstrap') ],
 				[ 'frosted', _('Frosted', 'openstrap') ],
-				[ 'acrylic', _('Acrylic', 'openstrap') ]
+				[ 'acrylic', _('Acrylic', 'openstrap') ],
+				[ 'liquid',  _('Liquid Glass', 'openstrap') ]
 			], bump(axes.material.apply), lbl), { cls: 'os-ap-glass os-ap-material' }),
 			group(_('Blur', 'openstrap'),
 				(lbl) => sliderCtl(axes.blur, bump(axes.blur.apply), lbl, { step: 10 }), { cls: 'os-ap-glass os-ap-material os-ap-blur' })

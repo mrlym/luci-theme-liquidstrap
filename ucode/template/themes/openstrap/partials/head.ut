@@ -18,7 +18,7 @@
 		layout: [ 'sidebar', 'top' ], darkmode: [ 'auto', 'light', 'dark' ],
 		palette: [ 'openstrap', 'openbox', 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ], wallpaper: [ 'off', 'pattern', 'file' ],
 		pattern_ink: [ 'theme', 'original' ], autocollapse: [ 'on', 'off' ], submenu_open: [ 'hover', 'click' ],
-		density: [ 'compact', 'normal', 'large' ], material: [ 'flat', 'frosted', 'acrylic' ]
+		density: [ 'compact', 'normal', 'large' ], material: [ 'flat', 'frosted', 'acrylic', 'liquid' ]
 	})
 		if (index(l, fs_defaults[k]) >= 0)
 			_sd[k] = fs_defaults[k];
@@ -26,7 +26,7 @@
 	   starts at 0 and int(null) is 0. content_width is how far the column may grow past
 	   --os-content-max's 1280px default, pattern_size the tile edge in px, the opacities 100 = solid. */
 	for (let k, r in {
-		content_width: [ 1280, 3840 ], rounding: [ 0, 20 ], tint_strength: [ 0, 200 ], photo_dim: [ 0, 100 ],
+		content_width: [ 1280, 3840 ], rounding: [ 0, 28 ], tint_strength: [ 0, 200 ], photo_dim: [ 0, 100 ],
 		pattern_size: [ 40, 1600 ], pattern_strength: [ 0, 100 ], card_opacity: [ 0, 100 ],
 		bar_opacity: [ 0, 100 ], blur: [ 0, 200 ], text_size: [ 80, 150 ]
 	}) {
@@ -104,7 +104,7 @@
 	data-sb marks the vertical sidebar actually drawn (sidebar layout, not narrow), so its rules carry
 	one short guard. Here it follows the stamp; fitShell() clears it when narrow.
 #}
-<html lang="{{ dispatcher.lang }}" dir="{{ _rtl ? 'rtl' : 'ltr' }}" data-layout="{{ _sd.layout == 'top' ? 'top' : 'sidebar' }}"{{ _sd.layout == 'top' ? '' : ' data-sb' }}>
+<html lang="{{ dispatcher.lang }}" dir="{{ _rtl ? 'rtl' : 'ltr' }}" data-layout="{{ _sd.layout == 'sidebar' ? 'sidebar' : 'top' }}"{{ _sd.layout == 'sidebar' ? ' data-sb' : '' }}>
 	<head>
 		<meta charset="utf-8">
 		{#
@@ -200,8 +200,8 @@
 					num('content-width', 1280, 3840, 1280, '--os-content-max', 'px');
 					/* Text size: <html>'s font-size as a share of the browser's own (every rem token). */
 					num('text-size', 80, 150, 100, '--os-text-size', '%');
-					/* Rounding 0-20px (the control and chip radii derive from it). */
-					num('radius', 0, 20, 14, '--os-radius-base', 'px', 'rounding');
+					/* Rounding 0-28px (the control and chip radii derive from it). */
+					num('radius', 0, 28, 18, '--os-radius-base', 'px', 'rounding');
 					/* The five colour axes: Tint (page canvas), Accent and the three status colours. Each
 					   is off, a hue 1-360 rotating the palette colour, or #rrggbb replacing it; mirrors
 					   colorAxis()/normColor(). The property is set BEFORE the attribute that switches the
@@ -272,7 +272,7 @@
 					};
 					glass('card-opacity', '--os-card-opacity', 'glass');
 					glass('bar-opacity', '--os-bar-opacity', 'glass-bar');
-					list('material', [ 'flat', 'acrylic' ]);
+					list('material', [ 'flat', 'acrylic', 'liquid' ]);
 					/* Frosted's and Acrylic's blur, same shape as the tint strength */
 					num('blur', 0, 200, 100, '--os-blur');
 				} catch (e) {}

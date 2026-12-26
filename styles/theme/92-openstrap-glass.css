@@ -1,52 +1,35 @@
 @layer theme {
-	/* APPLE iOS LIQUID GLASS DESIGN LAYER
-	 * Distilled from dickwu/apple-design-skill (references/hig/liquid-glass.md, tokens.md,
-	 * assets/apple-style.css). Loaded at 92-* (after 20-shell, 25-progressbar, 30-tables,
-	 * 40-tabs, 55-buttons, 60-inputs, 90-responsive).
-	 *
-	 * Architecture — strictly TWO layers:
-	 *   1. Content layer  (.cbi-section, .panel, cards, lists, tables): crisp Apple grouped
-	 *      surfaces (#ffffff light / #1c1c1e dark), concentric 22/14/10 radii, 0.5px separators.
-	 *      NO Liquid Glass stacked on content containers.
-	 *   2. Functional layer (.os-sidebar, .os-topbar, .os-dock, .os-dock-sheet, .modal,
-	 *      .os-search-box, dropdown popovers): true Regular Liquid Glass — backdrop-filter
-	 *      blur(24px) saturate(180%), neutral translucent fill, 0.5px specular border, top-edge
-	 *      highlight, scroll edge fade, and opaque accessibility fallbacks. */
+	/* iOS 26 Liquid Glass surface craft — faithfully aligned with mrlym/luci-theme-liquidstrap
+	 * (styles/theme/18-liquid-glass.css): smoked translucent capsules, specular edge rims,
+	 * diagonal Fresnel sheen, and OLED-black high-contrast hierarchy.
+	 * Loaded at 92-* (after 20-shell, 25-progressbar, 30-tables, 40-tabs, 55-buttons, 60-inputs,
+	 * 65-dropdown, 90-responsive). */
 
-	/* ---------- Luminous backdrop layer (gives Liquid Glass rich ambient light to refract) ---------- */
+	/* Ambient glow layer: hidden by default so Liquid Glass uses pure #000 / #f2f2f7 like liquidstrap;
+	 * enabled only for the opt-in Open-Box palette without a wallpaper. */
 	.os-ambient {
+		display: none;
 		position: fixed;
 		inset: 0;
 		z-index: -2;
 		pointer-events: none;
 		background: var(--os-ambient-bg);
 	}
-	:root[data-wallpaper="pattern"] .os-ambient,
-	:root[data-wallpaper="file"] .os-ambient {
-		display: none;
+	:root[data-palette="openbox"]:not([data-wallpaper]) .os-ambient {
+		display: block;
+	}
+	:root[data-palette="openbox"]:not([data-wallpaper]) body,
+	:root[data-palette="openbox"]:not([data-wallpaper]) .os-main,
+	:root[data-palette="openbox"]:not([data-wallpaper]) footer.os-footer {
+		background: transparent;
 	}
 
-	@media screen {
-		:root:not([data-wallpaper]) body,
-		:root:not([data-wallpaper]) .os-main,
-		:root:not([data-wallpaper]) footer.os-footer {
-			background: transparent;
-		}
-		:root:not([data-wallpaper]) {
-			background-color: var(--os-bg);
-			-webkit-font-smoothing: antialiased;
-			text-rendering: optimizeLegibility;
-		}
-	}
-
-	/* ---------- Opt-in Open-Box palette ambient override ---------- */
+	/* Opt-in Open-Box palette ambient canvas */
 	:root[data-palette="openbox"] {
 		--os-ambient-bg:
 			radial-gradient(ellipse 58% 48% at 86% 6%, rgba(235, 118, 86, 0.28), transparent 74%),
 			radial-gradient(ellipse 52% 46% at 14% 12%, rgba(98, 192, 186, 0.22), transparent 72%),
 			#eef2f6;
-		--os-glass-surface: rgba(255, 255, 255, 0.84);
-		--os-sidebar-glass: rgba(229, 234, 240, 0.86);
 	}
 	:root[data-palette="openbox"][data-darkmode="true"] {
 		--os-ambient-bg:
@@ -54,86 +37,22 @@
 			radial-gradient(ellipse 54% 52% at 14% 48%, rgba(92, 118, 168, 0.24), transparent 72%),
 			radial-gradient(ellipse 68% 44% at 50% 98%, rgba(20, 184, 134, 0.14), transparent 72%),
 			#212934;
-		--os-glass-surface: rgba(42, 51, 65, 0.62);
-		--os-sidebar-glass: rgba(32, 40, 51, 0.76);
 	}
 
-	/* ---------- 1. CONTENT LAYER: Apple grouped elevated surfaces (NO glass blur stacking) ---------- */
 	@media screen {
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section,
-		:root:not([data-wallpaper]):not([data-palette]) .panel,
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-map > h2,
-		:root:not([data-wallpaper]):not([data-palette]) #view > h2,
-		:root:not([data-wallpaper]):not([data-palette]) h2 + .cbi-map-descr,
-		:root:not([data-wallpaper]):not([data-palette]) .alert-message:not(.btn) {
-			background-color: var(--os-glass-surface);
-			border: 0.5px solid var(--os-card-border);
-			box-shadow: var(--os-glass-edge), var(--os-card-shadow);
-		}
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section {
-			border-radius: var(--os-radius-xl);
-			padding: var(--os-space-5);
-		}
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-map > h2,
-		:root:not([data-wallpaper]):not([data-palette]) #view > h2 {
-			border-radius: var(--os-radius-xl);
-		}
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-map > h2:has(+ .cbi-map-descr),
-		:root:not([data-wallpaper]):not([data-palette]) #view > h2:has(+ .cbi-map-descr) {
-			border-radius: var(--os-radius-xl) var(--os-radius-xl) 0 0;
-			box-shadow: var(--os-glass-edge);
-		}
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-map > h2 + .cbi-map-descr,
-		:root:not([data-wallpaper]):not([data-palette]) #view > h2 + .cbi-map-descr {
-			border-radius: 0 0 var(--os-radius-xl) var(--os-radius-xl);
-		}
-
-		/* Nested items inside a grouped card use Apple neutral fill (--os-fill-neutral) */
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .cbi-section,
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .panel,
-		:root:not([data-wallpaper]):not([data-palette]) .cbi-section .ifacebox {
-			background-color: var(--os-glass-inset);
-			border: 0.5px solid var(--os-card-border);
-			box-shadow: none;
-			border-radius: var(--os-radius-lg);
-		}
-
-		/* Open-Box opt-in palette keeps frosted glass on outer panels; lift active card above
-		 * following siblings so open dropdowns/tooltips never clip behind the backdrop-filter stacking context */
-		:root:not([data-wallpaper])[data-palette="openbox"] .cbi-section,
-		:root:not([data-wallpaper])[data-palette="openbox"] .panel,
-		:root:not([data-wallpaper])[data-palette="openbox"] .os-login {
-			background-color: var(--os-glass-surface);
-			backdrop-filter: blur(22px) saturate(145%);
-			-webkit-backdrop-filter: blur(22px) saturate(145%);
-			border-radius: 20px;
-		}
-		:root:not([data-wallpaper])[data-palette="openbox"] :is(.cbi-section, .panel):is(:hover, :focus-within) {
-			position: relative;
-			z-index: var(--os-z-raise);
-		}
-		:root:not([data-wallpaper])[data-palette="openbox"] :is(.cbi-section, .panel):has(.cbi-dropdown[open]) {
-			position: relative;
-			z-index: var(--os-z-popover);
-		}
-	}
-
-	/* ---------- 2. FUNCTIONAL LAYER: True Liquid Glass (aligned with mrlym/luci-theme-liquidstrap) ---------- */
-	@media screen {
-		/* Put bar/rail/mobile backdrop-filter on ::before so .os-sidebar is NOT the backdrop root
-		 * of its own dropdown menus (ul.nav ul), letting desktop & mobile dropdowns blur page content. */
-		:root:not([data-wallpaper]) .os-sidebar {
+		/* ---------- Floating glass navigation bar & sidebar (from liquidstrap 18-liquid-glass.css) ---------- */
+		/* Put bar/rail backdrop-filter on ::before so .os-sidebar is not the backdrop root of its
+		 * own dropdown menus (.os-sidebar ul.nav ul), letting desktop & mobile dropdowns blur page content. */
+		.os-sidebar {
 			border-color: var(--os-lg-rim);
 			box-shadow: var(--os-lg-shadow);
 		}
-		:root:not([data-wallpaper]):not([data-sb]) .os-sidebar,
-		:root:not([data-wallpaper])[data-sb][data-rail] .os-sidebar {
+		:root:not([data-sb]) .os-sidebar,
+		:root[data-sb][data-rail] .os-sidebar {
 			background: transparent !important;
-			backdrop-filter: none;
-			-webkit-backdrop-filter: none;
 		}
-		:root:not([data-wallpaper]):not([data-sb]) .os-sidebar::before,
-		:root:not([data-wallpaper])[data-sb][data-rail] .os-sidebar::before {
+		:root:not([data-sb]) .os-sidebar::before,
+		:root[data-sb][data-rail] .os-sidebar::before {
 			content: "";
 			position: absolute;
 			inset: 0;
@@ -144,27 +63,34 @@
 			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
 			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
 		}
-		:root:not([data-wallpaper]) .os-login {
-			background-color: var(--os-lg-surface);
-			background-image: var(--os-lg-sheen);
-			border: 1px solid var(--os-lg-rim);
-			box-shadow: var(--os-lg-shadow);
-			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
-			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+		@media (max-width: 520px) {
+			.os-sidebar {
+				background: transparent !important;
+			}
+			.os-sidebar::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+				pointer-events: none;
+				background-color: var(--os-lg-surface-elev);
+				background-image: var(--os-lg-sheen);
+				backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+				-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+			}
 		}
-		:root:not([data-wallpaper]) .modal,
-		:root:not([data-wallpaper]) .os-search-box {
-			background-color: var(--os-lg-surface-elev);
-			background-image: var(--os-lg-sheen);
-			border: 1px solid var(--os-lg-rim);
-			box-shadow: var(--os-lg-shadow);
-			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
-			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+		@media (min-width: 521px) {
+			:root[data-sb]:not([data-rail]) .os-sidebar {
+				background-color: var(--os-lg-surface-elev);
+				background-image: var(--os-lg-sheen);
+				backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+				-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+			}
 		}
 
 		/* Dropdown & flyout menus: ~12% transparency (0.88 alpha) on desktop & mobile, dark & light.
-		 * Uses literal rgba() !important + 10px blur + translateZ(0) so Chrome & iOS Safari/WebKit
-		 * render real translucent blur over page content (matches mrlym/luci-theme-liquidstrap). */
+		 * Uses 10px blur + GPU compositing (translateZ(0)) so Chrome & iOS Safari / mobile WebKit
+		 * render backdrop-filter cleanly over page content inside the sticky .os-sidebar. */
 		:root[data-darkmode="true"]:not([data-sb]) .os-sidebar ul.nav ul,
 		:root[data-darkmode="true"]:not([data-sb]) .os-sidebar ul.nav > li.has-sub.open > ul,
 		:root[data-darkmode="true"][data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul,
@@ -191,6 +117,28 @@
 			-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
 			transform: translateZ(0);
 		}
+		@media (max-width: 767px) {
+			:root[data-darkmode="true"] .os-sidebar ul.nav ul,
+			:root[data-darkmode="true"] .os-sidebar ul.nav > li.has-sub.open > ul {
+				background: rgba(28, 28, 30, 0.88) !important;
+				border: 1px solid var(--os-lg-rim);
+				border-radius: var(--os-radius-lg);
+				box-shadow: var(--os-lg-shadow);
+				backdrop-filter: blur(10px) saturate(1.6) !important;
+				-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+				transform: translateZ(0);
+			}
+			:root:not([data-darkmode="true"]) .os-sidebar ul.nav ul,
+			:root:not([data-darkmode="true"]) .os-sidebar ul.nav > li.has-sub.open > ul {
+				background: rgba(255, 255, 255, 0.88) !important;
+				border: 1px solid var(--os-lg-rim);
+				border-radius: var(--os-radius-lg);
+				box-shadow: var(--os-lg-shadow);
+				backdrop-filter: blur(10px) saturate(1.6) !important;
+				-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
+				transform: translateZ(0);
+			}
+		}
 		@supports (appearance: base-select) {
 			:root[data-darkmode="true"] ::picker(select) {
 				background: rgba(28, 28, 30, 0.88) !important;
@@ -207,334 +155,200 @@
 				-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
 			}
 		}
-		:root:not([data-wallpaper]) .os-login {
-			border-radius: 28px;
-		}
-		:root:not([data-wallpaper]) .modal,
-		:root:not([data-wallpaper]) .os-search-box {
-			border-radius: var(--os-radius-xl);
-		}
-	}
 
-	/* Brand logo container — preserves default Footstrap OpenWrt icon */
-	.os-logo {
-		width: var(--os-btn-size);
-		height: var(--os-btn-size);
-		border: 0.5px solid var(--os-card-border);
-		background: var(--os-fill-neutral);
-		border-radius: var(--os-radius-sm);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		overflow: hidden;
-	}
-	.os-logo svg {
-		width: 1.25rem;
-		height: 1.25rem;
-		display: block;
-	}
-	.os-wordmark {
-		letter-spacing: -0.015em;
-		font-weight: var(--os-weight-bold);
-	}
-
-	/* ---------- Floating Liquid Glass Top Toolbar (Desktop >= 768px) ---------- */
-	.os-topbar {
-		display: none;
-	}
-	@media (min-width: 768px) {
-		:root[data-sb] .os-topbar {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: var(--os-space-3);
-			position: sticky;
-			top: 0;
-			z-index: var(--os-z-sticky);
-			min-height: 3.25rem;
-			margin: 12px var(--os-content-pad) 0;
-			padding: var(--os-space-2) var(--os-space-4);
+		/* ---------- Capsule / pill nav items & active glass pill ---------- */
+		.os-sidebar ul.nav > li > a,
+		.os-sidebar ul.nav ul a {
 			border-radius: var(--os-radius-pill);
-			background: var(--os-glass-bg);
-			border: 0.5px solid var(--os-glass-border);
-			box-shadow: var(--os-glass-shadow);
-			backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
-			-webkit-backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
+			transition: background var(--os-dur), color var(--os-dur), box-shadow var(--os-dur);
 		}
-	}
-	.os-topbar-left {
-		display: flex;
-		align-items: center;
-		gap: var(--os-space-2-5);
-		min-width: 0;
-		font-size: var(--os-type);
-		color: var(--os-dim);
-	}
-	.os-topbar-dot {
-		width: 7px;
-		height: 7px;
-		border-radius: 50%;
-		background: var(--os-switch-on);
-		box-shadow: 0 0 8px color-mix(in srgb, var(--os-switch-on) 55%, transparent);
-		flex: 0 0 auto;
-	}
-	.os-topbar-title {
-		color: var(--os-text);
-		font-weight: 600;
-		letter-spacing: -0.01em;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-	.os-topbar-sep {
-		color: var(--os-separator);
-		user-select: none;
-	}
-	.os-topbar-accent {
-		color: var(--os-dim);
-		font-weight: 500;
-		white-space: nowrap;
-	}
-	.os-topbar-right {
-		display: flex;
-		align-items: center;
-		gap: var(--os-space-2);
-		flex: 0 0 auto;
-	}
-	/* Monochrome pill on Liquid Glass (Apple HIG: keep brand color off secondary toolbar controls) */
-	.os-topbar-link {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--os-space-1-5);
-		padding: 5px 12px;
-		border-radius: var(--os-radius-pill);
-		font-size: var(--os-type-xs);
-		font-weight: 600;
-		color: var(--os-text);
-		text-decoration: none;
-		border: 0.5px solid var(--os-card-border);
-		background: var(--os-fill-neutral);
-		transition: background var(--os-dur), transform var(--os-dur) var(--os-ease-spring);
-	}
-	.os-topbar-link:hover {
-		background: var(--os-fill-strong);
-		text-decoration: none;
-	}
-	.os-topbar-link:active {
-		transform: scale(0.96);
-	}
+		.os-sidebar ul.nav > li > a.active,
+		.os-sidebar ul.nav ul a.active,
+		.os-modemenu li.active a {
+			background: var(--os-lg-pill-active);
+			color: var(--os-accent);
+			box-shadow: inset 0 1px 0 var(--os-lg-rim), 0 1px 2px rgb(0 0 0 / .28);
+		}
+		.os-sidebar ul.nav > li > a:hover:not(.active),
+		.os-sidebar ul.nav ul a:hover:not(.active) {
+			background: color-mix(in srgb, var(--os-text) 8%, transparent);
+			color: var(--os-text);
+		}
 
-	/* ---------- Desktop Floating Liquid Glass Sidebar (>= 768px) ---------- */
-	@media (min-width: 768px) {
-		:root[data-sb] .os-sidebar {
+		/* Top-right chrome pill buttons (.os-themerow, .os-logout, .os-mode-btn, #indicators) */
+		.os-themerow,
+		.os-logout,
+		.os-mode-btn,
+		.os-sidebar #indicators > span {
+			border-radius: var(--os-radius-pill);
+			background-color: var(--os-lg-surface);
+			background-image: var(--os-lg-sheen);
+			border: 1px solid var(--os-lg-rim);
+			box-shadow: inset 0 1px 0 var(--os-lg-rim-hi);
+		}
+
+		/* ---------- Liquid Glass cards, sections, login & alerts ---------- */
+		:root:not([data-glass]) :is(.cbi-section, .cbi-map > .cbi-section-node, .panel, .os-login,
+			.alert-message:not(.btn), .os-search-box):not(:is(.cbi-section, .cbi-section-node, .panel, .os-login, .modal) *) {
+			background-color: var(--os-lg-surface);
+			background-image: var(--os-lg-sheen);
+			border: 1px solid var(--os-lg-rim);
+			box-shadow: var(--os-lg-shadow);
+		}
+		/* Lift any card holding an open .cbi-dropdown above following siblings so popovers never clip */
+		:is(.cbi-section, .panel):is(:hover, :focus-within) {
+			position: relative;
+			z-index: var(--os-z-raise);
+		}
+		:is(.cbi-section, .panel):has(.cbi-dropdown[open]) {
+			position: relative;
+			z-index: var(--os-z-popover);
+		}
+		/* Open-Box opt-in palette keeps frosted glass blur on outer cards */
+		:root[data-palette="openbox"]:not([data-wallpaper]) :is(.cbi-section, .panel, .os-login) {
+			backdrop-filter: blur(22px) saturate(145%);
+			-webkit-backdrop-filter: blur(22px) saturate(145%);
+		}
+		.modal {
 			background-color: var(--os-lg-surface-elev);
 			background-image: var(--os-lg-sheen);
-			border-inline-end: 1px solid var(--os-lg-rim);
-			border-block: 0;
-			border-inline-start: 0;
+			border: 1px solid var(--os-lg-rim);
+			border-radius: calc(var(--os-radius-lg) + 4px);
 			box-shadow: var(--os-lg-shadow);
 			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
 			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
-			padding: var(--os-space-4) var(--os-space-3);
 		}
-		:root[data-sb] .os-brandrow {
-			padding-inline: var(--os-space-1-5);
-			padding-block: 0 var(--os-space-4);
-		}
-		:root[data-sb] .os-railtoggle {
-			border: 0.5px solid var(--os-card-border);
-			background: var(--os-fill-neutral);
+
+		/* ---------- iOS 26 floating capsule tab bar & segmented controls ---------- */
+		.tabs,
+		.cbi-tabmenu {
+			background-color: var(--os-lg-surface);
+			background-image: var(--os-lg-sheen);
+			border: 1px solid var(--os-lg-rim);
 			border-radius: var(--os-radius-pill);
-			color: var(--os-dim);
-			transition: background var(--os-dur), color var(--os-dur), transform var(--os-dur) var(--os-ease-spring);
+			box-shadow: var(--os-lg-shadow);
+			padding: var(--os-space-1);
 		}
-		:root[data-sb] .os-railtoggle:hover {
-			background: var(--os-fill-strong);
-			color: var(--os-text);
-		}
-		:root[data-sb] .os-railtoggle:active { transform: scale(0.94); }
-
-		/* Monochrome navigation items on Liquid Glass sidebar (Apple HIG Sidebars) */
-		:root[data-sb] .os-sidebar ul.nav > li > a {
-			min-height: 40px;
+		.cbi-section .tabs,
+		.cbi-section .cbi-tabmenu:not(.mode):not(.map) {
+			background-color: color-mix(in srgb, var(--os-text) 6%, transparent);
+			background-image: none;
+			border-color: var(--os-lg-rim);
 			border-radius: var(--os-radius-pill);
-			border: 0.5px solid transparent;
-			padding: var(--os-space-2) var(--os-space-3-5);
-			color: var(--os-text);
-			font-weight: 500;
-			transition: background var(--os-dur), border-color var(--os-dur), color var(--os-dur), transform var(--os-dur) var(--os-ease-spring);
+			box-shadow: inset 0 1px 2px rgb(0 0 0 / .24);
 		}
-		:root[data-sb] .os-sidebar ul.nav > li > a .os-ico {
-			color: var(--os-dim);
-			transition: color var(--os-dur);
+		.tabs > li,
+		.cbi-tabmenu > li,
+		.tabs > li > a,
+		.cbi-tabmenu > li > a {
+			border-radius: var(--os-radius-pill);
 		}
-		:root[data-sb] .os-sidebar ul.nav > li > a:hover {
-			background: var(--os-fill-neutral);
-		}
-		:root[data-sb] .os-sidebar ul.nav > li > a:active {
-			transform: scale(0.98);
-		}
-		/* Active selection: subtle elevated glass pill + Apple system blue icon/label */
-		:root[data-sb] .os-sidebar ul.nav > li > a.active,
-		:root[data-sb] .os-sidebar ul.nav > li.active > a:not(.active) {
-			background: var(--os-nav-pill-bg);
-			border-color: var(--os-nav-pill-border);
-			box-shadow: var(--os-nav-pill-shadow);
+		.tabs > li.active > a,
+		.cbi-tabmenu > li.cbi-tab > a {
+			background: var(--os-lg-pill-active);
 			color: var(--os-accent);
-			font-weight: 600;
+			box-shadow: inset 0 1px 0 var(--os-lg-rim-hi), 0 2px 8px rgb(0 0 0 / .35);
 		}
-		:root[data-sb] .os-sidebar ul.nav > li > a.active .os-ico,
-		:root[data-sb] .os-sidebar ul.nav > li.active > a:not(.active) .os-ico {
+
+		/* Segmented control pill (Appearance page) */
+		.os-seg {
+			border-radius: var(--os-radius-pill);
+			background-color: var(--os-lg-surface);
+			border: 1px solid var(--os-lg-rim);
+			box-shadow: inset 0 1px 2px rgb(0 0 0 / .25);
+		}
+		.os-seg span {
+			border-radius: var(--os-radius-pill);
+		}
+		.os-seg input:checked + span {
+			background: var(--os-lg-pill-active);
 			color: var(--os-accent);
+			box-shadow: inset 0 1px 0 var(--os-lg-rim-hi), 0 1px 4px rgb(0 0 0 / .32);
 		}
-		:root[data-sb] .os-sidebar ul.nav ul a {
-			border-radius: var(--os-radius-sm);
-			padding: var(--os-space-1-5) var(--os-space-3);
-			font-weight: 400;
-			color: var(--os-dim);
-			transition: background var(--os-dur), color var(--os-dur);
-		}
-		:root[data-sb] .os-sidebar ul.nav ul a:hover {
-			background: var(--os-fill-neutral);
-			color: var(--os-text);
-		}
-		:root[data-sb] .os-sidebar ul.nav ul a.active {
-			background: var(--os-accent-soft);
-			color: var(--os-accent);
-			font-weight: 600;
-		}
-		:root[data-sb] .os-sidebar ul.nav > li.open > ul {
-			border-inline-start: 0.5px solid var(--os-separator);
-			margin-inline-start: var(--os-space-6);
-		}
-	}
 
-	/* ---------- Sidebar Compact Telemetry Card ---------- */
-	.os-sb-stats { display: none; }
-	@media (min-width: 768px) {
-		:root[data-sb]:not([data-rail]) .os-sb-stats {
-			display: flex;
-			flex-direction: column;
-			gap: var(--os-space-2);
-			margin: var(--os-space-2) 0 var(--os-space-2-5);
-			padding: var(--os-space-3);
-			border-radius: var(--os-radius-lg);
-			background: var(--os-fill-neutral);
-			border: 0.5px solid var(--os-card-border);
-			font-variant-numeric: tabular-nums;
+		/* ---------- Capsule buttons with specular glass rim ---------- */
+		.cbi-button,
+		.btn,
+		input[type="button"],
+		input[type="submit"],
+		input[type="reset"] {
+			border-radius: var(--os-radius-pill);
+			background-image: var(--os-lg-sheen);
+			border-color: var(--os-lg-rim);
+			box-shadow: inset 0 1px 0 var(--os-lg-rim-hi);
 		}
-	}
-	.os-sb-head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--os-space-2);
-		font-size: var(--os-type-xs);
-		font-weight: 600;
-		color: var(--os-text);
-	}
-	.os-sb-badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 5px;
-		color: var(--os-text);
-		font-size: var(--os-type-xs);
-		font-weight: 600;
-	}
-	.os-sb-badge::before {
-		content: "";
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--os-switch-on);
-	}
-	.os-sb-metrics {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--os-space-1-5);
-	}
-	.os-sb-m {
-		display: flex;
-		flex-direction: column;
-		gap: 1px;
-		min-width: 0;
-	}
-	.os-sb-m span {
-		font-size: var(--os-type-2xs);
-		color: var(--os-dim);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-	.os-sb-m strong {
-		font-size: var(--os-type-xs);
-		font-weight: 600;
-		color: var(--os-text);
-		white-space: nowrap;
-	}
-	.os-sb-m strong.is-good { color: var(--os-good); }
-	.os-sb-m strong.is-warn { color: var(--os-warn); }
-	.os-sb-m strong.is-info { color: var(--os-accent); }
-	.os-sb-bar {
-		display: flex;
-		height: 5px;
-		border-radius: var(--os-radius-pill);
-		background: var(--os-fill-strong);
-		overflow: hidden;
-		gap: 1px;
-	}
-	.os-sb-bar-used {
-		background: var(--os-switch-on);
-		height: 100%;
-		border-radius: var(--os-radius-pill) 0 0 var(--os-radius-pill);
-		transition: width var(--os-dur-fill) var(--os-ease-spring);
-	}
-	.os-sb-bar-buf {
-		background: var(--os-warn);
-		height: 100%;
-		transition: width var(--os-dur-fill) var(--os-ease-spring);
-	}
-	.os-sb-bar-cache {
-		background: var(--os-info);
-		height: 100%;
-		transition: width var(--os-dur-fill) var(--os-ease-spring);
-	}
+		.cbi-button:hover,
+		.btn:hover,
+		input[type="button"]:hover,
+		input[type="submit"]:hover,
+		input[type="reset"]:hover {
+			border-color: var(--os-lg-rim-hi);
+		}
+		.cbi-button-action,
+		.cbi-button-action.important,
+		.btn.primary,
+		.btn.info,
+		.cbi-button-positive,
+		.btn.success,
+		.cbi-button-negative,
+		.cbi-button-negative.important,
+		.cbi-button-remove,
+		.btn.danger,
+		.btn.error {
+			background-image: linear-gradient(180deg, rgb(255 255 255 / .22), transparent 55%);
+			box-shadow: inset 0 1px 0 rgb(255 255 255 / .36), 0 4px 14px -4px rgb(0 0 0 / .45);
+		}
 
-	/* Quick theme mode toggle & circular glass action buttons */
-	.os-mode-btn {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex: 0 0 auto;
-		width: var(--os-btn-size);
-		height: var(--os-btn-size);
-		padding: 0;
-		border: 0.5px solid var(--os-card-border);
-		border-radius: var(--os-radius-pill);
-		background: var(--os-fill-neutral);
-		color: var(--os-text);
-		cursor: pointer;
-		transition: background var(--os-dur), transform var(--os-dur) var(--os-ease-spring), color var(--os-dur);
-	}
-	.os-mode-btn:hover { background: var(--os-fill-strong); }
-	.os-mode-btn:active { transform: scale(0.94); }
-	.os-mode-btn .os-ico { width: 1.0625rem; height: 1.0625rem; }
-	.os-mode-btn .os-label { display: none; }
-	.os-ico-sun { display: none; }
-	:root[data-darkmode="true"] .os-ico-moon { display: none; }
-	:root[data-darkmode="true"] .os-ico-sun { display: block; }
+		/* Inputs & selects: clean iOS rounded pills with crisp focus halo */
+		input[type="text"],
+		input[type="password"],
+		input[type="search"],
+		input[type="number"],
+		input[type="email"],
+		input[type="url"],
+		select,
+		.cbi-dropdown:not(.btn):not(.cbi-button) {
+			border-color: var(--os-lg-rim);
+			box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 8%, transparent);
+		}
 
-	@media (min-width: 768px) {
-		:root[data-sb] .os-sb-actions {
+		/* ---------- iOS grouped list hairlines ---------- */
+		.cbi-value {
+			border-bottom-color: color-mix(in srgb, var(--os-text) 10%, transparent);
+		}
+		.table .tr {
+			border-color: color-mix(in srgb, var(--os-text) 10%, transparent);
+		}
+
+		/* Progress bar value above bar (never clipped in .cbi-value-field) */
+		.cbi-value-field > .cbi-progressbar {
+			width: 100%;
+			margin-inline-end: 0;
+			margin-block-start: calc(var(--os-type-xs) * var(--os-leading));
+		}
+		.cbi-value-field > .cbi-progressbar::after {
+			inset-inline: auto 0;
+			bottom: calc(100% + var(--os-space-1));
+			top: auto;
+			transform: none;
+		}
+
+		/* ---------- OpenStrap auxiliary chrome widgets ---------- */
+		.os-sb-actions {
 			display: flex;
 			align-items: center;
 			gap: var(--os-space-2);
+		}
+		:root:not([data-sb]) .os-sb-actions {
+			order: 3;
+			margin-inline-start: auto;
+		}
+		:root:not([data-sb]) .os-sidebar #indicators:not(:empty) ~ .os-sb-actions {
+			margin-inline-start: 0;
+		}
+		:root[data-sb] .os-sb-actions {
 			padding-top: var(--os-space-1);
 		}
-		:root[data-sb] .os-sb-actions .os-mode-btn { order: 1; margin-inline-start: 0; }
-		:root[data-sb] .os-sb-actions .os-themerow { order: 2; margin-inline-start: 0; }
-		:root[data-sb] .os-sb-actions .os-logout { order: 3; margin-inline-start: auto; }
-
 		:root[data-sb]:not([data-rail]) .os-sb-actions .os-themerow,
 		:root[data-sb]:not([data-rail]) .os-sb-actions .os-mode-btn,
 		:root[data-sb]:not([data-rail]) .os-sb-actions .os-logout {
@@ -543,647 +357,287 @@
 			flex: 0 0 auto;
 			padding: 0;
 			justify-content: center;
-			border-radius: var(--os-radius-pill);
-			border: 0.5px solid var(--os-card-border);
-			background: var(--os-fill-neutral);
-			color: var(--os-text);
-			transition: background var(--os-dur), transform var(--os-dur) var(--os-ease-spring), color var(--os-dur);
 		}
-		:root[data-sb]:not([data-rail]) .os-sb-actions .os-themerow:hover,
-		:root[data-sb]:not([data-rail]) .os-sb-actions .os-mode-btn:hover {
-			background: var(--os-fill-strong);
-			color: var(--os-text);
-		}
-		:root[data-sb]:not([data-rail]) .os-sb-actions .os-logout:hover {
-			background: color-mix(in srgb, var(--os-danger) 16%, transparent);
-			color: var(--os-danger);
-		}
-		:root[data-sb]:not([data-rail]) .os-sb-actions .os-themerow .os-label,
-		:root[data-sb]:not([data-rail]) .os-sb-actions .os-mode-btn .os-label,
-		:root[data-sb]:not([data-rail]) .os-sb-actions .os-logout .os-label { display: none; }
-		:root[data-sb][data-rail] .os-sb-actions {
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			gap: var(--os-space-1-5);
-		}
-		:root[data-sb][data-rail] .os-sb-actions .os-logout { margin-inline-start: 0; }
-		:root[data-sb][data-rail] .os-mode-btn { border: 0; background: transparent; }
-	}
-
-	/* Top layout (desktop) */
-	:root:not([data-sb]) .os-sb-actions {
-		display: flex;
-		align-items: center;
-		gap: var(--os-space-2);
-		order: 2;
-		margin-inline-start: auto;
-	}
-	:root:not([data-sb]) .os-sidebar #indicators:not(:empty) ~ .os-sb-actions { margin-inline-start: 0; }
-	:root:not([data-sb]) .os-themerow,
-	:root:not([data-sb]) .os-logout,
-	:root:not([data-sb]) .os-mode-btn {
-		border-radius: var(--os-radius-pill);
-		margin-inline-start: 0;
-	}
-
-	/* ---------- Mobile Layout & iOS Floating Liquid Glass Tab Bar (<= 767px) ---------- */
-	.os-dock,
-	.os-dock-sheet,
-	.os-dock-backdrop { display: none; }
-
-	@media (max-width: 767px) {
-		:root[data-sb] .os-shell,
-		.os-shell {
-			flex-direction: column;
-			height: auto;
-			min-height: 100svh;
-			overflow: visible;
-		}
-		:root[data-sb] .os-sidebar,
-		.os-sidebar {
-			width: 100%;
-			height: auto;
-			position: sticky;
-			top: 0;
-			z-index: var(--os-z-sticky);
-			flex-flow: row nowrap;
-			align-items: center;
-			justify-content: space-between;
-			gap: var(--os-space-2);
-			padding: var(--os-space-2) var(--os-space-4);
-			background: transparent !important;
-			border-inline-end: 0;
-			border-bottom: 1px solid var(--os-lg-rim);
-			box-shadow: var(--os-lg-shadow);
-			backdrop-filter: none;
-			-webkit-backdrop-filter: none;
-			overflow: visible;
-		}
-		:root[data-sb] .os-sidebar::before,
-		.os-sidebar::before {
-			content: "";
-			position: absolute;
-			inset: 0;
-			z-index: -1;
-			pointer-events: none;
-			background-color: var(--os-lg-surface-elev);
-			background-image: var(--os-lg-sheen);
-			backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
-			-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
-		}
-		:root[data-darkmode="true"] .os-sidebar ul.nav ul,
-		:root[data-darkmode="true"] .os-sidebar ul.nav > li.has-sub.open > ul {
-			background: rgba(28, 28, 30, 0.88) !important;
-			border: 1px solid var(--os-lg-rim);
-			border-radius: var(--os-radius-lg);
-			box-shadow: var(--os-lg-shadow);
-			backdrop-filter: blur(10px) saturate(1.6) !important;
-			-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
-			transform: translateZ(0);
-		}
-		:root:not([data-darkmode="true"]) .os-sidebar ul.nav ul,
-		:root:not([data-darkmode="true"]) .os-sidebar ul.nav > li.has-sub.open > ul {
-			background: rgba(255, 255, 255, 0.88) !important;
-			border: 1px solid var(--os-lg-rim);
-			border-radius: var(--os-radius-lg);
-			box-shadow: var(--os-lg-shadow);
-			backdrop-filter: blur(10px) saturate(1.6) !important;
-			-webkit-backdrop-filter: blur(10px) saturate(1.6) !important;
-			transform: translateZ(0);
-		}
-		:root[data-sb] .os-brandrow,
-		.os-brandrow {
-			order: 1;
-			flex: 1 1 auto;
-			min-width: 0;
-			max-width: none;
-			padding: 0;
-		}
-		:root[data-sb] .os-sidebar ul.nav,
-		:root[data-sb] .os-navlabel,
-		:root[data-sb] .os-spacer,
-		:root[data-sb] .os-railtoggle,
-		:root[data-sb] .os-sb-stats,
-		:root[data-sb] .os-modemenu,
-		.os-sidebar ul.nav,
-		.os-navlabel,
-		.os-spacer,
-		.os-railtoggle,
-		.os-sb-stats,
-		.os-modemenu { display: none; }
-
-		:root[data-sb] .os-sb-actions,
-		.os-sb-actions {
-			display: flex;
-			flex-direction: row;
-			align-items: center;
-			gap: var(--os-space-1-5);
-			order: 2;
-			flex: 0 0 auto;
+		:root[data-sb]:not([data-rail]) .os-sb-actions .os-logout {
 			margin-inline-start: auto;
-			padding-top: 0;
 		}
-		:root[data-sb] .os-sb-actions .os-mode-btn,
-		:root[data-sb] .os-sb-actions .os-themerow,
-		:root[data-sb] .os-sb-actions .os-logout,
-		.os-sb-actions .os-mode-btn,
-		.os-sb-actions .os-themerow,
-		.os-sb-actions .os-logout {
-			width: 36px;
-			height: 36px;
-			padding: 0;
-			justify-content: center;
-			margin-inline-start: 0;
-			border-radius: var(--os-radius-pill);
-			border: 0.5px solid var(--os-card-border);
-			background: var(--os-fill-neutral);
-			color: var(--os-text);
-		}
-		:root[data-sb] .os-sb-actions .os-label,
-		.os-sb-actions .os-label { display: none; }
-
-		:root[data-sb] .os-main,
-		.os-main {
-			height: auto;
-			overflow-y: visible;
-			padding-bottom: calc(var(--os-dock-h) + env(safe-area-inset-bottom));
-		}
-
-		/* Scroll edge fade so scrolling content softens gently beneath the floating tab bar */
-		.os-dock::before {
-			content: "";
-			position: fixed;
-			left: 50%;
-			bottom: calc(-1 * max(14px, env(safe-area-inset-bottom)));
-			transform: translateX(-50%);
-			width: 100vw;
-			height: 92px;
-			z-index: -1;
-			pointer-events: none;
-			background: linear-gradient(to top, color-mix(in srgb, var(--os-bg) 52%, transparent) 0%, transparent 100%);
-		}
-
-		/* iOS 26 Floating Liquid Glass Capsule Tab Bar */
-		.os-dock {
-			display: flex;
-			align-items: center;
-			justify-content: space-around;
-			gap: 4px;
-			position: fixed;
-			left: 50%;
-			bottom: max(14px, env(safe-area-inset-bottom));
-			transform: translateX(-50%);
-			z-index: var(--os-z-header);
-			width: min(calc(100% - 28px), 390px);
-			padding: 5px;
-			border-radius: 32px;
-			background: var(--os-dock-bg);
-			border: 0.5px solid var(--os-dock-border);
-			box-shadow: var(--os-dock-shadow);
-			backdrop-filter: blur(28px) saturate(190%);
-			-webkit-backdrop-filter: blur(28px) saturate(190%);
-		}
-		.os-dock-item {
-			flex: 1 1 0;
-			min-width: 44px;
-			min-height: 48px;
-			display: flex;
+		:root[data-sb]:not([data-rail]) .os-sb-actions .os-label { display: none; }
+		:root[data-sb][data-rail] .os-sb-actions {
 			flex-direction: column;
+			gap: var(--os-space-1-5);
+		}
+
+		.os-mode-btn {
+			display: flex;
 			align-items: center;
 			justify-content: center;
-			gap: 2px;
-			padding: 6px 8px;
-			border: 0.5px solid transparent;
-			border-radius: 26px;
-			background: transparent;
-			color: var(--os-dim);
-			font-family: var(--os-font-sans);
-			font-size: 10.5px;
-			font-weight: 500;
-			letter-spacing: 0.01em;
-			line-height: 1.1;
-			text-decoration: none;
+			flex: 0 0 auto;
+			width: var(--os-btn-size);
+			height: var(--os-btn-size);
+			padding: 0;
+			color: var(--os-text);
 			cursor: pointer;
-			transition: background var(--os-dur) var(--os-ease-spring), color var(--os-dur), transform var(--os-dur) var(--os-ease-spring), box-shadow var(--os-dur);
+			transition: background var(--os-dur), color var(--os-dur), border-color var(--os-dur);
 		}
-		.os-dock-item:active { transform: scale(0.92); }
-		.os-dock-item .os-ico { width: 22px; height: 22px; flex: 0 0 auto; }
-		.os-dock-item span {
-			max-width: 100%;
+		.os-mode-btn:hover { border-color: var(--os-lg-rim-hi); }
+		.os-mode-btn .os-ico { width: 1.0625rem; height: 1.0625rem; }
+		.os-mode-btn .os-label { display: none; }
+		.os-ico-sun { display: none; }
+		:root[data-darkmode="true"] .os-ico-moon { display: none; }
+		:root[data-darkmode="true"] .os-ico-sun { display: block; }
+
+		/* Floating Top Toolbar (desktop sidebar layout only) */
+		.os-topbar { display: none; }
+		@media (min-width: 768px) {
+			:root[data-sb] .os-topbar {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--os-space-3);
+				position: sticky;
+				top: 0;
+				z-index: var(--os-z-sticky);
+				min-height: 3.125rem;
+				margin: 12px var(--os-content-pad) 0;
+				padding: var(--os-space-2) var(--os-space-4);
+				border-radius: var(--os-radius-pill);
+				background-color: var(--os-lg-surface-elev);
+				background-image: var(--os-lg-sheen);
+				border: 1px solid var(--os-lg-rim);
+				box-shadow: var(--os-lg-shadow);
+				backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+				-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+			}
+		}
+		.os-topbar-left {
+			display: flex;
+			align-items: center;
+			gap: var(--os-space-2-5);
+			min-width: 0;
+			font-size: var(--os-type);
+			color: var(--os-dim);
+		}
+		.os-topbar-dot {
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background: var(--os-switch-on);
+			box-shadow: 0 0 8px color-mix(in srgb, var(--os-switch-on) 55%, transparent);
+			flex: 0 0 auto;
+		}
+		.os-topbar-title {
+			color: var(--os-text);
+			font-weight: 600;
+			white-space: nowrap;
 			overflow: hidden;
 			text-overflow: ellipsis;
-			white-space: nowrap;
 		}
-		.os-dock-item:hover {
-			color: var(--os-text);
-			text-decoration: none;
-		}
-		.os-dock-item.active {
-			background: var(--os-nav-pill-bg);
-			border-color: var(--os-nav-pill-border);
-			box-shadow: var(--os-nav-pill-shadow);
-			color: var(--os-accent);
-			font-weight: 600;
-		}
-
-		.os-dock-backdrop.open {
-			display: block;
-			position: fixed;
-			inset: 0;
-			z-index: calc(var(--os-z-header) - 2);
-			background: rgba(0, 0, 0, 0.24);
-		}
-		.os-dock-sheet.open {
-			display: flex;
-			flex-direction: column;
-			gap: 4px;
-			position: fixed;
-			left: 50%;
-			bottom: calc(max(14px, env(safe-area-inset-bottom)) + 74px);
-			transform: translateX(-50%);
-			z-index: calc(var(--os-z-header) - 1);
-			width: min(calc(100% - 28px), 390px);
-			max-height: min(62dvh, 460px);
-			overflow-y: auto;
-			padding: 12px;
-			border-radius: 26px;
-			background: var(--os-dock-bg);
-			border: 0.5px solid var(--os-dock-border);
-			box-shadow: var(--os-dock-shadow);
-			backdrop-filter: blur(28px) saturate(190%);
-			-webkit-backdrop-filter: blur(28px) saturate(190%);
-			animation: os-fade var(--os-dur-move) var(--os-ease-spring);
-		}
-		.os-dock-sheet-title {
-			padding: 4px 12px 8px;
+		.os-topbar-sep { color: var(--os-separator); user-select: none; }
+		.os-topbar-accent { color: var(--os-dim); font-weight: 500; white-space: nowrap; }
+		.os-topbar-right { display: flex; align-items: center; gap: var(--os-space-2); flex: 0 0 auto; }
+		.os-topbar-link {
+			display: inline-flex;
+			align-items: center;
+			padding: 4px 12px;
+			border-radius: var(--os-radius-pill);
 			font-size: var(--os-type-xs);
 			font-weight: 600;
-			letter-spacing: 0.04em;
-			text-transform: uppercase;
-			color: var(--os-dim);
-			border-bottom: 0.5px solid var(--os-separator);
+			color: var(--os-text);
+			text-decoration: none;
+			border: 1px solid var(--os-lg-rim);
+			background: var(--os-lg-surface);
+			background-image: var(--os-lg-sheen);
 		}
-		.os-dock-sheet-group {
-			display: flex;
-			flex-direction: column;
-			gap: 2px;
-			padding-top: 4px;
+		.os-topbar-link:hover { border-color: var(--os-lg-rim-hi); text-decoration: none; }
+
+		/* Sidebar Compact Telemetry Card (expanded desktop sidebar only) */
+		.os-sb-stats { display: none; }
+		@media (min-width: 768px) {
+			:root[data-sb]:not([data-rail]) .os-sb-stats {
+				display: flex;
+				flex-direction: column;
+				gap: var(--os-space-2);
+				margin: var(--os-space-2) 0 var(--os-space-2-5);
+				padding: var(--os-space-3);
+				border-radius: var(--os-radius-lg);
+				background-color: var(--os-lg-surface);
+				background-image: var(--os-lg-sheen);
+				border: 1px solid var(--os-lg-rim);
+				box-shadow: inset 0 1px 0 var(--os-lg-rim-hi);
+				font-variant-numeric: tabular-nums;
+			}
 		}
-		.os-dock-sheet-group-label {
-			padding: 6px 12px 2px;
-			font-size: 11px;
-			font-weight: 600;
-			color: var(--os-dim);
-		}
-		.os-dock-sheet a {
+		.os-sb-head { display: flex; align-items: center; justify-content: space-between; gap: var(--os-space-2); font-size: var(--os-type-xs); font-weight: 600; color: var(--os-text); }
+		.os-sb-badge { display: inline-flex; align-items: center; gap: 5px; font-size: var(--os-type-xs); font-weight: 600; }
+		.os-sb-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--os-switch-on); }
+		.os-sb-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--os-space-1-5); }
+		.os-sb-m { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+		.os-sb-m span { font-size: var(--os-type-2xs); color: var(--os-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.os-sb-m strong { font-size: var(--os-type-xs); font-weight: 600; color: var(--os-text); white-space: nowrap; }
+		.os-sb-m strong.is-good { color: var(--os-good); }
+		.os-sb-m strong.is-warn { color: var(--os-warn); }
+		.os-sb-m strong.is-info { color: var(--os-accent); }
+		.os-sb-bar { display: flex; height: 5px; border-radius: var(--os-radius-pill); background: var(--os-fill-strong); overflow: hidden; gap: 1px; }
+		.os-sb-bar-used { background: var(--os-switch-on); height: 100%; border-radius: var(--os-radius-pill) 0 0 var(--os-radius-pill); transition: width var(--os-dur-fill); }
+		.os-sb-bar-buf { background: var(--os-warn); height: 100%; transition: width var(--os-dur-fill); }
+		.os-sb-bar-cache { background: var(--os-info); height: 100%; transition: width var(--os-dur-fill); }
+
+		/* Login brand mark (Footstrap default OpenWrt icon) */
+		.os-login-brand { display: flex; flex-direction: column; align-items: center; gap: var(--os-space-3); margin-bottom: var(--os-space-5); }
+		.os-login-logo {
+			width: 60px;
+			height: 60px;
 			display: flex;
 			align-items: center;
-			min-height: 44px;
-			padding: 10px 14px;
-			border-radius: var(--os-radius-lg);
-			color: var(--os-text);
-			font-size: var(--os-type);
-			font-weight: 500;
-			text-decoration: none;
-			transition: background var(--os-dur), color var(--os-dur);
+			justify-content: center;
+			border-radius: 18px;
+			background-color: var(--os-lg-surface);
+			background-image: var(--os-lg-sheen);
+			border: 1px solid var(--os-lg-rim);
+			box-shadow: var(--os-lg-shadow);
 		}
-		.os-dock-sheet a:hover,
-		.os-dock-sheet a:active { background: var(--os-fill-neutral); }
-		.os-dock-sheet a.active {
-			background: var(--os-accent-soft);
-			color: var(--os-accent);
-			font-weight: 600;
+		.os-login-logo svg { width: 34px; height: 34px; display: block; }
+		.os-login .os-login-host { margin: 0; letter-spacing: -0.02em; }
+		.os-login-sub { margin: -4px 0 0; font-size: var(--os-type-xs); color: var(--os-dim); letter-spacing: 0.06em; text-transform: uppercase; }
+
+		/* Mobile floating capsule dock (hidden on desktop) */
+		.os-dock,
+		.os-dock-sheet,
+		.os-dock-backdrop { display: none; }
+		@media (max-width: 767px) {
+			.os-sb-actions { gap: var(--os-space-1-5); }
+			.os-sb-actions .os-label { display: none; }
+			.os-sb-actions .os-mode-btn,
+			.os-sb-actions .os-themerow,
+			.os-sb-actions .os-logout {
+				width: var(--os-btn-size);
+				height: var(--os-btn-size);
+				padding: 0;
+				justify-content: center;
+				margin-inline-start: 0;
+			}
+			.os-main {
+				padding-bottom: calc(var(--os-dock-h) + env(safe-area-inset-bottom));
+			}
+			.os-dock {
+				display: flex;
+				align-items: center;
+				justify-content: space-around;
+				gap: 4px;
+				position: fixed;
+				left: 50%;
+				bottom: max(14px, env(safe-area-inset-bottom));
+				transform: translateX(-50%);
+				z-index: var(--os-z-header);
+				width: min(calc(100% - 28px), 390px);
+				padding: 5px;
+				border-radius: var(--os-radius-pill);
+				background-color: var(--os-lg-surface-elev);
+				background-image: var(--os-lg-sheen);
+				border: 1px solid var(--os-lg-rim);
+				box-shadow: var(--os-lg-shadow);
+				backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+				-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+			}
+			.os-dock-item {
+				flex: 1 1 0;
+				min-width: 44px;
+				min-height: 46px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 2px;
+				padding: 5px 8px;
+				border: 1px solid transparent;
+				border-radius: var(--os-radius-pill);
+				background: transparent;
+				color: var(--os-dim);
+				font-family: var(--os-font-sans);
+				font-size: 10.5px;
+				font-weight: 500;
+				line-height: 1.1;
+				text-decoration: none;
+				cursor: pointer;
+				transition: background var(--os-dur), color var(--os-dur), box-shadow var(--os-dur);
+			}
+			.os-dock-item .os-ico { width: 20px; height: 20px; flex: 0 0 auto; }
+			.os-dock-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+			.os-dock-item.active {
+				background: var(--os-lg-pill-active);
+				border-color: var(--os-lg-rim);
+				color: var(--os-accent);
+				font-weight: 600;
+				box-shadow: inset 0 1px 0 var(--os-lg-rim), 0 1px 2px rgb(0 0 0 / .28);
+			}
+			.os-dock-backdrop.open {
+				display: block;
+				position: fixed;
+				inset: 0;
+				z-index: calc(var(--os-z-header) - 2);
+				background: rgba(0, 0, 0, 0.24);
+			}
+			.os-dock-sheet.open {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+				position: fixed;
+				left: 50%;
+				bottom: calc(max(14px, env(safe-area-inset-bottom)) + 72px);
+				transform: translateX(-50%);
+				z-index: calc(var(--os-z-header) - 1);
+				width: min(calc(100% - 28px), 390px);
+				max-height: min(62dvh, 460px);
+				overflow-y: auto;
+				padding: 12px;
+				border-radius: 26px;
+				background-color: var(--os-lg-surface-elev);
+				background-image: var(--os-lg-sheen);
+				border: 1px solid var(--os-lg-rim);
+				box-shadow: var(--os-lg-shadow);
+				backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+				-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
+			}
+			.os-dock-sheet-title { padding: 4px 12px 8px; font-size: var(--os-type-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--os-dim); border-bottom: 1px solid var(--os-lg-rim); }
+			.os-dock-sheet-group { display: flex; flex-direction: column; gap: 2px; padding-top: 4px; }
+			.os-dock-sheet-group-label { padding: 6px 12px 2px; font-size: 11px; font-weight: 600; color: var(--os-dim); }
+			.os-dock-sheet a { display: flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: var(--os-radius-lg); color: var(--os-text); font-size: var(--os-type); font-weight: 500; text-decoration: none; }
+			.os-dock-sheet a:hover, .os-dock-sheet a:active { background: color-mix(in srgb, var(--os-text) 8%, transparent); }
+			.os-dock-sheet a.active { background: var(--os-lg-pill-active); color: var(--os-accent); font-weight: 600; }
 		}
 
-		footer.os-footer {
-			border-top: 0;
-			padding-bottom: var(--os-space-4);
-		}
-	}
-
-	/* ---------- Authentic iOS Controls (apple-design-skill apple-style.css) ---------- */
-
-	/* iOS 51x31px Toggle Switch — System Green ON, pure white knob with dual shadow */
-	.cbi-checkbox > input[type="checkbox"] {
-		--os-sw-w: 51px;
-		--os-sw-h: 31px;
-		--os-sw-knob: 27px;
-		--os-sw-pad: 2px;
-		--os-sw-travel: 20px;
-		width: 51px;
-		height: 31px;
-		border: 0;
-		border-radius: var(--os-radius-pill);
-		background: var(--os-switch-off);
-		box-shadow: none;
-		transition: background 0.25s ease-out;
-	}
-	.cbi-checkbox > input[type="checkbox"]::after {
-		top: 2px;
-		inset-inline-start: 2px;
-		width: 27px;
-		height: 27px;
-		background: #ffffff;
-		box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.16);
-		transition: transform 0.28s var(--os-ease-spring);
-	}
-	.cbi-checkbox > input[type="checkbox"]:checked {
-		background: var(--os-switch-on);
-		border-color: transparent;
-		box-shadow: none;
-	}
-	.cbi-checkbox > input[type="checkbox"]:checked::after {
-		background: #ffffff;
-		transform: translateX(20px);
-	}
-	:root[dir="rtl"] .cbi-checkbox > input[type="checkbox"]:checked::after {
-		transform: translateX(-20px);
-	}
-
-	/* Tab Bars: Apple segmented capsule strip (neutral glass pill selection) */
-	.tabs,
-	.cbi-tabmenu {
-		border-radius: var(--os-radius-pill);
-		padding: 3px;
-		gap: 2px;
-		background: var(--os-segment-track);
-		border: 0.5px solid var(--os-card-border);
-	}
-	.tabs > li > a,
-	.cbi-tabmenu > li > a {
-		border-radius: var(--os-radius-pill);
-		border: 0.5px solid transparent;
-		padding: 6px 14px;
-		color: var(--os-dim);
-		font-weight: 500;
-		transition: background var(--os-dur) var(--os-ease-spring), color var(--os-dur), box-shadow var(--os-dur);
-	}
-	.tabs > li.active > a,
-	.cbi-tabmenu > li.cbi-tab > a {
-		background: var(--os-segment-selected);
-		border-color: var(--os-nav-pill-border);
-		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 8px rgba(0, 0, 0, 0.06);
-		color: var(--os-text);
-		font-weight: 600;
-	}
-	:root[data-darkmode="true"] .tabs > li.active > a,
-	:root[data-darkmode="true"] .cbi-tabmenu > li.cbi-tab > a {
-		color: #ffffff;
-	}
-
-	/* Apple Segmented Control (.os-seg) — zero radio dots, tactile raised selection */
-	.os-seg {
-		border-radius: var(--os-radius-pill);
-		padding: 2px;
-		gap: 2px;
-		background: var(--os-segment-track);
-		border: 0.5px solid var(--os-card-border);
-	}
-	.os-seg span {
-		border-radius: var(--os-radius-pill);
-		padding: 5px 14px;
-		font-weight: 500;
-		color: var(--os-dim);
-	}
-	.os-seg input:checked + span {
-		background: var(--os-segment-selected);
-		color: var(--os-text);
-		font-weight: 600;
-		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 8px rgba(0, 0, 0, 0.06);
-	}
-	:root[data-darkmode="true"] .os-seg input:checked + span {
-		color: #ffffff;
-	}
-
-	/* Soft-tinted status badges */
-	.label {
-		padding: 2px 10px;
-		border-radius: var(--os-radius-pill);
-		font-weight: 600;
-		font-size: var(--os-type-xs);
-		background: var(--os-fill-neutral);
-		border: 0.5px solid var(--os-card-border);
-		color: var(--os-dim);
-	}
-	.label.success {
-		background: color-mix(in srgb, var(--os-good) 14%, transparent);
-		border-color: color-mix(in srgb, var(--os-good) 28%, transparent);
-		color: var(--os-good);
-	}
-	.label.important,
-	.label.notice {
-		background: color-mix(in srgb, var(--os-accent) 14%, transparent);
-		border-color: color-mix(in srgb, var(--os-accent) 28%, transparent);
-		color: var(--os-accent);
-	}
-	.label.warning {
-		background: color-mix(in srgb, var(--os-warn) 15%, transparent);
-		border-color: color-mix(in srgb, var(--os-warn) 30%, transparent);
-		color: var(--os-warn);
-	}
-	.label.danger,
-	.label.error {
-		background: color-mix(in srgb, var(--os-danger) 14%, transparent);
-		border-color: color-mix(in srgb, var(--os-danger) 28%, transparent);
-		color: var(--os-danger);
-	}
-	.ifacebadge {
-		border-radius: var(--os-radius-pill);
-		background: var(--os-fill-neutral);
-		border: 0.5px solid var(--os-card-border);
-		padding: 2px 10px;
-	}
-
-	/* Grouped settings rows: crisp 0.5px Apple separators */
-	.cbi-value {
-		border-bottom: 0.5px solid var(--os-row-line);
-		padding-block: var(--os-space-3);
-	}
-	.cbi-value-title {
-		color: var(--os-text);
-		font-weight: 500;
-	}
-	.cbi-value-description {
-		color: var(--os-dim);
-		margin-top: var(--os-space-1);
-		line-height: 1.45;
-	}
-
-	/* Progress bars: sleek rounded iOS track, value above bar (never clipped) */
-	.cbi-progressbar {
-		height: 7px;
-		background: var(--os-fill-strong);
-		border-radius: var(--os-radius-pill);
-	}
-	.cbi-progressbar > div {
-		background: var(--os-accent);
-		border-radius: var(--os-radius-pill);
-		box-shadow: none;
-		transition: width var(--os-dur-fill) var(--os-ease-spring);
-	}
-	.cbi-progressbar[data-os-level="warn"] > div { background: var(--os-warn); }
-	.cbi-progressbar[data-os-level="danger"] > div { background: var(--os-danger); }
-	.cbi-value-field > .cbi-progressbar {
-		width: 100%;
-		margin-inline-end: 0;
-		margin-block-start: calc(var(--os-type-xs) * var(--os-leading));
-	}
-	.cbi-value-field > .cbi-progressbar::after {
-		inset-inline: auto 0;
-		bottom: calc(100% + var(--os-space-1));
-		top: auto;
-		transform: none;
-	}
-
-	/* Buttons: Apple rounded pills, accessible --os-accent-fill & --os-red-fill, tactile spring press */
-	.cbi-button,
-	.btn {
-		border-radius: var(--os-radius-pill);
-		transition: background var(--os-dur), transform var(--os-dur) var(--os-ease-spring), opacity var(--os-dur);
-	}
-	.cbi-button:active,
-	.btn:active {
-		transform: scale(0.97);
-		opacity: 0.88;
-	}
-	.cbi-button-action,
-	.cbi-button-action.important,
-	.cbi-page-actions .cbi-button-apply,
-	.btn.primary,
-	.os-login .cbi-page-actions .btn,
-	.os-login .cbi-page-actions input[type="submit"] {
-		background: var(--os-accent-fill);
-		color: #ffffff;
-		border-color: transparent;
-		box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--os-accent-fill) 45%, transparent);
-	}
-	.cbi-button-negative,
-	.cbi-button-negative.important,
-	.cbi-button-remove,
-	.btn.danger,
-	.btn.error {
-		background: var(--os-red-fill);
-		color: #ffffff;
-		border-color: transparent;
-	}
-	.cbi-button-positive,
-	.btn.success {
-		background: var(--os-switch-on);
-		color: #00210b;
-		border-color: transparent;
-	}
-	.cbi-page-actions .cbi-button-save {
-		background: var(--os-fill-neutral);
-		border: 0.5px solid var(--os-card-border);
-		color: var(--os-accent);
-	}
-	.cbi-page-actions .cbi-button-reset {
-		background: color-mix(in srgb, var(--os-danger) 12%, transparent);
-		border: 0.5px solid color-mix(in srgb, var(--os-danger) 28%, transparent);
-		color: var(--os-danger);
-	}
-
-	/* Inputs & selects: borderless Apple fill-2 style (concentric 14px / pill) */
-	input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
-	select,
-	.cbi-select:not(select) {
-		background-color: var(--os-fill-neutral);
-		border: 0.5px solid var(--os-card-border);
-		border-radius: var(--os-radius-lg);
-		padding-inline: var(--os-space-3-5);
-		min-height: 40px;
-	}
-	select,
-	.cbi-select:not(select) { padding-inline-end: var(--os-space-8); }
-	textarea {
-		background-color: var(--os-fill-neutral);
-		border: 0.5px solid var(--os-card-border);
-		border-radius: var(--os-radius-lg);
-	}
-
-	/* Tables: crisp Apple horizontal separators */
-	.cbi-section .table .td,
-	.cbi-section .table .th { border-bottom: 0.5px solid var(--os-row-line); }
-	.cbi-section .table:is([id], .os-dt) .td { font-variant-numeric: tabular-nums; }
-	.cbi-section .table:is([id], .os-dt) .tr:not(.table-titles):not(.placeholder):hover .td {
-		background: var(--os-fill-neutral);
-	}
-
-	#view div[style]:has(> svg) {
-		border-color: var(--os-card-border) !important;
-		border-radius: var(--os-radius-lg);
-		background: var(--os-fill-neutral) !important;
-	}
-
-	/* Login page: Liquid Glass floating card with Footstrap default OpenWrt emblem */
-	.os-login-brand {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: var(--os-space-3);
-		margin-bottom: var(--os-space-5);
-	}
-	.os-login-logo {
-		width: 60px;
-		height: 60px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: 18px;
-		background: var(--os-fill-neutral);
-		border: 0.5px solid var(--os-glass-border);
-		box-shadow: inset 0 1px 0 var(--os-glass-highlight), 0 8px 24px -8px rgba(0, 0, 0, 0.25);
-	}
-	.os-login-logo svg { width: 34px; height: 34px; display: block; }
-	.os-login .os-login-host { margin: 0; letter-spacing: -0.02em; }
-	.os-login-sub {
-		margin: -4px 0 0;
-		font-size: var(--os-type-xs);
-		color: var(--os-dim);
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-	}
-
-	/* ---------- Accessibility states (prefers-reduced-transparency / contrast / motion) ---------- */
-	@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
-		:root:not([data-wallpaper]) .os-sidebar,
-		:root:not([data-wallpaper]) .os-sidebar::before,
-		:root:not([data-wallpaper]) .os-topbar,
-		:root:not([data-wallpaper]) .os-dock,
-		:root:not([data-wallpaper]) .os-dock-sheet,
-		:root:not([data-wallpaper]) .os-login,
-		:root:not([data-wallpaper]) .modal,
-		:root:not([data-wallpaper]) .os-search-box,
-		:root:not([data-wallpaper]) .cbi-dropdown[open] > ul.dropdown,
-		:root:not([data-wallpaper]) .dropdown-menu,
-		:root:not([data-wallpaper]) .os-sidebar ul.nav ul {
-			background: var(--os-panel) !important;
-			backdrop-filter: none !important;
-			-webkit-backdrop-filter: none !important;
-		}
-	}
-	@media (prefers-contrast: more) {
-		:root {
-			--os-separator: rgba(60, 60, 67, 0.65);
-			--os-row-line: rgba(60, 60, 67, 0.45);
-			--os-card-border: rgba(60, 60, 67, 0.35);
-		}
-		:root[data-darkmode="true"] {
-			--os-separator: rgba(235, 235, 245, 0.50);
-			--os-row-line: rgba(235, 235, 245, 0.32);
-			--os-card-border: rgba(235, 235, 245, 0.28);
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.os-dock-item,
-		.os-sidebar ul.nav > li > a,
-		.cbi-button,
-		.btn,
-		.cbi-checkbox > input[type="checkbox"],
-		.cbi-checkbox > input[type="checkbox"]::after {
-			transition: none !important;
-			animation: none !important;
+		/* Respect OS reduced-transparency & high-contrast preferences (from liquidstrap) */
+		@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+			.os-sidebar,
+			.os-sidebar::before,
+			.os-topbar,
+			.os-dock,
+			.os-dock-sheet,
+			:root[data-darkmode="true"]:not([data-sb]) .os-sidebar ul.nav ul,
+			:root[data-darkmode="true"]:not([data-sb]) .os-sidebar ul.nav > li.has-sub.open > ul,
+			:root[data-darkmode="true"][data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul,
+			:root[data-darkmode="true"] .dropdown-menu,
+			:root[data-darkmode="true"] .cbi-dropdown[open] > ul.dropdown,
+			:root:not([data-darkmode="true"]):not([data-sb]) .os-sidebar ul.nav ul,
+			:root:not([data-darkmode="true"]):not([data-sb]) .os-sidebar ul.nav > li.has-sub.open > ul,
+			:root:not([data-darkmode="true"])[data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul,
+			:root:not([data-darkmode="true"]) .dropdown-menu,
+			:root:not([data-darkmode="true"]) .cbi-dropdown[open] > ul.dropdown,
+			.modal,
+			.tabs,
+			.cbi-tabmenu,
+			.os-seg,
+			.os-themerow,
+			.os-logout,
+			.os-mode-btn,
+			.os-sidebar #indicators > span,
+			:root:not([data-glass]) :is(.cbi-section, .cbi-map > .cbi-section-node, .panel, .os-login,
+				.alert-message:not(.btn), .os-search-box):not(:is(.cbi-section, .cbi-section-node, .panel, .os-login, .modal) *) {
+				backdrop-filter: none !important;
+				-webkit-backdrop-filter: none !important;
+				background: var(--os-panel) !important;
+				border-color: var(--os-border);
+			}
 		}
 	}
 }
