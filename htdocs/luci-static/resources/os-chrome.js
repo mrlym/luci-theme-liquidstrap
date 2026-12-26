@@ -749,20 +749,45 @@ function wireNavLens(topmenu) {
 		lens = E('span', { 'class': 'os-lg-lens', 'aria-hidden': 'true' });
 		topmenu.insertBefore(lens, topmenu.firstChild);
 	}
+	const getRestTarget = () =>
+		topmenu.querySelector(':scope > li.open > a') ||
+		topmenu.querySelector(':scope > li > a.active') ||
+		topmenu.querySelector(':scope > li.active > a');
 	const items = topmenu.querySelectorAll(':scope > li > a');
-	const getActive = () => topmenu.querySelector(':scope > li > a.active') || topmenu.querySelector(':scope > li.active > a');
 	items.forEach((a) => {
-		a.addEventListener('pointerenter', () => moveLens('nav', topmenu, a, '.os-lg-lens', true));
+		a.addEventListener('pointerenter', (ev) => {
+			if (ev.pointerType === 'touch') return;
+			moveLens('nav', topmenu, a, '.os-lg-lens', true);
+		});
 		a.addEventListener('focus', () => moveLens('nav', topmenu, a, '.os-lg-lens', true));
+		a.addEventListener('click', () => {
+			window.requestAnimationFrame(() => {
+				const target = topmenu.querySelector(':scope > li.open > a') || a;
+				moveLens('nav', topmenu, target, '.os-lg-lens', true);
+			});
+		});
 	});
-	topmenu.addEventListener('pointerleave', () => {
-		const act = getActive();
-		if (act) moveLens('nav', topmenu, act, '.os-lg-lens', true);
-		else lens.classList.remove('is-ready');
-	});
+	if (!topmenu._osLensBound) {
+		topmenu._osLensBound = true;
+		topmenu.addEventListener('pointerleave', (ev) => {
+			if (ev.pointerType === 'touch') return;
+			const target = getRestTarget();
+			if (target) moveLens('nav', topmenu, target, '.os-lg-lens', true);
+			else {
+				const l = topmenu.querySelector('.os-lg-lens');
+				if (l) l.classList.remove('is-ready');
+			}
+		});
+		new MutationObserver((records) => {
+			const changedLi = records.some((r) => r.target.tagName === 'LI' && r.target.parentNode === topmenu);
+			if (!changedLi) return;
+			const target = getRestTarget();
+			if (target) moveLens('nav', topmenu, target, '.os-lg-lens', true);
+		}).observe(topmenu, { attributes: true, attributeFilter: [ 'class' ], subtree: true });
+	}
 	window.requestAnimationFrame(() => {
-		const act = getActive();
-		if (act) moveLens('nav', topmenu, act, '.os-lg-lens', !!_lensState.nav);
+		const target = getRestTarget();
+		if (target) moveLens('nav', topmenu, target, '.os-lg-lens', !!_lensState.nav);
 	});
 }
 function wireDock() {
@@ -966,7 +991,7 @@ function wireMenu() {
 		const tm = document.querySelector('#topmenu');
 		const dk = document.querySelector('#os-dock');
 		if (tm) {
-			const act = tm.querySelector(':scope > li > a.active') || tm.querySelector(':scope > li.active > a');
+			const act = tm.querySelector(':scope > li.open > a') || tm.querySelector(':scope > li > a.active') || tm.querySelector(':scope > li.active > a');
 			if (act) moveLens('nav', tm, act, '.os-lg-lens', false);
 		}
 		if (dk) {
