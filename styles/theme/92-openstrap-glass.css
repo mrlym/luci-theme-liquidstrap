@@ -128,10 +128,13 @@
 			backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
 			-webkit-backdrop-filter: blur(var(--os-glass-blur)) saturate(var(--os-glass-sat));
 		}
-		/* Text-heavy popovers/dropdowns/modals use thicker glass so underlying text never bleeds through */
+		/* Text-heavy popovers/dropdowns/modals use thicker glass (90% opaque = 10% transparent) so underlying text stays crisp */
 		:root:not([data-wallpaper]) .modal,
 		:root:not([data-wallpaper]) .os-search-box,
-		:root:not([data-wallpaper]) .cbi-dropdown[open] > ul.dropdown {
+		:root:not([data-wallpaper]) .cbi-dropdown[open] > ul.dropdown,
+		:root:not([data-wallpaper]) .dropdown-menu,
+		:root:not([data-wallpaper]):not([data-sb]) .os-sidebar ul.nav ul,
+		:root:not([data-wallpaper])[data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul {
 			background-color: color-mix(in srgb, var(--os-panel) 90%, transparent);
 			border: 0.5px solid var(--os-glass-border);
 			box-shadow: var(--os-glass-shadow);
@@ -1050,7 +1053,10 @@
 		:root:not([data-wallpaper]) .os-login,
 		:root:not([data-wallpaper]) .modal,
 		:root:not([data-wallpaper]) .os-search-box,
-		:root:not([data-wallpaper]) .cbi-dropdown[open] > ul.dropdown {
+		:root:not([data-wallpaper]) .cbi-dropdown[open] > ul.dropdown,
+		:root:not([data-wallpaper]) .dropdown-menu,
+		:root:not([data-wallpaper]):not([data-sb]) .os-sidebar ul.nav ul,
+		:root:not([data-wallpaper])[data-sb][data-rail] .os-sidebar ul.nav > li.has-sub > ul {
 			background: var(--os-bg-elevated);
 			backdrop-filter: none;
 			-webkit-backdrop-filter: none;
