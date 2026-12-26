@@ -1,10 +1,10 @@
 'use strict';
 'require baseclass';
 
-/* Automatic built-in i18n fallback for OpenStrap.
+/* Automatic built-in i18n fallback for Liquidstrap.
  *
- * OpenWrt's luci.mk packages po/*.po separately as luci-i18n-openstrap-<lang>.
- * When a user installs only luci-theme-openstrap.{ipk,apk} without the matching
+ * OpenWrt's luci.mk packages po/*.po separately as luci-i18n-liquidstrap-<lang>.
+ * When a user installs only luci-theme-liquidstrap.{ipk,apk} without the matching
  * i18n package, LuCI's global _() returns the English msgid verbatim.
  * This helper always defers to LuCI's _() first (so any installed .lmo pack wins)
  * and only supplies Simplified Chinese when <html lang> is zh-cn / zh-hans / zh. */
@@ -47,8 +47,8 @@ const ZH_CN = {
 	'Dim': '遮罩浓度',
 	'File': '图片文件',
 	'Flat': '纯平',
-	'OpenStrap needs OpenWrt 24.10.3 or newer.': 'OpenStrap 需要 OpenWrt 24.10.3 或更新版本。',
-	'OpenStrap theme settings apply at once and are stored permanently in this browser.': 'OpenStrap 主题设置会立即生效，并永久保存在当前浏览器中。',
+	'Liquidstrap needs OpenWrt 24.10.3 or newer.': 'Liquidstrap 需要 OpenWrt 24.10.3 或更新版本。',
+	'Liquidstrap theme settings apply at once and are stored permanently in this browser.': 'Liquidstrap 主题设置会立即生效，并永久保存在当前浏览器中。',
 	'Frosted': '毛玻璃',
 	'Good': '正常',
 	'Hard to read %s — large text only': '不易阅读 %s —— 仅适合大号文字',

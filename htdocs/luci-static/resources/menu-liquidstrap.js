@@ -25,7 +25,7 @@ function wirePageModules() {
 		const name = PAGE_MODULES[document.body.getAttribute('data-page') || ''];
 		if (!name) return;
 		RT.require(name).then((m) => m.wire()).catch((e) => {
-			console.error('openstrap: ' + name + ' did not load', e);
+			console.error('liquidstrap: ' + name + ' did not load', e);
 		});
 	};
 	new MutationObserver(load).observe(document.body, { attributes: true, attributeFilter: [ 'data-page' ] });
@@ -75,7 +75,7 @@ function wireSearch() {
 		if (pending) return;
 		pending = true;
 		RT.require('os-search').then((m) => { pending = false; m[act](); },
-			(e) => { pending = false; console.error('openstrap: os-search did not load', e); });
+			(e) => { pending = false; console.error('liquidstrap: os-search did not load', e); });
 	};
 
 	btn.addEventListener('click', () => gesture('toggle'));
@@ -156,6 +156,6 @@ return baseclass.extend({
 			router.wire();
 			/* no sane partial recovery — a throw above loses the menu and the router together — so
 			 * the .catch fails loudly rather than silently */
-		}).catch((e) => console.error('openstrap: chrome init failed', e));
+		}).catch((e) => console.error('liquidstrap: chrome init failed', e));
 	}
 });

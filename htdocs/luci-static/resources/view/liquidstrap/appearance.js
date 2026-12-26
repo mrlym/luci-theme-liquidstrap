@@ -10,7 +10,7 @@
 
 const _ = (m, c) => i18n.tr(m, c);
 
-/* System -> OpenStrap, dispatched by menu.d: the DOM that presents the axes. It owns no preference:
+/* System -> Liquidstrap, dispatched by menu.d: the DOM that presents the axes. It owns no preference:
  * os-prefs.js and os-axes.js hold the axes and os-version.js the version string. The controls live in
  * the view itself, not in a module it requires: the loader fetches a required module only after the
  * view arrives, one more round trip before the page could draw.
@@ -94,7 +94,7 @@ function colorControl(onPick, label, o) {
 		'type': 'text', 'class': 'os-color-hex', 'spellcheck': 'false', 'autocomplete': 'off',
 		'inputmode': 'text', 'maxlength': '7', 'aria-label': label
 	});
-	const clear = E('button', { 'class': 'btn os-color-clear', 'type': 'button' }, [ _('Palette', 'openstrap') ]);
+	const clear = E('button', { 'class': 'btn os-color-clear', 'type': 'button' }, [ _('Palette', 'liquidstrap') ]);
 	const ratio = o.contrast ? E('div', { 'class': 'os-color-contrast' }) : null;
 
 	let typed = false;
@@ -123,13 +123,13 @@ function colorControl(onPick, label, o) {
 		if (ratio.hidden) return;
 		const where = o.contrast.label;
 		const grade = shape
-			? { cls: 'os-contrast-aa-large', text: _('Barely visible %s', 'openstrap').format(where) }
+			? { cls: 'os-contrast-aa-large', text: _('Barely visible %s', 'liquidstrap').format(where) }
 			: (r >= 3)
-				? { cls: 'os-contrast-aa-large', text: _('Hard to read %s — large text only', 'openstrap').format(where) }
-				: { cls: 'os-contrast-low', text: _('Too faint to read %s', 'openstrap').format(where) };
+				? { cls: 'os-contrast-aa-large', text: _('Hard to read %s — large text only', 'liquidstrap').format(where) }
+				: { cls: 'os-contrast-low', text: _('Too faint to read %s', 'liquidstrap').format(where) };
 		ratio.className = 'os-color-contrast ' + grade.cls;
 		ratio.textContent = grade.text;
-		ratio.title = _('Contrast %s:1 (WCAG AA wants %s:1 here)', 'openstrap')
+		ratio.title = _('Contrast %s:1 (WCAG AA wants %s:1 here)', 'liquidstrap')
 			.format(r.toFixed(1), shape ? '3' : '4.5');
 	}
 
@@ -186,7 +186,7 @@ function build() {
 	/* 24.10.0-24.10.2 have no ui.RangeSlider and a package from the feed still installs there (opkg does
 	 * not version luci-base); one readable line beats the raw "not a constructor" TypeError. */
 	if (!ui.RangeSlider)
-		return E('p', { 'class': 'alert-message warning' }, [ _('OpenStrap needs OpenWrt 24.10.3 or newer.', 'openstrap') ]);
+		return E('p', { 'class': 'alert-message warning' }, [ _('Liquidstrap needs OpenWrt 24.10.3 or newer.', 'liquidstrap') ]);
 
 	/* every saved axis re-checks the Save button after applying, so it greys the moment this
 	 * browser matches the saved default and un-greys when it diverges. Wrapped around the appliers
@@ -215,7 +215,7 @@ function build() {
 	};
 
 	/* the three literals every colour row repeats; a string literal survives minification intact */
-	const CARD_BG = 'var(--os-panel)', INK = 'var(--os-text)', ON_CARD = _('on a card', 'openstrap');
+	const CARD_BG = 'var(--os-panel)', INK = 'var(--os-text)', ON_CARD = _('on a card', 'liquidstrap');
 
 	/* A list of more than five, the palette, is a `ui.Select`; every number a `ui.RangeSlider`, already
 	 * dressed by base/30-forms.css and theme/60-inputs.css (`ui.RangeSlider` reached openwrt-24.10 in
@@ -224,7 +224,7 @@ function build() {
 	 * under the drag; the appliers are idempotent, so wiring both costs nothing. */
 	const selectCtl = (current, choices, apply, label) => {
 		/* an array of [value, label] pairs when a key is integer-like: Object.keys hoists it ahead of
-		 * the authored order ('2020' rendered above OpenStrap, the default); `sort` pins the order */
+		 * the authored order ('2020' rendered above Liquidstrap, the default); `sort` pins the order */
 		const pairs = Array.isArray(choices) ? choices : Object.entries(choices);
 		const w = new ui.Select(String(current), Object.fromEntries(pairs), { widget: 'select', sort: pairs.map((p) => p[0]) });
 		const node = w.render();
@@ -279,10 +279,10 @@ function build() {
 	 * one is set and offers the way back. It rides colourCtls, so a palette switch or a Colours-tab
 	 * edit refreshes it; its own button clears inline styles, which watchColours() does not see. */
 	const SURFACES = [ axes.card, axes.control, axes.bar, axes.line ];
-	const surfReset = E('button', { 'class': 'btn', 'type': 'button' }, [ _('Use the palette\'s', 'openstrap') ]);
+	const surfReset = E('button', { 'class': 'btn', 'type': 'button' }, [ _('Use the palette\'s', 'liquidstrap') ]);
 	surfReset.addEventListener('click', () => { SURFACES.forEach((a) => a.apply(0)); refreshColours(); refreshSave(); });
 	const surfNote = E('div', { 'class': 'cbi-value-description', 'hidden': '' }, [
-		_('Your own surface colours on the Colours tab override the palette.', 'openstrap'), ' ', surfReset
+		_('Your own surface colours on the Colours tab override the palette.', 'liquidstrap'), ' ', surfReset
 	]);
 	surfNote.osRefresh = () => { surfNote.hidden = !SURFACES.some((a) => a.current()); };
 	colourCtls.push(surfNote);
@@ -295,8 +295,8 @@ function build() {
 		const forced = axes.glassForcedSolid();
 		glassNote.hidden = !axes.glassBlocked('os-card-opacity');
 		glassNote.textContent = forced
-			? _('The system asks for more contrast, so surfaces stay solid.', 'openstrap')
-			: _('The system asks for less transparency (on Windows: Transparency effects), so the router\'s opacity is not used here. Set it in this browser to turn the glass on anyway.', 'openstrap');
+			? _('The system asks for more contrast, so surfaces stay solid.', 'liquidstrap')
+			: _('The system asks for less transparency (on Windows: Transparency effects), so the router\'s opacity is not used here. Set it in this browser to turn the glass on anyway.', 'liquidstrap');
 	};
 	colourCtls.push(glassNote);
 
@@ -306,19 +306,19 @@ function build() {
 	const pane = (name, title, rows) => E('div', { 'class': 'cbi-section os-ap-card', 'data-tab': name, 'data-tab-title': title }, rows);
 	const sub = (title, cls) => E('div', { 'class': 'os-ap-sub' + (cls ? ' ' + cls : '') }, [ E('h4', {}, [ title ]) ]);
 
-	/* Every label here carries the 'openstrap' context: LuCI serves one merged catalogue and the first
+	/* Every label here carries the 'liquidstrap' context: LuCI serves one merged catalogue and the first
 	 * archive holding the hash wins, so a bare msgid is a global name any luci-app can win. */
 
 	/* ---- the colour scheme: what most visits come to change ---- */
-	const scheme = pane('scheme', _('Colour scheme', 'openstrap'), [
-		group(_('Mode', 'openstrap'), (label) => segCtl(prefs.currentMode(), [
-			[ 'auto',  _('Auto', 'openstrap') ],
-			[ 'light', _('Light', 'openstrap') ],
-			[ 'dark',  _('Dark', 'openstrap') ]
+	const scheme = pane('scheme', _('Colour scheme', 'liquidstrap'), [
+		group(_('Mode', 'liquidstrap'), (label) => segCtl(prefs.currentMode(), [
+			[ 'auto',  _('Auto', 'liquidstrap') ],
+			[ 'light', _('Light', 'liquidstrap') ],
+			[ 'dark',  _('Dark', 'liquidstrap') ]
 		], bump(prefs.applyMode), label)),
 
-		group(_('Palette', 'openstrap'), (label) => selectCtl(axes.palette.current(), [
-			[ 'openstrap', 'Liquid Glass' ],
+		group(_('Palette', 'liquidstrap'), (label) => selectCtl(axes.palette.current(), [
+			[ 'liquidstrap', 'Liquid Glass' ],
 			[ 'openbox', 'Liquid Green' ],
 			[ 'footstrap', 'Footstrap (Primer)' ],
 			[ 'hicontrast', 'Hi-Contrast' ],
@@ -331,55 +331,55 @@ function build() {
 		/* Accent recolours the accented controls (buttons, toggles, sliders, focus rings), not the
 		 * canvas; any #rrggbb is taken. Read as text on a card, the use that fails first (as a fill it
 		 * carries derived ink). */
-		colourGroup(_('Accent', 'openstrap'), axes.accent, 'var(--os-accent)',
+		colourGroup(_('Accent', 'liquidstrap'), axes.accent, 'var(--os-accent)',
 			{ fg: 'var(--os-accent)', bg: CARD_BG, label: ON_CARD })
 	]);
 
 	/* ---- the interface ---- */
-	const iface = pane('interface', _('Interface', 'openstrap'), [
-		group(_('Layout', 'openstrap'), (label) => segCtl(prefs.currentLayout(), [
-			[ 'sidebar', _('Sidebar', 'openstrap') ],
-			[ 'top',     _('Top', 'openstrap') ]
+	const iface = pane('interface', _('Interface', 'liquidstrap'), [
+		group(_('Layout', 'liquidstrap'), (label) => segCtl(prefs.currentLayout(), [
+			[ 'sidebar', _('Sidebar', 'liquidstrap') ],
+			[ 'top',     _('Top', 'liquidstrap') ]
 		], bump(prefs.applyLayout), label)),
 
-		group(_('Mobile navigation', 'openstrap'), (label) => segCtl(axes.mobileNav.current(), [
-			[ 'bottom',  _('Bottom', 'openstrap') ],
-			[ 'top',     _('Top bar', 'openstrap') ]
+		group(_('Mobile navigation', 'liquidstrap'), (label) => segCtl(axes.mobileNav.current(), [
+			[ 'bottom',  _('Bottom', 'liquidstrap') ],
+			[ 'top',     _('Top bar', 'liquidstrap') ]
 		], bump(axes.mobileNav.apply), label)),
 
 		/* always built and hidden by CSS in the top layout (:root[data-layout="top"] .os-ap-submenus):
 		 * the page is built once, so a currentLayout() branch would freeze it to the layout the page
 		 * loaded in while CSS morphs the chrome live */
-		group(_('Submenus', 'openstrap'), (label) => segCtl(prefs.currentAutoCollapse() ? 'on' : 'off', [
-			[ 'off', _('Keep open', 'openstrap') ],
-			[ 'on',  _('Auto-collapse', 'openstrap') ]
+		group(_('Submenus', 'liquidstrap'), (label) => segCtl(prefs.currentAutoCollapse() ? 'on' : 'off', [
+			[ 'off', _('Keep open', 'liquidstrap') ],
+			[ 'on',  _('Auto-collapse', 'liquidstrap') ]
 		], bump(prefs.applyAutoCollapse), label), { cls: 'os-ap-submenus' }),
 
 		/* the bar's dropdowns and the rail's flyouts; the expanded sidebar's accordion opens on a
 		 * click in either mode, so this row stays in every layout */
-		group(_('Open submenus', 'openstrap'), (label) => segCtl(axes.submenuOpen.current(), [
-			[ 'hover', _('On hover', 'openstrap') ],
-			[ 'click', _('On click', 'openstrap') ]
+		group(_('Open submenus', 'liquidstrap'), (label) => segCtl(axes.submenuOpen.current(), [
+			[ 'hover', _('On hover', 'liquidstrap') ],
+			[ 'click', _('On click', 'liquidstrap') ]
 		], bump(axes.submenuOpen.apply), label)),
 
-		group(_('Density', 'openstrap'), (label) => segCtl(axes.density.current(), [
-			[ 'compact', _('Compact', 'openstrap') ],
-			[ 'normal',  _('Normal', 'openstrap') ],
-			[ 'large',   _('Large', 'openstrap') ]
+		group(_('Density', 'liquidstrap'), (label) => segCtl(axes.density.current(), [
+			[ 'compact', _('Compact', 'liquidstrap') ],
+			[ 'normal',  _('Normal', 'liquidstrap') ],
+			[ 'large',   _('Large', 'liquidstrap') ]
 		], bump(axes.density.apply), label)),
 
 		/* a share of the browser's own font size; `live: false` because the page grows under the
 		 * pointer, as with Content width */
-		group(_('Text size', 'openstrap'),
+		group(_('Text size', 'liquidstrap'),
 			(label) => sliderCtl(axes.textSize, bump(axes.textSize.apply), label, { step: 5, live: false })),
 
 		/* the content column's own cap, separate from Density. The slider starts at the 1280px every
 		 * page was designed against and only widens, which also keeps --os-content-min (500px, what
 		 * the sidebar-to-bar fold is measured against) out of reach by construction. */
-		group(_('Content width', 'openstrap'),
+		group(_('Content width', 'liquidstrap'),
 			(label) => sliderCtl(axes.contentWidth, bump(axes.contentWidth.apply), label, { step: 40, live: false })),
 
-		group(_('Rounding', 'openstrap'),
+		group(_('Rounding', 'liquidstrap'),
 			(label) => sliderCtl(axes.radius, bump(axes.radius.apply), label))
 	]);
 
@@ -388,41 +388,41 @@ function build() {
 	 * they started 216px right of every other control (measured on the router). They are hidden as
 	 * a group, as stock pages do with a dependent field. The pills are the per-browser switch that
 	 * keeps the Save button honest; Choose/Remove only swap the picture and never touch the axis. */
-	const REMOVE = _('Remove', 'openstrap');
+	const REMOVE = _('Remove', 'liquidstrap');
 	const background = (() => {
 		const err = E('div', { 'class': 'os-ap-err', 'role': 'alert', 'hidden': '' });
 		const preview = E('img', { 'class': 'os-ap-bgprev', 'alt': '', 'hidden': '' });
 		const fileInput = E('input', { 'type': 'file', 'accept': 'image/*', 'style': 'display:none' });
-		const chooseLabel = _('Choose image', 'openstrap');
+		const chooseLabel = _('Choose image', 'liquidstrap');
 		const chooseBtn = E('button', { 'class': 'btn cbi-button', 'type': 'button' }, [ chooseLabel ]);
 		const removeBtn = E('button', { 'class': 'btn cbi-button-remove', 'type': 'button', 'hidden': '' }, [ REMOVE ]);
 
 		const patErr = E('div', { 'class': 'os-ap-err', 'role': 'alert', 'hidden': '' });
 		const patPreview = E('img', { 'class': 'os-ap-bgprev', 'alt': '', 'hidden': '' });
 		const patInput = E('input', { 'type': 'file', 'accept': 'image/svg+xml,.svg', 'style': 'display:none' });
-		const patChooseLabel = _('Choose SVG', 'openstrap');
+		const patChooseLabel = _('Choose SVG', 'liquidstrap');
 		const patChoose = E('button', { 'class': 'btn cbi-button', 'type': 'button' }, [ patChooseLabel ]);
 		const patRemove = E('button', { 'class': 'btn cbi-button-remove', 'type': 'button', 'hidden': '' }, [ REMOVE ]);
 
 		/* Colours decides whether the file's own palette is kept or replaced by the theme's: a mask
 		 * uses the alpha only, right for line art and wrong for artwork with its own colours. */
 		const patRows = [
-			group(_('Pattern', 'openstrap'),
+			group(_('Pattern', 'liquidstrap'),
 				() => E('div', { 'class': 'os-ap-bgrow' }, [ patChoose, patRemove ]),
 				{ extra: [ patInput, patPreview, patErr ] }),
-			group(_('Scale', 'openstrap'), (lbl) => sliderCtl(axes.patternSize, bump(axes.patternSize.apply), lbl, { step: 20 })),
-			group(_('Strength', 'openstrap'), (lbl) => sliderCtl(axes.patternStrength, bump(axes.patternStrength.apply), lbl, { step: 5 })),
-			group(_('Colours', 'openstrap'), (lbl) => segCtl(axes.patternInk.current(), [
-				[ 'theme',    _('Theme', 'openstrap') ],
-				[ 'original', _('As in file', 'openstrap') ]
+			group(_('Scale', 'liquidstrap'), (lbl) => sliderCtl(axes.patternSize, bump(axes.patternSize.apply), lbl, { step: 20 })),
+			group(_('Strength', 'liquidstrap'), (lbl) => sliderCtl(axes.patternStrength, bump(axes.patternStrength.apply), lbl, { step: 5 })),
+			group(_('Colours', 'liquidstrap'), (lbl) => segCtl(axes.patternInk.current(), [
+				[ 'theme',    _('Theme', 'liquidstrap') ],
+				[ 'original', _('As in file', 'liquidstrap') ]
 			], bump(axes.patternInk.apply), lbl))
 		];
 		/* Dim is an ordinary saved axis, so it is bump()-ed or the Save button misreports its status */
 		const fileRows = [
-			group(_('File', 'openstrap'),
+			group(_('File', 'liquidstrap'),
 				() => E('div', { 'class': 'os-ap-bgrow' }, [ chooseBtn, removeBtn ]),
 				{ extra: [ fileInput, preview, err ] }),
-			group(_('Dim', 'openstrap'), (lbl) => sliderCtl(axes.photoDim, bump(axes.photoDim.apply), lbl, { step: 5 }))
+			group(_('Dim', 'liquidstrap'), (lbl) => sliderCtl(axes.photoDim, bump(axes.photoDim.apply), lbl, { step: 5 }))
 		];
 
 		function reflect(tok) {
@@ -458,7 +458,7 @@ function build() {
 				u.input.value = '';
 				if (!f) return;
 				u.err.hidden = true; u.choose.disabled = true;
-				u.choose.textContent = _('Uploading…', 'openstrap');
+				u.choose.textContent = _('Uploading…', 'liquidstrap');
 				u.upload(f)
 					.then(u.reflect)
 					.catch(fail)
@@ -487,41 +487,41 @@ function build() {
 		 * surface is glass at all, Blur only for a material that blurs. When the OS keeps the
 		 * surfaces solid whatever the sliders say, glassNote says why. */
 		const glassRows = [
-			sub(_('Transparency', 'openstrap'), 'os-ap-glass'),
-			group(_('Card opacity', 'openstrap'),
+			sub(_('Transparency', 'liquidstrap'), 'os-ap-glass'),
+			group(_('Card opacity', 'liquidstrap'),
 				(lbl) => sliderCtl(axes.cardOpacity, bump(axes.cardOpacity.apply), lbl, { step: 5 }), {
 					cls: 'os-ap-glass', extra: [ glassNote ]
 				}),
-			group(_('Menu opacity', 'openstrap'),
+			group(_('Menu opacity', 'liquidstrap'),
 				(lbl) => sliderCtl(axes.barOpacity, bump(axes.barOpacity.apply), lbl, { step: 5 }), { cls: 'os-ap-glass' }),
-			group(_('Material', 'openstrap'), (lbl) => segCtl(axes.material.current(), [
-				[ 'flat',    _('Flat', 'openstrap') ],
-				[ 'frosted', _('Frosted', 'openstrap') ],
-				[ 'acrylic', _('Acrylic', 'openstrap') ],
-				[ 'liquid',  _('Liquid Glass', 'openstrap') ]
+			group(_('Material', 'liquidstrap'), (lbl) => segCtl(axes.material.current(), [
+				[ 'flat',    _('Flat', 'liquidstrap') ],
+				[ 'frosted', _('Frosted', 'liquidstrap') ],
+				[ 'acrylic', _('Acrylic', 'liquidstrap') ],
+				[ 'liquid',  _('Liquid Glass', 'liquidstrap') ]
 			], bump(axes.material.apply), lbl), { cls: 'os-ap-glass os-ap-material' }),
-			group(_('Blur', 'openstrap'),
+			group(_('Blur', 'liquidstrap'),
 				(lbl) => sliderCtl(axes.blur, bump(axes.blur.apply), lbl, { step: 10 }), { cls: 'os-ap-glass os-ap-material os-ap-blur' })
 		];
 
-		return pane('background', _('Background', 'openstrap'), [
+		return pane('background', _('Background', 'liquidstrap'), [
 			/* the canvas colour that tells routers apart; CSS hides it under a photo, which covers it */
-			colourGroup(_('Tint', 'openstrap'), axes.tint, 'var(--os-bg)', {
-				fg: 'var(--os-text)', bg: 'var(--os-bg)', label: _('on the canvas', 'openstrap')
-			}, { cls: 'os-ap-tint', desc: _('Colours the page so you can tell routers apart.', 'openstrap') }),
+			colourGroup(_('Tint', 'liquidstrap'), axes.tint, 'var(--os-bg)', {
+				fg: 'var(--os-text)', bg: 'var(--os-bg)', label: _('on the canvas', 'liquidstrap')
+			}, { cls: 'os-ap-tint', desc: _('Colours the page so you can tell routers apart.', 'liquidstrap') }),
 
 			/* the strength half of the Tint, meaningful only in hue mode (a hex canvas has no chroma of
 			 * ours to scale); CSS hides it otherwise. Not named "Density": the string is also the
 			 * aria-label, so a screen reader would announce two rows under one name. */
-			group(_('Tint strength', 'openstrap'),
+			group(_('Tint strength', 'liquidstrap'),
 				(label) => sliderCtl(axes.tintStrength, bump(repaint(axes.tintStrength.apply)), label, {
 					step: 5
 				}), { cls: 'os-ap-tint os-ap-tintstr' }),
 
-			group(_('Wallpaper', 'openstrap'), (label) => segCtl(axes.wallpaper.current(), [
-				[ 'off',     _('Off', 'openstrap') ],
-				[ 'pattern', _('Pattern', 'openstrap') ],
-				[ 'file',    _('File', 'openstrap') ]
+			group(_('Wallpaper', 'liquidstrap'), (label) => segCtl(axes.wallpaper.current(), [
+				[ 'off',     _('Off', 'liquidstrap') ],
+				[ 'pattern', _('Pattern', 'liquidstrap') ],
+				[ 'file',    _('File', 'liquidstrap') ]
 			], setWallpaper, label))
 		].concat(patRows, fileRows, glassRows));
 	})();
@@ -534,32 +534,32 @@ function build() {
 	 * times is not mangled by the minifier. */
 	const colourRows = [
 		...[
-			[ _('Good', 'openstrap'),    axes.good,   'var(--os-good)' ],
-			[ _('Warning', 'openstrap'), axes.warn,   'var(--os-warn)' ],
-			[ _('Danger', 'openstrap'),  axes.danger, 'var(--os-danger)' ]
+			[ _('Good', 'liquidstrap'),    axes.good,   'var(--os-good)' ],
+			[ _('Warning', 'liquidstrap'), axes.warn,   'var(--os-warn)' ],
+			[ _('Danger', 'liquidstrap'),  axes.danger, 'var(--os-danger)' ]
 		].map(([ label, axis, ink ]) =>
 			colourGroup(label, axis, ink, { fg: ink, bg: CARD_BG, label: ON_CARD })),
-		sub(_('Surfaces', 'openstrap')),
+		sub(_('Surfaces', 'liquidstrap')),
 		...[
-			[ _('Cards', 'openstrap'),           axes.card,    CARD_BG,             INK,                  CARD_BG,             ON_CARD ],
-			[ _('Controls', 'openstrap'),        axes.control, 'var(--os-panel2)',  INK,                  'var(--os-panel2)',  _('on a control', 'openstrap') ],
-			[ _('Sidebar and bar', 'openstrap'), axes.bar,     'var(--os-bar-bg)',  INK,                  'var(--os-bar-bg)',  _('in the sidebar', 'openstrap') ],
-			[ _('Borders', 'openstrap'),         axes.line,    'var(--os-border)',  'var(--os-border)',   CARD_BG,             ON_CARD, 'shape' ]
+			[ _('Cards', 'liquidstrap'),           axes.card,    CARD_BG,             INK,                  CARD_BG,             ON_CARD ],
+			[ _('Controls', 'liquidstrap'),        axes.control, 'var(--os-panel2)',  INK,                  'var(--os-panel2)',  _('on a control', 'liquidstrap') ],
+			[ _('Sidebar and bar', 'liquidstrap'), axes.bar,     'var(--os-bar-bg)',  INK,                  'var(--os-bar-bg)',  _('in the sidebar', 'liquidstrap') ],
+			[ _('Borders', 'liquidstrap'),         axes.line,    'var(--os-border)',  'var(--os-border)',   CARD_BG,             ON_CARD, 'shape' ]
 		].map(([ label, axis, probe, fg, bg, where, kind ]) =>
 			colourGroup(label, axis, probe, { fg, bg, label: where, kind }))
 	];
 
 	/* ---- saving: the router default and the version ----
-	 * Save writes the current look to /etc/config/openstrap over the scoped uci ACL. It does not
+	 * Save writes the current look to /etc/config/liquidstrap over the scoped uci ACL. It does not
 	 * change this browser (localStorage keeps overriding), so it only shows on a fresh browser. */
 	/* each label is said twice in build(); hoisted, a msgid is paid once (24 B x2 -> 30 B) */
-	const SAVE_TO_ROUTER = _('Save to router', 'openstrap');
-	const RESET_TO_ROUTER = _('Reset to router', 'openstrap');
-	const RESET_TO_BUILTIN = _('Reset to built-in', 'openstrap');
+	const SAVE_TO_ROUTER = _('Save to router', 'liquidstrap');
+	const RESET_TO_ROUTER = _('Reset to router', 'liquidstrap');
+	const RESET_TO_BUILTIN = _('Reset to built-in', 'liquidstrap');
 	const saveBtn = E('button', { 'class': 'btn cbi-button-action', 'type': 'button' }, [ SAVE_TO_ROUTER ]);
 	/* Two resets, because two things sit underneath a browser's tweaks: "Reset to router" clears them
 	 * and lets every axis fall back to the router, "Reset to built-in" writes the theme's defaults
-	 * explicitly. Neither touches /etc/config/openstrap. "Default" is not a label: it named the
+	 * explicitly. Neither touches /etc/config/liquidstrap. "Default" is not a label: it named the
 	 * router's look in "Save as default" and the theme's in "Reset to default", three names for two
 	 * states (forum topic 251930, post 92). */
 	const resetSavedBtn = E('button', { 'class': 'btn', 'type': 'button' }, [ RESET_TO_ROUTER ]);
@@ -574,12 +574,12 @@ function build() {
 	 * the note waits while a failed Save's error shows, or the .finally below would overwrite it. */
 	function refreshSave() {
 		if (prefs.storageBroken() && saveErr.hidden) {
-			saveErr.textContent = _('This browser is not storing preferences (site data is blocked), so a change here lasts until you reload. Saving to the router still works and applies to every browser.', 'openstrap');
+			saveErr.textContent = _('This browser is not storing preferences (site data is blocked), so a change here lasts until you reload. Saving to the router still works and applies to every browser.', 'liquidstrap');
 			saveErr.hidden = false;
 		}
 		const saved = axes.matchesSavedDefault();
 		saveBtn.disabled = saved;
-		saveBtn.textContent = saved ? _('Saved to router', 'openstrap') : SAVE_TO_ROUTER;
+		saveBtn.textContent = saved ? _('Saved to router', 'liquidstrap') : SAVE_TO_ROUTER;
 	}
 	saveBtn.addEventListener('click', () => {
 		saveBtn.disabled = true;
@@ -590,7 +590,7 @@ function build() {
 			 * is a stale session, which a reload fixes. The raw rpc error stays in a title
 			 * tooltip. */
 			.catch((e) => {
-				saveErr.textContent = _('Could not save to the router. Reload the page and try again.', 'openstrap');
+				saveErr.textContent = _('Could not save to the router. Reload the page and try again.', 'liquidstrap');
 				saveErr.title = String((e && e.message) || e);
 				saveErr.hidden = false;
 			})
@@ -616,7 +616,7 @@ function build() {
 			}
 			disarm();
 			armed = { btn: btn, label: label };
-			btn.textContent = _('Confirm reset', 'openstrap');
+			btn.textContent = _('Confirm reset', 'liquidstrap');
 			btn.classList.add('os-ap-armed');
 		});
 	}
@@ -637,20 +637,20 @@ function build() {
 	 * luci.main.lang` to fetch the right one. */
 	const lang = (document.documentElement.getAttribute('lang') || '').trim();
 	const untranslated = lang && lang !== 'en' && lang !== 'auto' &&
-		_('Layout', 'openstrap') === 'Layout';
+		_('Layout', 'liquidstrap') === 'Layout';
 	const missing = untranslated ? E('div', { 'class': 'os-ap-verrow os-ap-i18n' }, [
-		E('span', {}, [ _('This theme is not translated on this router yet.', 'openstrap') + ' ' ]),
-		E('code', {}, [ 'luci-i18n-openstrap-' + lang ])
+		E('span', {}, [ _('This theme is not translated on this router yet.', 'liquidstrap') + ' ' ]),
+		E('code', {}, [ 'luci-i18n-liquidstrap-' + lang ])
 	]) : '';
 
-	const saving = card(_('Saving', 'openstrap'), [
-		E('p', { 'class': 'os-ap-lead' }, [ _('OpenStrap theme settings apply at once and are stored permanently in this browser.', 'openstrap') ]),
+	const saving = card(_('Saving', 'liquidstrap'), [
+		E('p', { 'class': 'os-ap-lead' }, [ _('Liquidstrap theme settings apply at once and are stored permanently in this browser.', 'liquidstrap') ]),
 		E('div', { 'class': 'os-ap-actrow' }, [ saveBtn, E('span', { 'class': 'os-ap-actgap', 'aria-hidden': 'true' }), resetSavedBtn, resetBtn ]),
 		saveErr,
 		E('ul', { 'class': 'os-ap-help' }, [
-			E('li', {}, [ _('Save to router — store this look on the router. Browsers with a look of their own keep it.', 'openstrap') ]),
-			E('li', {}, [ _('Reset to router — drop this browser\'s changes and follow the router.', 'openstrap') ]),
-			E('li', {}, [ _('Reset to built-in — go back to the look the theme ships with.', 'openstrap') ])
+			E('li', {}, [ _('Save to router — store this look on the router. Browsers with a look of their own keep it.', 'liquidstrap') ]),
+			E('li', {}, [ _('Reset to router — drop this browser\'s changes and follow the router.', 'liquidstrap') ]),
+			E('li', {}, [ _('Reset to built-in — go back to the look the theme ships with.', 'liquidstrap') ])
 		]),
 		E('div', { 'class': 'os-ap-footer' }, [
 			E('div', { 'class': 'os-ap-verrow' }, [ versionLink ]),
@@ -665,7 +665,7 @@ function build() {
 		scheme,
 		iface,
 		background,
-		pane('colours', _('Colours', 'openstrap'), colourRows)
+		pane('colours', _('Colours', 'liquidstrap'), colourRows)
 	]);
 	const page = E('div', { 'class': 'os-ap' }, [ panes, saving ]);
 	ui.tabs.initTabGroup(panes.childNodes);

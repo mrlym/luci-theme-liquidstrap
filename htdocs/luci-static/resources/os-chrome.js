@@ -9,7 +9,7 @@
 const _ = (m, c) => i18n.tr(m, c);
 
 /* The chrome around the content: the main menu, the mode menu, the section tabs, the rail toggle
- * and the measurements deciding how much room each gets. menu-openstrap.js calls wireMenu()
+ * and the measurements deciding how much room each gets. menu-liquidstrap.js calls wireMenu()
  * and start(); nothing else here needs wiring from outside. Spec: docs/chrome.md */
 
 /* ---- UI primitives, shared with os-select.js and os-overview.js ---- */
@@ -142,7 +142,7 @@ function shellGeometry() {
 	const sane = (g.railW > 0 && g.railW < g.sidebarW && g.contentMin > 0);
 	if (!sane && !_geomWarned) {
 		_geomWarned = true;
-		console.error('openstrap: the chrome widths did not read back from the stylesheet (got '
+		console.error('liquidstrap: the chrome widths did not read back from the stylesheet (got '
 			+ JSON.stringify(g) + ') — falling back to the built-in defaults. A --os-* width token was '
 			+ 'renamed, or a foreign sheet is reaching the measurement probe.');
 	}
@@ -560,7 +560,7 @@ function renderChrome() {
 }
 
 /* ---- Mobile floating bottom glass pill dock ----
- * Echoes the frosted bottom capsule from OpenStrap's mobile design: shows up to 4 top-level LuCI
+ * Echoes the frosted bottom capsule from Liquidstrap's mobile design: shows up to 4 top-level LuCI
  * sections (plus a "More" sheet when there are more), with stacked icon + concise label and a
  * floating glass submenu sheet above the dock for one-thumb navigation. */
 let _dockActiveName = null;
@@ -653,10 +653,10 @@ function renderDock(root) {
 		const moreBtn = E('button', {
 			'class': 'os-dock-item' + (hasActiveOverflow ? ' active' : ''),
 			'type': 'button',
-			'aria-label': _('More', 'openstrap')
+			'aria-label': _('More', 'liquidstrap')
 		});
 		moreBtn.innerHTML = svgIcon('<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>') + '<span></span>';
-		moreBtn.querySelector('span').textContent = _('More', 'openstrap');
+		moreBtn.querySelector('span').textContent = _('More', 'liquidstrap');
 		moreBtn.addEventListener('click', (ev) => {
 			ev.preventDefault();
 			dock.querySelectorAll('.os-dock-item.active').forEach((el) => el.classList.remove('active'));
@@ -664,7 +664,7 @@ function renderDock(root) {
 			moveLens('dock', dock, moreBtn, '.os-dock-lens', true);
 			if (_dockActiveName === '__more__') { closeDockSheet(); return; }
 			_dockActiveName = '__more__';
-			openDockSheet(_('More', 'openstrap'), overflow.map((sec) => {
+			openDockSheet(_('More', 'liquidstrap'), overflow.map((sec) => {
 				const kids = ui.menu.getChildren(sec);
 				return {
 					label: kids.length ? _(sec.title) : null,

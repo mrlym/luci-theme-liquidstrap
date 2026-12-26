@@ -55,7 +55,7 @@ document.addEventListener('visibilitychange', () => {
 			/* never resume a poll the session can no longer answer (luci-base stopped it behind its modal) */
 			if (_pollWasActive && !_expired) poll.start();
 		}
-	} catch (e) { console.error('openstrap: the hidden-tab pause/resume threw', e); }
+	} catch (e) { console.error('liquidstrap: the hidden-tab pause/resume threw', e); }
 });
 function clearViewIntervals() {
 	/* Map, not Set: the key is the timer id and the value is what it takes to re-arm it */
@@ -76,7 +76,7 @@ function flushUciCache() {
 	if (!uci.state || typeof uci.state.values !== 'object' || typeof uci.loaded !== 'object') {
 		if (!_uciCacheWarned) {
 			_uciCacheWarned = true;
-			console.error('openstrap: LuCI.uci keeps its cache somewhere this router does not know, so '
+			console.error('liquidstrap: LuCI.uci keeps its cache somewhere this router does not know, so '
 				+ 'it is left alone. An app that reads uci.load()\'s return value as an existence check '
 				+ 'will report a missing config on the second SPA visit. os-router.js needs updating for '
 				+ 'this luci-base.');
@@ -93,7 +93,7 @@ function flushUciCache() {
 	const refill = [ 'network', 'wireless', 'luci' ].filter((p) => names.indexOf(p) !== -1);
 	if (!refill.length) return null;
 	return uci.load(refill).catch((e) => {
-		console.error('openstrap: reloading uci ' + refill.join(', ') + ' after a navigation failed', e);
+		console.error('liquidstrap: reloading uci ' + refill.join(', ') + ' after a navigation failed', e);
 	});
 }
 let _uciCacheWarned = false;
@@ -107,12 +107,12 @@ let _expired = false;
 function markExpired() {
 	if (_expired) return;
 	_expired = true;
-	console.warn('openstrap: the LuCI session is gone — every navigation from here is a full load.');
+	console.warn('liquidstrap: the LuCI session is gone — every navigation from here is a full load.');
 }
 function markAlive() {
 	if (!_expired) return;
 	_expired = false;
-	console.warn('openstrap: the LuCI session answers again — client navigation is back on.');
+	console.warn('liquidstrap: the LuCI session answers again — client navigation is back on.');
 }
 function watchSession() {
 	if (typeof request.addInterceptor === 'function')
@@ -552,7 +552,7 @@ function navigate(pathname, push, kbd) {
 	 * re-pointed). A throwing registrant is logged and isolated. */
 	for (const fn of _navCbs) {
 		try { fn(rsegs); }
-		catch (e) { console.error('openstrap: a navigation callback threw', e); }
+		catch (e) { console.error('liquidstrap: a navigation callback threw', e); }
 	}
 	ui.hideModal();
 
@@ -666,7 +666,7 @@ function navigate(pathname, push, kbd) {
 			})
 			.catch((e) => { dropStage(stage); throw e; });
 	}).catch((e) => {
-		console.error('openstrap: SPA nav to ' + className + ' failed, falling back to a full load', e);
+		console.error('liquidstrap: SPA nav to ' + className + ' failed, falling back to a full load', e);
 		if (gen === _navGen) window.location = pathname;
 	}).then(() => {
 		progressEnd();
@@ -754,7 +754,7 @@ function wireRouter() {
 	if (broken.length) {
 		/* the URL, not a repository path: this package also ships inside openwrt/luci, where no `docs/`
 		 * directory exists */
-		console.error('openstrap: this luci-base has no ' + broken.join(', ') +
+		console.error('liquidstrap: this luci-base has no ' + broken.join(', ') +
 			' — the client router stays off and every link is a full page load, which is what the ' +
 			'theme did before it existed. Please report this line: ' +
 			'https://github.com/VizzleTF/luci-theme-footstrap/blob/main/docs/spa-router.md');

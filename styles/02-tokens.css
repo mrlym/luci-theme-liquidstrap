@@ -105,7 +105,7 @@
 		--os-lg-lens-bg: rgb(255 255 255 / .52);
 		--os-lg-lens-glow: 0 0 16px rgb(0 98 204 / .24);
 
-		/* Auxiliary OpenStrap widget tokens (keep upstream --os-accent-fill intact!) */
+		/* Auxiliary Liquidstrap widget tokens (keep upstream --os-accent-fill intact!) */
 		--os-info: #007aff;
 		--os-switch-off: #e9e9eb;
 		--os-switch-on: var(--os-good);
@@ -275,7 +275,7 @@
 		--os-lg-lens-bg: rgb(255 255 255 / .14);
 		--os-lg-lens-glow: 0 0 18px rgb(10 132 255 / .34);
 
-		/* Auxiliary OpenStrap widget tokens (keep upstream --os-accent-fill intact!) */
+		/* Auxiliary Liquidstrap widget tokens (keep upstream --os-accent-fill intact!) */
 		--os-info: #0a84ff;
 		--os-switch-off: #39393d;
 		--os-switch-on: var(--os-good);

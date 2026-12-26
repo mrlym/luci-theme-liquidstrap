@@ -1,5 +1,5 @@
 @layer page {
-	/* LOGIN — themes/openstrap/sysauth.ut's own template, centred card, no chrome. Scoped by
+	/* LOGIN — themes/liquidstrap/sysauth.ut's own template, centred card, no chrome. Scoped by
 	 * `.os-login`, a class the template puts on the form: replaced
 	 * `form:has(> .cbi-map input[name="luci_username"])`, 49 chars × 17 rules (~0.8 KB) matching
 	 * nothing else. Never turn this into a JS-revealed modal: the view runs pre-session, RPCs answer

@@ -23,12 +23,12 @@
 						{% if (lua_active): %}
 							/ {{ _('Lua compatibility mode active') }}
 						{% endif %}
-						/ <a href="https://github.com/mrlym/luci-theme-openstrap" target="_blank" rel="noreferrer">OpenStrap</a>
+						/ <a href="https://github.com/mrlym/luci-theme-liquidstrap" target="_blank" rel="noreferrer">Liquidstrap</a>
 					</span>
 				</footer>
 			</main>{# /.os-main #}
 		</div>{# /.os-shell #}
-		<script>L.require('menu-openstrap');L.require('os-select')</script>
+		<script>L.require('menu-liquidstrap');L.require('os-select')</script>
 		{% endif %}
 	</body>
 </html>

@@ -1,0 +1,13 @@
+{
+	"admin/system/liquidstrap": {
+		"title": "Liquidstrap",
+		"order": 3,
+		"action": {
+			"type": "view",
+			"path": "liquidstrap/appearance"
+		},
+		"depends": {
+			"acl": [ "luci-theme-liquidstrap" ]
+		}
+	}
+}

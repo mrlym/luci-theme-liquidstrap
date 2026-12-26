@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build luci-theme-openstrap as an OpenWrt .apk via the SDK. The theme is noarch, so the package
+# Build luci-theme-liquidstrap as an OpenWrt .apk via the SDK. The theme is noarch, so the package
 # installs on any router of that release whatever its CPU architecture.
 #
 #   ./build-apk.sh            # download SDK if needed, then build
@@ -17,7 +17,7 @@ SDK_BASE="https://downloads.openwrt.org/releases/${REL}/targets/mediatek/filogic
 SDK_FILE="${OPENWRT_SDK_FILE:-openwrt-sdk-${REL}-mediatek-filogic_gcc-14.3.0_musl.Linux-x86_64.tar.zst}"
 SDK_URL="$SDK_BASE/$SDK_FILE"
 # MUST be a case-sensitive fs (ext4/…), NOT an NTFS/9p Windows mount.
-BUILD_DIR="${BUILD_DIR:-/tmp/ow-openstrap-build}"
+BUILD_DIR="${BUILD_DIR:-/tmp/ow-liquidstrap-build}"
 # FORCE=1 overrides buildroot's host-prereq bail-outs (see step 4).
 export FORCE=1
 THEME_DIR="$(cd "$(dirname "$0")" && pwd)"          # this package
@@ -83,7 +83,7 @@ fi
 ./scripts/feeds install -a -p luci >/dev/null 2>&1 || true
 
 # 3. drop our theme into the luci themes feed (fresh copy)
-DEST="feeds/luci/themes/luci-theme-openstrap"
+DEST="feeds/luci/themes/luci-theme-liquidstrap"
 rm -rf "$DEST"
 cp -a "$THEME_DIR" "$DEST"
 # a worktree can hold 0600/0700 (git stores 100644); uhttpd answers 403 on a file that is not world-readable
@@ -91,17 +91,17 @@ chmod -R u=rwX,go=rX "$DEST"
 rm -rf "$DEST/build-apk.sh" "$DEST/dev-sync.sh" 2>/dev/null || true
 
 ./scripts/feeds update -i luci
-./scripts/feeds install luci-theme-openstrap
+./scripts/feeds install luci-theme-liquidstrap
 
 # 4. build. ncurses is only needed for interactive menuconfig, not for a noarch
 # theme, so satisfy the host prereq stamp to skip that check.
 mkdir -p staging_dir/host
 touch staging_dir/host/.prereq-build
 make defconfig FORCE=1
-make package/luci-theme-openstrap/clean FORCE=1 V=s >/dev/null 2>&1 || true
-make package/luci-theme-openstrap/compile FORCE=1 V=s
+make package/luci-theme-liquidstrap/clean FORCE=1 V=s >/dev/null 2>&1 || true
+make package/luci-theme-liquidstrap/compile FORCE=1 V=s
 
 # 5. locate the artifact
 echo
 echo ">> built packages:"
-find bin -name 'luci-theme-openstrap*' \( -name '*.apk' -o -name '*.ipk' \) -print
+find bin -name 'luci-theme-liquidstrap*' \( -name '*.apk' -o -name '*.ipk' \) -print

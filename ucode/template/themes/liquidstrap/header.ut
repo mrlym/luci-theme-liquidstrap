@@ -8,7 +8,7 @@
  i18n, and the rule the other templates point at. A msgid is a GLOBAL name: LuCI serves one merged
  catalogue and the first archive holding the hash wins, so the Appearance layout toggle rendered
  "Максимум" on a Russian router because another catalogue translates `Top` as "maximum". Every
- Appearance label and every string of the search overlay therefore carries the `openstrap` msgctxt;
+ Appearance label and every string of the search overlay therefore carries the `liquidstrap` msgctxt;
  the chrome's strings (the Search trigger included), the login and notice sentences and
  System/Memory/Storage in os-overview.js stay msgctxt-free, so a bare msgid
  inherits a translation in the ~40 languages this theme ships no catalogue for. Skip to content
@@ -22,7 +22,7 @@
 	const os_lang = lc(replace(`${dispatcher.lang ?? ''}`, '_', '-'));
 	const os_zh = (os_lang == 'zh-cn' || os_lang == 'zh-hans' || os_lang == 'zh' || index(os_lang, 'zh-hans') == 0);
 	const os_tr = (m) => {
-		let t = _(m, 'openstrap');
+		let t = _(m, 'liquidstrap');
 		if (t != m) return t;
 		if (os_zh) {
 			const zh = {
@@ -37,17 +37,17 @@
 		}
 		return t;
 	};
-	/* The router's saved Appearance defaults (/etc/config/openstrap): head.ut stamps them before
+	/* The router's saved Appearance defaults (/etc/config/liquidstrap): head.ut stamps them before
 	   paint and the client's localStorage overrides every one. Absent = the built-in defaults.
 	   Handed over as the whole section: head.ut validates every key it reads, so no list of axes
 	   lives here to fall out of step. `uci` is the cursor dispatcher.uc builds per request; a
 	   second one here would allocate one per page render. */
-	const fs_defaults = uci.get_all('openstrap', 'settings') ?? {};
+	const fs_defaults = uci.get_all('liquidstrap', 'settings') ?? {};
 
 	http.prepare_content('text/html; charset=UTF-8');
 -%}
 
-{% include('themes/openstrap/partials/head', { boardinfo, fs_defaults }) %}
+{% include('themes/liquidstrap/partials/head', { boardinfo, fs_defaults }) %}
 
 	{#
 		data-page carries the DISPATCH path (ctx.path), not request_path: on a firstchild route
@@ -207,8 +207,8 @@
 						<span class="os-topbar-accent">{{ entityencode(striptags(boardinfo.hostname ?? 'OpenWrt'), true) }}</span>
 					</div>
 					<div class="os-topbar-right">
-						<a class="os-topbar-link" href="{{ dispatcher.build_url('admin/system/openstrap') }}">
-							<span>OpenStrap</span>
+						<a class="os-topbar-link" href="{{ dispatcher.build_url('admin/system/liquidstrap') }}">
+							<span>Liquidstrap</span>
 						</a>
 					</div>
 				</header>
@@ -240,7 +240,7 @@
 					#}
 					{% const empty_password = (getuid() == 0 && getspnam('root')?.pwdp === '') %}
 					{% if (empty_password): %}
-						{% include('themes/openstrap/partials/notice', {
+						{% include('themes/liquidstrap/partials/notice', {
 							title: _('No password set!'),
 							text: _('There is no password set on this router. Please configure a root password to protect the web interface.'),
 							path: "admin/system/admin",
@@ -249,7 +249,7 @@
 					{% endif %}
 
 					{% if (boardinfo.rootfs_type == "initramfs"): %}
-						{% include('themes/openstrap/partials/notice', {
+						{% include('themes/liquidstrap/partials/notice', {
 							title: _('System running in recovery (initramfs) mode.'),
 							text: _('No changes to settings will be stored and are lost after rebooting. This mode should only be used to install a firmware upgrade'),
 							path: "admin/system/flash",
@@ -258,7 +258,7 @@
 					{% endif %}
 
 					<noscript>
-						{% include('themes/openstrap/partials/notice', {
+						{% include('themes/liquidstrap/partials/notice', {
 							title: _('JavaScript required!'),
 							text: _('You must enable JavaScript in your browser or LuCI will not work properly.')
 						}) %}

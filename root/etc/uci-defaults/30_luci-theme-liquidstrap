@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Registration plus the symlinks that expose the admin's uploads. Nothing migrates an older openstrap
+# Registration plus the symlinks that expose the admin's uploads. Nothing migrates an older liquidstrap
 # (OpenWrt expects a sysupgrade) except the stale pattern symlink removed below.
 
 changed=0
@@ -11,32 +11,32 @@ set_opt() {
 	changed=1
 }
 
-set_opt themes.OpenStrap /luci-static/openstrap
+set_opt themes.Liquidstrap /luci-static/liquidstrap
 
 # set_opt never overwrites, and luci-base ships main.mediaurlbase, so on a stock router this line
-# sets nothing on install or upgrade: the admin picks OpenStrap in Language and Style. An upgrade
+# sets nothing on install or upgrade: the admin picks Liquidstrap in Language and Style. An upgrade
 # must never move a router off its theme; on an upgrade the themes entry exists, so `changed` is 0
 # (apk exports no PKG_UPGRADE).
 if [ "${PKG_UPGRADE:-}" != 1 ] && [ "$changed" = 1 ]; then
-	set_opt main.mediaurlbase /luci-static/openstrap
+	set_opt main.mediaurlbase /luci-static/liquidstrap
 fi
 
 [ "$changed" = 1 ] && uci commit luci
 
 # uhttpd serves /www only, so uploads live in /etc (kept by lib/upgrade/keep.d) behind symlinks.
 # The pattern is NOT symlinked: an SVG opened through a same-origin URL runs as a script with the
-# admin's session (OpenWrt forum 251930). cgi-bin/luci-theme-openstrap-pattern serves it under CSP
+# admin's session (OpenWrt forum 251930). cgi-bin/luci-theme-liquidstrap-pattern serves it under CSP
 # 'none' + sandbox + nosniff, which uhttpd cannot attach to a static file.
 # The login background stays a symlink: its extension-less name makes uhttpd answer
 # application/octet-stream, so a direct open downloads instead of rendering. The canvas re-encode in
 # os-assets.js is compression, not a boundary.
-mkdir -p /etc/openstrap
-if [ -d /www/luci-static/openstrap ]; then
-	ln -sf /etc/openstrap/login-bg /www/luci-static/openstrap/bg
-	ln -sfn /etc/openstrap/fonts /www/luci-static/openstrap/fonts
+mkdir -p /etc/liquidstrap
+if [ -d /www/luci-static/liquidstrap ]; then
+	ln -sf /etc/liquidstrap/login-bg /www/luci-static/liquidstrap/bg
+	ln -sfn /etc/liquidstrap/fonts /www/luci-static/liquidstrap/fonts
 fi
 # Remove a pre-0.14.11 install's stale pattern symlink (a reported security hole); `-L` only, never a
 # real file.
-[ -L /www/luci-static/openstrap/pattern.svg ] && rm -f /www/luci-static/openstrap/pattern.svg
+[ -L /www/luci-static/liquidstrap/pattern.svg ] && rm -f /www/luci-static/liquidstrap/pattern.svg
 
 exit 0

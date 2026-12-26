@@ -13,7 +13,7 @@
 #     token (`os-pattern` is not `os-pattern-ink`), and a short name is skipped if it already exists.
 #   * the short names keep the `os-` prefix: os-router.js strayBodyNode() and the foreign-CSS fence
 #     (docs/third-party-apps.md) tell the theme's nodes by it.
-#   * KEEP: names read from outside this package. luci-app-openstrap-files (os-stacked),
+#   * KEEP: names read from outside this package. luci-app-liquidstrap-files (os-stacked),
 #     -cmd/-palette (os-search-box, os-main, os-skip), the playground's replay.js and verify.mjs
 #     (os-login, os-logout). A new outside reader goes here first.
 set -eu

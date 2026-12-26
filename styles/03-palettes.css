@@ -49,7 +49,7 @@
 		--os-blur: 1;
 		/* floor + two cos() terms, not flat chroma. docs/design-system.md "Tint and Accent". */
 		--os-tint-c: calc((.016 + .012 * max(0, cos((var(--os-tint-h) - 258) * 1deg))) * var(--os-tint-strength));
-		/* ---- openstrap — iOS 26 Liquid Glass (DEFAULT), LIGHT (from mrlym/luci-theme-liquidstrap) ----
+		/* ---- liquidstrap — iOS 26 Liquid Glass (DEFAULT), LIGHT (from mrlym/luci-theme-liquidstrap) ----
 		 * WCAG AA verified: white on fills 5.80/5.79/5.94/5.92; roles on panel2 >= 5.05:1. */
 		--os-bg-base: #f2f2f7;
 		--os-panel-base: #fff;

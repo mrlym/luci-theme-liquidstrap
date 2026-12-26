@@ -202,7 +202,7 @@ function fenceImported(styleEl, names) {
 	if (fence()) return;
 	styleEl.addEventListener('load', () => {
 		if (!fence()) {
-			console.error('openstrap: the re-hosted @import loaded but could not be read — the sheet '
+			console.error('liquidstrap: the re-hosted @import loaded but could not be read — the sheet '
 				+ 'stays unfenced and may repaint the chrome on this page.', styleEl);
 		}
 	}, { once: true });

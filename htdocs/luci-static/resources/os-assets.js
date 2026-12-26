@@ -12,20 +12,20 @@ const _ = (m, c) => i18n.tr(m, c);
 
 /* Hoisted: a string literal is not mangled, so each repeat is paid on flash; msgid stays literal
  * for update-po.sh. */
-const MSG_UPLOAD_FAILED = _('Upload failed.', 'openstrap');
-const MSG_NOT_SVG = _('That file is not an SVG image.', 'openstrap');
-const MSG_BAD_IMAGE = _('Could not process the image.', 'openstrap');
-const MSG_PICK_SVG = _('Please choose an SVG file.', 'openstrap');
+const MSG_UPLOAD_FAILED = _('Upload failed.', 'liquidstrap');
+const MSG_NOT_SVG = _('That file is not an SVG image.', 'liquidstrap');
+const MSG_BAD_IMAGE = _('Could not process the image.', 'liquidstrap');
+const MSG_PICK_SVG = _('Please choose an SVG file.', 'liquidstrap');
 /* One template, two numbers: a translator places both %d in one sentence instead of agreeing
  * plurals. */
-const MSG_SANITIZED = _('Cleaned before upload: removed %d unsafe element(s) and %d external reference(s).', 'openstrap');
-const MSG_NOTHING_LEFT = _('That SVG had nothing left once the unsafe parts were removed.', 'openstrap');
+const MSG_SANITIZED = _('Cleaned before upload: removed %d unsafe element(s) and %d external reference(s).', 'liquidstrap');
+const MSG_NOTHING_LEFT = _('That SVG had nothing left once the unsafe parts were removed.', 'liquidstrap');
 
 /* ---- the pattern: an SVG the admin uploads, tiled and recoloured ----
  * Fixed path matched by the rpcd ACL, under /etc so an upgrade keeps it. Not the security boundary: a
  * `curl` to cgi-upload skips every check below; a direct open is stopped by the CGI's
  * `Content-Security-Policy: default-src 'none'; sandbox`. */
-const PAT_PATH  = '/etc/openstrap/pattern.svg';			/* cgi-upload target; the ACL grants exactly this */
+const PAT_PATH  = '/etc/liquidstrap/pattern.svg';			/* cgi-upload target; the ACL grants exactly this */
 const PAT_MAX   = 512 * 1024;							/* a tile that has to reach a router's flash and then every page load */
 /* What `_sanitizeSvg` removes, judged on the parsed document, not the text. Painted as an image nothing
  * loads; these rules cover a direct open of the file:
@@ -156,7 +156,7 @@ function _sanitizeSvg(text) {
 /* ---- login/page background upload: router-side, and not an axis ----
  * One router-wide image shown pre-login: absent from AXIS_KEYS, snapshotAxes() and matchesSavedDefault()
  * so it never moves Save. Only its cache-bust token lives in uci -> window.__osSD -> head.ut. */
-const BG_PATH  = '/etc/openstrap/login-bg';		/* cgi-upload target; the ACL grants exactly this */
+const BG_PATH  = '/etc/liquidstrap/login-bg';		/* cgi-upload target; the ACL grants exactly this */
 const BG_MAX_SIDE = 1920;						/* longest side: 1080p covers the screens LuCI is administered from */
 const BG_QUALITY  = 0.9;
 const BG_SRC_MAX  = 25 * 1024 * 1024;			/* refuse a source this big before decoding */
@@ -169,7 +169,7 @@ function _removeServed(path) {
 	return _fileRemoveStatus(path).then((res) => {
 		if (res === 0 || res === UBUS_NOT_FOUND) return;
 		return Promise.reject(new Error(
-			_('The router refused to delete the file (ubus status %d).', 'openstrap').format(res)));
+			_('The router refused to delete the file (ubus status %d).', 'liquidstrap').format(res)));
 	});
 }
 /* Re-encode to a bounded JPEG: only decoded pixels survive (no EXIF). A throw inside onload would
@@ -193,7 +193,7 @@ function _downscale(file) {
 					'image/jpeg', BG_QUALITY);
 			} catch (e) { reject(new Error(MSG_BAD_IMAGE)); }
 		};
-		img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(_('That file is not a readable image.', 'openstrap'))); };
+		img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(_('That file is not a readable image.', 'liquidstrap'))); };
 		img.src = url;
 	});
 }
@@ -203,7 +203,7 @@ function _rollbackUpload(path, cause) {
 	return _removeServed(path).then(
 		() => Promise.reject(cause),
 		() => Promise.reject(new Error(String((cause && cause.message) || cause) + ' — '
-			+ _('the uploaded file could not be removed either; it is still on the router.', 'openstrap')))
+			+ _('the uploaded file could not be removed either; it is still on the router.', 'liquidstrap')))
 	);
 }
 
@@ -257,9 +257,9 @@ const PATTERN = assetAxis({
 	prepare: (file) => {
 		const isSvg = (/^image\/svg\+xml$/i).test(file.type || '') || (/\.svg$/i).test(file.name || '');
 		if (!isSvg) return Promise.reject(new Error(MSG_PICK_SVG));
-		if (file.size > PAT_MAX) return Promise.reject(new Error(_('That file is too large.', 'openstrap')));
+		if (file.size > PAT_MAX) return Promise.reject(new Error(_('That file is too large.', 'liquidstrap')));
 		/* same message: what reaches the router is the bytes that were checked */
-		const readErr = () => Promise.reject(new Error(_('That file could not be read.', 'openstrap')));
+		const readErr = () => Promise.reject(new Error(_('That file could not be read.', 'liquidstrap')));
 		return file.text().catch(readErr).then((text) => {
 			const cleaned = _sanitizeSvg(text);
 			if (cleaned.error) return Promise.reject(new Error(cleaned.error));
@@ -278,9 +278,9 @@ const LOGIN_BG = assetAxis({
 	apply: (tok) => axes.loginBg.apply(tok),
 	prepare: (file) => {
 		if (!(/^image\//).test(file.type || ''))
-			return Promise.reject(new Error(_('Please choose an image file.', 'openstrap')));
+			return Promise.reject(new Error(_('Please choose an image file.', 'liquidstrap')));
 		if (file.size > BG_SRC_MAX)
-			return Promise.reject(new Error(_('That image is too large.', 'openstrap')));
+			return Promise.reject(new Error(_('That image is too large.', 'liquidstrap')));
 		return _downscale(file);
 	}
 });

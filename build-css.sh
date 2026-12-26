@@ -26,7 +26,7 @@ for a in "$@"; do
 		*) OUT="$a" ;;
 	esac
 done
-[ -n "$OUT" ] || OUT="$D/htdocs/luci-static/openstrap/cascade.css"
+[ -n "$OUT" ] || OUT="$D/htdocs/luci-static/liquidstrap/cascade.css"
 
 for d in styles styles/base styles/theme styles/pages; do
 	[ -d "$D/$d" ] || { echo "build-css: $D/$d missing" >&2; exit 1; }

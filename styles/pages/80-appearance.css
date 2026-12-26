@@ -1,6 +1,6 @@
 @layer page {
 	/* The settings page is ordinary page content: stock .cbi-section cards and .cbi-value rows
-	 * (view/openstrap/appearance.js). docs/css-fixes.md "Appearance: from popover to page, and what stayed CSS". */
+	 * (view/liquidstrap/appearance.js). docs/css-fixes.md "Appearance: from popover to page, and what stayed CSS". */
 
 	.os-ap > .os-ap-card:last-child { margin-bottom: 0; }
 	/* a subheading splits a card: the eyebrow over the rows it introduces */
@@ -12,7 +12,7 @@
 
 	/* rows are stock .cbi-value with no layout of their own — base/30-forms.css and
 	 * theme/60-inputs.css already draw every other LuCI form this way. docs/css-fixes.md above. */
-	/* The tab panes are whole cards (ui.tabs, view/openstrap/appearance.js). The stock rule hides an inactive
+	/* The tab panes are whole cards (ui.tabs, view/liquidstrap/appearance.js). The stock rule hides an inactive
 	 * pane by height and leaves its padding, border and gap standing as an empty bar; nothing in
 	 * these panes measures itself, so it can leave the layout instead.
 	 * The glass needs a wallpaper behind it, Material a surface that is glass, Blur a material that blurs. */

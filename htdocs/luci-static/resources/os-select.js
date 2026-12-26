@@ -80,7 +80,7 @@ function enhance(sel) {
 		});
 	} catch (e) {
 		sel.dataset.fsSelect = 'skip';
-		console.error('openstrap: a select could not be enhanced', e);
+		console.error('liquidstrap: a select could not be enhanced', e);
 		return;
 	}
 

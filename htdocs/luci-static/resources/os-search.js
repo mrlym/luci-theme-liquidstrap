@@ -113,7 +113,7 @@ function search(q, limit) {
 /* What the palette shows before anything is typed: an admin lives in three or four pages, so the
  * empty state is its most-used view. Only the path is stored. */
 
-/* The list is written by menu-openstrap.js, which is on every page; this module is loaded
+/* The list is written by menu-liquidstrap.js, which is on every page; this module is loaded
  * only on open. */
 function recentEntries() {
 	const byPath = new Map(index().map((e) => [ e.path, e ]));
@@ -129,7 +129,7 @@ const MAX_RESULTS = 20;
 let _built = null;
 
 function build() {
-	const SEARCH_PAGES = _('Search pages', 'openstrap');
+	const SEARCH_PAGES = _('Search pages', 'liquidstrap');
 	const btn = document.getElementById('os-search-btn');
 
 	const ID_SEARCH_LIST = 'os-search-list';
@@ -142,12 +142,12 @@ function build() {
 		[ATTR_EXPANDED]: 'true',
 		'aria-autocomplete': 'list',
 		'aria-label': SEARCH_PAGES,
-		'placeholder': _('Search pages…', 'openstrap'),
+		'placeholder': _('Search pages…', 'liquidstrap'),
 		'autocomplete': 'off',
 		'autocapitalize': 'off',
 		'spellcheck': 'false'
 	});
-	const list = E('div', { 'id': ID_SEARCH_LIST, 'class': ID_SEARCH_LIST, 'role': 'listbox', 'aria-label': _('Pages', 'openstrap') });
+	const list = E('div', { 'id': ID_SEARCH_LIST, 'class': ID_SEARCH_LIST, 'role': 'listbox', 'aria-label': _('Pages', 'liquidstrap') });
 	const note = E('div', { 'class': 'os-search-note' });
 	const ico = E('span', { 'class': 'os-search-ico' });
 	ico.appendChild(btn.querySelector('svg').cloneNode(true));
@@ -218,8 +218,8 @@ function build() {
 			return a;
 		});
 		note.textContent = opts.length
-			? (q ? '' : _('Recently visited', 'openstrap'))
-			: (q ? _('No pages found', 'openstrap') : _('Start typing to find a page', 'openstrap'));
+			? (q ? '' : _('Recently visited', 'liquidstrap'))
+			: (q ? _('No pages found', 'liquidstrap') : _('Start typing to find a page', 'liquidstrap'));
 		note.hidden = !note.textContent;
 		setActive(0);
 	}

@@ -1,6 +1,6 @@
 @layer page {
 	/* Every !important here fights an inline style= from luci-mod-status's 29_ports.js — page is
-	 * the last layer, so a flag fighting only another openstrap rule is not kept. docs/css-fixes.md
+	 * the last layer, so a flag fighting only another liquidstrap rule is not kept. docs/css-fixes.md
 	 * "Overview: the port-tile reskin". */
 
 	/* decoration only, glyph aria-hidden — docs/css-fixes.md "Overview: the disclosure pill, the grid,

@@ -1,9 +1,9 @@
 {
-	"luci-theme-openstrap": {
-		"description": "OpenStrap theme settings saved to the router, the login background and pattern uploads, and the OpenStrap settings page",
+	"luci-theme-liquidstrap": {
+		"description": "Liquidstrap theme settings saved to the router, the login background and pattern uploads, and the Liquidstrap settings page",
 		"read": {
 			"uci": [
-				"openstrap"
+				"liquidstrap"
 			]
 		},
 		"write": {
@@ -17,17 +17,17 @@
 				]
 			},
 			"uci": [
-				"openstrap"
+				"liquidstrap"
 			],
 			"cgi-io": [
 				"upload"
 			],
 			"file": {
-				"/etc/openstrap/login-bg": [
+				"/etc/liquidstrap/login-bg": [
 					"write",
 					"remove"
 				],
-				"/etc/openstrap/pattern.svg": [
+				"/etc/liquidstrap/pattern.svg": [
 					"write",
 					"remove"
 				]

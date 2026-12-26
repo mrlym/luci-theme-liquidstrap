@@ -42,7 +42,7 @@
 	#view { container-type: inline-size; container-name: os-view os-content; }
 
 	/* ui.js appends #modal_overlay outside #view, so the names above must repeat here or no dialog query resolves.
-	 * box-shadow merged in from theme/70-modal.css: base's elevation = --os-bg's hex in openstrap
+	 * box-shadow merged in from theme/70-modal.css: base's elevation = --os-bg's hex in liquidstrap
 	 * light, a glow not a shadow; others take --os-shadow-pop */
 	.modal { container-type: inline-size; container-name: os-view os-content; box-shadow: var(--os-shadow-pop); }
 

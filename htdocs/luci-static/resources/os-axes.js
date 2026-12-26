@@ -6,7 +6,7 @@
 
 /* os-axes — the Appearance axes and the Save-as-default machinery.
  *
- * Split out of os-prefs.js because only `view/openstrap/appearance.js` (the form) and `os-assets` (the uploads)
+ * Split out of os-prefs.js because only `view/liquidstrap/appearance.js` (the form) and `os-assets` (the uploads)
  * need it, so the router fetches it on the Appearance page and nowhere else: 5.9 KB off what every
  * page downloads. os-prefs keeps what the chrome applies live: the localStorage wrappers and sd(),
  * dark mode (guardDarkStamp defends it on every page), layout, rail and auto-collapse.
@@ -135,11 +135,11 @@ function propAxis(key, sdKey, prop, min, max, dfl, fmt, after) {
 	};
 }
 
-/* Palette: openstrap is the default (bare :root); every other colourway is an opt-in data-palette
+/* Palette: liquidstrap is the default (bare :root); every other colourway is an opt-in data-palette
  * value (styles/03-palettes.css). Not the enumAxis shape. */
 
-const PALETTES = [ 'openbox', 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ];	/* the non-default values; 'openstrap' = bare :root */
-const PALETTE = listAxis('os-palette', 'data-palette', PALETTES, 'openstrap');
+const PALETTES = [ 'openbox', 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ];	/* the non-default values; 'liquidstrap' = bare :root */
+const PALETTE = listAxis('os-palette', 'data-palette', PALETTES, 'liquidstrap');
 
 /* Wallpaper: off (bare canvas), pattern (the admin-uploaded SVG, tiled and recoloured) or file
  * (the admin-uploaded photo). */
@@ -251,14 +251,14 @@ const BLUR = propAxis('os-blur', 'blur', '--os-blur', 0, 200, 100, (v) => String
 
 const _uciSet = rpc.declare({ object: 'uci', method: 'set', params: [ 'config', 'section', 'values' ], reject: true });
 const _uciCommit = rpc.declare({ object: 'uci', method: 'commit', params: [ 'config' ], reject: true });
-const saveSettings = (values) => _uciSet('openstrap', 'settings', values).then(() => _uciCommit('openstrap'));
+const saveSettings = (values) => _uciSet('liquidstrap', 'settings', values).then(() => _uciCommit('liquidstrap'));
 
 /* The one list of axes. Its keys are the uci option names Save-as-default writes (and partials/head.ut
  * stamps back into window.__osSD); `key` is the localStorage key, `ax` the axis object. */
 const AXES = {
 	layout: { key: 'os-layout', ax: { current: prefs.currentLayout, def: () => prefs.sd('layout') || 'top', apply: prefs.applyLayout }, builtin: 'top' },
 	darkmode: { key: 'os-darkmode', ax: { current: prefs.currentMode, def: prefs.modeDefault, apply: prefs.applyMode }, builtin: 'dark' },
-	palette: { key: 'os-palette', ax: PALETTE, builtin: 'openstrap' },
+	palette: { key: 'os-palette', ax: PALETTE, builtin: 'liquidstrap' },
 	wallpaper: { key: 'os-wallpaper', ax: WALLPAPER, builtin: 'off' },
 	tint: { key: 'os-tint', ax: TINT, builtin: 0 },
 	accent: { key: 'os-accent', ax: ACCENT, builtin: 0 },
@@ -300,7 +300,7 @@ function matchesSavedDefault() {
 	return Object.keys(cur).every((k) => cur[k] === _savedDefault[k]);
 }
 
-/* No axis reaches /etc/config/openstrap except through Save-as-default: an axis that wrote through
+/* No axis reaches /etc/config/liquidstrap except through Save-as-default: an axis that wrote through
  * on change re-pointed the router-wide default for every other device. */
 function saveAsDefault() {
 	const snap = snapshotAxes();
@@ -350,10 +350,10 @@ function tokenAsset(sdKey, serve, prop, readyAttr) {
 
 /* Not a /www symlink, unlike LOGIN_BG: an SVG served as a plain static file is a same-origin
  * document that runs script opened directly. */
-const PATTERN = tokenAsset('pattern', '/cgi-bin/luci-theme-openstrap-pattern', '--os-pattern-url', 'data-pattern-ready');
+const PATTERN = tokenAsset('pattern', '/cgi-bin/luci-theme-liquidstrap-pattern', '--os-pattern-url', 'data-pattern-ready');
 
 /* Plain /www symlink, extension-less, so uhttpd serves it as octet-stream (the uci-default says why). */
-const LOGIN_BG = tokenAsset('login_bg', '/luci-static/openstrap/bg', '--os-login-bg-url');
+const LOGIN_BG = tokenAsset('login_bg', '/luci-static/liquidstrap/bg', '--os-login-bg-url');
 
 return baseclass.extend({
 	palette: PALETTE,

@@ -7,7 +7,7 @@
 # Unauthenticated on purpose: the pattern paints before login (head.ut pre-paint). Safe only because
 # the script takes no input: FILE is a constant, never $QUERY_STRING or $PATH_INFO.
 
-FILE=/etc/openstrap/pattern.svg
+FILE=/etc/liquidstrap/pattern.svg
 
 if [ ! -r "$FILE" ]; then
 	printf 'Status: 404 Not Found\r\n'

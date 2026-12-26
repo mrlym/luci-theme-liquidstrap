@@ -1,6 +1,6 @@
 #!/bin/sh
-# Rescan the theme sources into po/templates/openstrap.pot and merge it into every
-# po/<lang>/openstrap.po. Run after adding or changing ANY _('…') string.
+# Rescan the theme sources into po/templates/liquidstrap.pot and merge it into every
+# po/<lang>/liquidstrap.po. Run after adding or changing ANY _('…') string.
 #
 #   ./update-po.sh            rescan, merge, report what is still untranslated
 #   ./update-po.sh --check    change nothing; fail if the .pot is stale or a string is
@@ -20,7 +20,7 @@ cd "$(dirname "$0")"
 . ./luci-upstream.pin
 SCANNER_URL="https://raw.githubusercontent.com/openwrt/luci/${LUCI_PIN}/build/i18n-scan.pl"
 SCANNER_SHA256="$I18N_SCAN_SHA256"
-POT='po/templates/openstrap.pot'
+POT='po/templates/liquidstrap.pot'
 CHECK=0
 case "${1:-}" in
 	'') ;;

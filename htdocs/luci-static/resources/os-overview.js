@@ -266,7 +266,7 @@ function pollProgressive(includes, containers, first_load) {
 				: Promise.resolve(null);
 			return loaded.then((res) => {
 				try { fillSection(inc, containers[i], res); }
-				catch (e) { console.error('openstrap: overview section failed', e); }
+				catch (e) { console.error('liquidstrap: overview section failed', e); }
 			});
 		}).filter(Boolean)
 	)).then(() => {
@@ -302,13 +302,13 @@ function patchOverview() {
 		proto.poll_status = function(includes, containers, first_load) {
 			return pollProgressive(includes, containers, first_load);
 		};
-	}).catch((e) => console.error('openstrap: overview progressive paint not applied', e));
+	}).catch((e) => console.error('liquidstrap: overview progressive paint not applied', e));
 }
 
-/* `progressbar`, `renderBox` and `renderBadge` are defined in menu-openstrap.js: a stock
+/* `progressbar`, `renderBox` and `renderBadge` are defined in menu-liquidstrap.js: a stock
  * include calls them bare from its own render(), so they must exist before the view class does. */
 
 return baseclass.extend({
-	/* called by menu-openstrap's loader on every data-page stamp that maps here */
+	/* called by menu-liquidstrap's loader on every data-page stamp that maps here */
 	wire,
 });

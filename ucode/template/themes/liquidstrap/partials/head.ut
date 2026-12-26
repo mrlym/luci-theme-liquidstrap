@@ -1,7 +1,7 @@
 {#
  <head> for the ONE template. include(…, { boardinfo, fs_defaults }); everything else comes from
- the render scope. fs_defaults = the ROUTER's saved Appearance defaults (luci-theme-openstrap
- /etc/config/openstrap), which the client's own localStorage overrides before paint.
+ the render scope. fs_defaults = the ROUTER's saved Appearance defaults (luci-theme-liquidstrap
+ /etc/config/liquidstrap), which the client's own localStorage overrides before paint.
  Licensed to the public under the Apache License 2.0.
 -#}
 <!DOCTYPE html>
@@ -16,7 +16,7 @@
 	let _sd = {};
 	for (let k, l in {
 		layout: [ 'sidebar', 'top' ], darkmode: [ 'auto', 'light', 'dark' ],
-		palette: [ 'openstrap', 'openbox', 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ], wallpaper: [ 'off', 'pattern', 'file' ],
+		palette: [ 'liquidstrap', 'openbox', 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ], wallpaper: [ 'off', 'pattern', 'file' ],
 		pattern_ink: [ 'theme', 'original' ], autocollapse: [ 'on', 'off' ], submenu_open: [ 'hover', 'click' ], mobile_nav: [ 'bottom', 'top' ],
 		density: [ 'compact', 'normal', 'large' ], material: [ 'flat', 'frosted', 'acrylic', 'liquid' ]
 	})
@@ -60,7 +60,7 @@
 	let _sd_js = '{' + join(',', map(keys(_sd), (k) => k + ':' + sprintf('%J', _sd[k]))) + '}';
 	/* ---- the fonts ----
 	   The theme carries no faces: font_sans / font_mono name a stack, and `fonts` is the cache-bust
-	   md5 of an @font-face sheet at /etc/openstrap/fonts/fonts.css. The package only serves that
+	   md5 of an @font-face sheet at /etc/liquidstrap/fonts/fonts.css. The package only serves that
 	   directory (kept across a sysupgrade); it installs and fetches no face.
 	   A stack is printed UNESCAPED, so the charset excludes < > ( ) { } ; and the backslash: no way
 	   to close the style element, start a second declaration or write a url(). Both quote kinds stay
@@ -186,7 +186,7 @@
 					   is the CGI handler that answers with CSP 'none' + sandbox instead — see
 					   the serve path of os-axes.js's PATTERN, which this string must keep matching. */
 					if (sd.pattern) {
-						prop('--os-pattern-url', 'url("/cgi-bin/luci-theme-openstrap-pattern?v=' + sd.pattern + '")');
+						prop('--os-pattern-url', 'url("/cgi-bin/luci-theme-liquidstrap-pattern?v=' + sd.pattern + '")');
 						attr('pattern-ready', '');
 					}
 					num('pattern-size', 40, 1600, 440, '--os-pattern-size', 'px');
@@ -258,7 +258,7 @@
 					   Set the property whenever a token exists; whether it PAINTS is the wallpaper axis
 					   above, so a router defaulting to 'file' shows it here, pre-login included. The token
 					   is whitelisted to hex above. */
-					if (sd.login_bg) prop('--os-login-bg-url', 'url("/luci-static/openstrap/bg?v=' + sd.login_bg + '")');
+					if (sd.login_bg) prop('--os-login-bg-url', 'url("/luci-static/liquidstrap/bg?v=' + sd.login_bg + '")');
 					/* the Tint's strength (default 100% = the designed chroma) */
 					num('tint-strength', 0, 200, 100, '--os-tint-strength');
 					/* the File photo's scrim opacity; the 74% default lives in the CSS token */
@@ -294,7 +294,7 @@
 					attr('bs-theme', t);
 				}
 				/* localStorage stores 'true'/'false' or 'auto' (explicitly follow the OS); absent
-				   falls to the router default, then 'dark' for OpenStrap's frosted dark aesthetic */
+				   falls to the router default, then 'dark' for Liquidstrap's frosted dark aesthetic */
 				const explicit = (saved === 'true') ? true
 				               : (saved === 'false') ? false
 				               : (saved === 'auto') ? 'auto'
@@ -408,7 +408,7 @@
 		{#
 			the one asset stock LuCI leaves without a cache key. Must stay synchronous and un-deferred:
 			luci.js captures `window.cbi_init` in its constructor, and `defer` is not an option for the
-			catalogue above either — footer.ut runs `L.require('menu-openstrap')` inline while the
+			catalogue above either — footer.ut runs `L.require('menu-liquidstrap')` inline while the
 			parser is still running, so a module's `_()` would race a deferred window.TR.
 		#}
 		<script src="{{ resource }}/cbi.js?v={{ pkgs_update_time }}"></script>

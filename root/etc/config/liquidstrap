@@ -1,0 +1,2 @@
+config liquidstrap 'settings'
+	option darkmode 'dark'

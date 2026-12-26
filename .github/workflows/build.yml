@@ -28,18 +28,18 @@ jobs:
           set -eu
           TMP=/tmp/os-pkg-verify
           rm -rf "$TMP"
-          mkdir -p "$TMP/htdocs/luci-static/openstrap" "$TMP/htdocs/luci-static/resources" "$TMP/ucode" "$TMP/root"
-          cp -r htdocs/luci-static/openstrap/* "$TMP/htdocs/luci-static/openstrap/"
+          mkdir -p "$TMP/htdocs/luci-static/liquidstrap" "$TMP/htdocs/luci-static/resources" "$TMP/ucode" "$TMP/root"
+          cp -r htdocs/luci-static/liquidstrap/* "$TMP/htdocs/luci-static/liquidstrap/"
           cp -r htdocs/luci-static/resources/* "$TMP/htdocs/luci-static/resources/"
           cp -r ucode/* "$TMP/ucode/"
           cp -r root/* "$TMP/root/"
-          ./build-css.sh "$TMP/htdocs/luci-static/openstrap/cascade.css"
-          ./mangle-tokens.sh "$TMP/htdocs/luci-static/openstrap/cascade.css" "$TMP/htdocs/luci-static/resources" "$TMP/ucode"
+          ./build-css.sh "$TMP/htdocs/luci-static/liquidstrap/cascade.css"
+          ./mangle-tokens.sh "$TMP/htdocs/luci-static/liquidstrap/cascade.css" "$TMP/htdocs/luci-static/resources" "$TMP/ucode"
           ./strip-build.sh templates "$TMP/ucode"
           ./strip-build.sh shell "$TMP/root"
-          ./strip-build.sh assets "$TMP/htdocs/luci-static/openstrap"
+          ./strip-build.sh assets "$TMP/htdocs/luci-static/liquidstrap"
           mkdir -p dist
-          cp "$TMP/htdocs/luci-static/openstrap/cascade.css" dist/cascade.css
+          cp "$TMP/htdocs/luci-static/liquidstrap/cascade.css" dist/cascade.css
           rm -rf "$TMP"
 
       - name: Validate JSON metadata
@@ -54,7 +54,7 @@ jobs:
       - name: Upload built cascade.css
         uses: actions/upload-artifact@v7
         with:
-          name: openstrap-cascade-css
+          name: liquidstrap-cascade-css
           path: dist/cascade.css
 
   build-package:
@@ -110,7 +110,7 @@ jobs:
           tar -xf "/tmp/${SDK_FILE}" -C /tmp/ow-sdk --strip-components=1
           rm -f "/tmp/${SDK_FILE}"
 
-      - name: Prepare LuCI feed & compile luci-theme-openstrap
+      - name: Prepare LuCI feed & compile luci-theme-liquidstrap
         run: |
           set -eu
           SRC="$PWD"
@@ -118,7 +118,7 @@ jobs:
           ./scripts/feeds update base luci
           ./scripts/feeds install -a -p luci >/dev/null 2>&1 || true
 
-          DEST="feeds/luci/themes/luci-theme-openstrap"
+          DEST="feeds/luci/themes/luci-theme-liquidstrap"
           rm -rf "$DEST"
           mkdir -p "$DEST"
           cp -a "$SRC"/. "$DEST"/
@@ -126,22 +126,22 @@ jobs:
           chmod -R u=rwX,go=rX "$DEST"
 
           ./scripts/feeds update -i luci
-          ./scripts/feeds install luci-theme-openstrap
+          ./scripts/feeds install luci-theme-liquidstrap
 
           mkdir -p staging_dir/host
           touch staging_dir/host/.prereq-build
           make defconfig FORCE=1
-          make package/luci-theme-openstrap/compile FORCE=1 V=s
+          make package/luci-theme-liquidstrap/compile FORCE=1 V=s
 
           mkdir -p "$SRC/dist"
-          find bin \( -name 'luci-theme-openstrap*' -o -name 'luci-i18n-openstrap*' \) \( -name '*.ipk' -o -name '*.apk' \) -exec cp -v {} "$SRC/dist/" \;
+          find bin \( -name 'luci-theme-liquidstrap*' -o -name 'luci-i18n-liquidstrap*' \) \( -name '*.ipk' -o -name '*.apk' \) -exec cp -v {} "$SRC/dist/" \;
           ls -la "$SRC/dist/"
 
       - name: Upload package artifact (${{ matrix.branch }} ${{ matrix.fmt }})
         uses: actions/upload-artifact@v7
         with:
-          name: luci-theme-openstrap-${{ matrix.branch }}-${{ matrix.fmt }}
-          path: dist/luci-*openstrap*
+          name: luci-theme-liquidstrap-${{ matrix.branch }}-${{ matrix.fmt }}
+          path: dist/luci-*liquidstrap*
 
   release:
     name: Publish GitHub Release
@@ -153,13 +153,13 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           path: release-assets
-          pattern: luci-theme-openstrap-*
+          pattern: luci-theme-liquidstrap-*
           merge-multiple: true
 
       - name: Create/Update Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
-          name: OpenStrap ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
+          name: Liquidstrap ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
           files: release-assets/*
           generate_release_notes: true

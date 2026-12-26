@@ -4,7 +4,7 @@
 /* The menu tree as a routing table: path <-> node, with LuCI's alias/firstchild resolution. Pure
  * lookup, no DOM. */
 
-/* the ACL-filtered tree from /admin/menu, handed over once by menu-openstrap.js's __init__() */
+/* the ACL-filtered tree from /admin/menu, handed over once by menu-liquidstrap.js's __init__() */
 let _tree = null;
 
 function setTree(tree) {
