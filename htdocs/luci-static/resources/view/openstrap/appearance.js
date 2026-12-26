@@ -342,6 +342,11 @@ function build() {
 			[ 'top',     _('Top', 'openstrap') ]
 		], bump(prefs.applyLayout), label)),
 
+		group(_('Mobile navigation', 'openstrap'), (label) => segCtl(axes.mobileNav.current(), [
+			[ 'bottom',  _('Bottom', 'openstrap') ],
+			[ 'top',     _('Top bar', 'openstrap') ]
+		], bump(axes.mobileNav.apply), label)),
+
 		/* always built and hidden by CSS in the top layout (:root[data-layout="top"] .os-ap-submenus):
 		 * the page is built once, so a currentLayout() branch would freeze it to the layout the page
 		 * loaded in while CSS morphs the chrome live */

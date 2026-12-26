@@ -17,7 +17,7 @@
 	for (let k, l in {
 		layout: [ 'sidebar', 'top' ], darkmode: [ 'auto', 'light', 'dark' ],
 		palette: [ 'openstrap', 'openbox', 'footstrap', 'hicontrast', 'bootstrap', '2020', 'forum' ], wallpaper: [ 'off', 'pattern', 'file' ],
-		pattern_ink: [ 'theme', 'original' ], autocollapse: [ 'on', 'off' ], submenu_open: [ 'hover', 'click' ],
+		pattern_ink: [ 'theme', 'original' ], autocollapse: [ 'on', 'off' ], submenu_open: [ 'hover', 'click' ], mobile_nav: [ 'bottom', 'top' ],
 		density: [ 'compact', 'normal', 'large' ], material: [ 'flat', 'frosted', 'acrylic', 'liquid' ]
 	})
 		if (index(l, fs_defaults[k]) >= 0)
@@ -195,6 +195,8 @@
 					list('density', [ 'compact', 'large' ]);
 					/* Submenus On hover / On click: On click drops the menu's :hover rules. Hover is a bare :root. */
 					list('submenu-open', [ 'click' ]);
+					/* Mobile navigation position: Bottom (bare :root floating dock) or Top (sticky header nav). */
+					list('mobile-nav', [ 'top' ]);
 					/* Content width: how far the column may grow past the 1280px default, as a px length
 					   (the slider is continuous). */
 					num('content-width', 1280, 3840, 1280, '--os-content-max', 'px');

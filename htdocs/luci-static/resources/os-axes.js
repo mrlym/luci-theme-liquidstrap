@@ -239,6 +239,9 @@ const BAR_OP = glassAxis('os-bar-opacity', 'bar_opacity', '--os-bar-opacity', 'd
 /* Open submenus On hover / On click: 'click' keeps the bar dropdowns and rail flyouts shut until clicked, as a tap does
  * (20-shell.css drops their :hover rules, os-chrome.js stops a pointer closing them); 'hover' = bare :root */
 const SUBMENU_OPEN = enumAxis('os-submenu-open', 'data-submenu-open', 'click', 'hover');
+/* Mobile navigation position: 'top' shows navigation inside the sticky top header on phones;
+ * 'bottom' (default, bare :root) renders the floating iOS capsule dock at the bottom. */
+const MOBILE_NAV = enumAxis('os-mobile-nav', 'data-mobile-nav', 'top', 'bottom');
 const MATERIALS = [ 'flat', 'acrylic', 'liquid' ];	/* the non-default values; 'frosted' = bare :root */
 const MATERIAL = listAxis('os-material', 'data-material', MATERIALS, 'frosted');
 /* Frosted's and Acrylic's blur as a share of the material's own radius, 100 = as designed */
@@ -272,6 +275,7 @@ const AXES = {
 		def: () => (prefs.autoCollapseDefault() ? 'on' : 'off'),
 		apply: prefs.applyAutoCollapse }, builtin: 'off' },
 	submenu_open: { key: 'os-submenu-open', ax: SUBMENU_OPEN, builtin: 'hover' },
+	mobile_nav: { key: 'os-mobile-nav', ax: MOBILE_NAV, builtin: 'bottom' },
 	tint_strength: { key: 'os-tint-strength', ax: TSTR, builtin: OS_TSTR_DEFAULT },
 	density: { key: 'os-density', ax: DENSITY, builtin: 'normal' },
 	photo_dim: { key: 'os-photo-dim', ax: PDIM, builtin: OS_PDIM_DEFAULT },
@@ -372,6 +376,7 @@ return baseclass.extend({
 	material: MATERIAL,
 	blur: BLUR,
 	submenuOpen: SUBMENU_OPEN,
+	mobileNav: MOBILE_NAV,
 	pattern: PATTERN,
 	loginBg: LOGIN_BG,
 

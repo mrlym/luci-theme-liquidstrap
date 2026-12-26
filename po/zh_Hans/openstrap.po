@@ -46,6 +46,10 @@ msgid "Auto"
 msgstr "自动"
 
 msgctxt "openstrap"
+msgid "Bottom"
+msgstr "底部"
+
+msgctxt "openstrap"
 msgid "Auto-collapse"
 msgstr "自动折叠"
 
@@ -196,6 +200,10 @@ msgstr "材质"
 msgctxt "openstrap"
 msgid "Menu opacity"
 msgstr "菜单不透明度"
+
+msgctxt "openstrap"
+msgid "Mobile navigation"
+msgstr "移动端导航"
 
 msgctxt "openstrap"
 msgid "Mode"
@@ -392,6 +400,10 @@ msgstr "颜色过浅无法阅读 %s"
 msgctxt "openstrap"
 msgid "Top"
 msgstr "顶部栏"
+
+msgctxt "openstrap"
+msgid "Top bar"
+msgstr "顶部"
 
 msgctxt "openstrap"
 msgid "Transparency"

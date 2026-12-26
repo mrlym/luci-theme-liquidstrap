@@ -23,11 +23,15 @@
 
 	.os-logo {
 		width: var(--os-btn-size); height: var(--os-btn-size); border-radius: var(--os-radius);
-		border: var(--os-hairline); /* glyph is baked-colour (header.ut), no currentColor use */
+		background: var(--os-lg-surface, var(--os-panel2));
+		border: 1px solid var(--os-lg-rim, var(--os-border)); /* glyph is baked-colour (header.ut), no currentColor use */
+		box-shadow: inset 0 1px 0 var(--os-lg-rim-hi, transparent);
 		display: flex; align-items: center; justify-content: center;
 		flex: 0 0 auto;
 	}
-	.os-logo svg { width: 1.25rem; height: 1.25rem; }
+	.os-logo svg { width: 1.35rem; height: 1.35rem; }
+	.os-logo-arc { fill: #00b5e2; }
+	:root[data-palette="openbox"] .os-logo-arc { fill: var(--os-accent); }
 	.os-logo-ring { fill: #002b49; } /* flips with mode like the favicon SVG; cyan arcs stay baked */
 	:root[data-darkmode="true"] .os-logo-ring { fill: #e6f4fb; }
 

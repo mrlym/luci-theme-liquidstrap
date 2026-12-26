@@ -579,17 +579,49 @@
 		.os-login .os-login-host { margin: 0; letter-spacing: -0.02em; }
 		.os-login-sub { margin: -4px 0 0; font-size: var(--os-type-xs); color: var(--os-dim); letter-spacing: 0.06em; text-transform: uppercase; }
 
-		/* Mobile floating capsule dock with iOS 27 sliding droplet lens (matches video) */
+		/* Mobile navigation: bottom floating capsule dock (default) OR top header nav ([data-mobile-nav="top"]) */
 		.os-dock,
 		.os-dock-sheet,
 		.os-dock-backdrop { display: none; }
 		@media (max-width: 767px) {
-			.os-sidebar ul.nav,
-			.os-navlabel,
-			.os-spacer,
-			.os-railtoggle,
-			.os-sb-stats,
-			.os-modemenu { display: none; }
+			:root:not([data-mobile-nav="top"]) .os-sidebar ul.nav,
+			:root:not([data-mobile-nav="top"]) .os-navlabel,
+			:root:not([data-mobile-nav="top"]) .os-spacer,
+			:root:not([data-mobile-nav="top"]) .os-railtoggle,
+			:root:not([data-mobile-nav="top"]) .os-sb-stats,
+			:root:not([data-mobile-nav="top"]) .os-modemenu { display: none; }
+			:root[data-mobile-nav="top"] .os-navlabel,
+			:root[data-mobile-nav="top"] .os-spacer,
+			:root[data-mobile-nav="top"] .os-railtoggle,
+			:root[data-mobile-nav="top"] .os-sb-stats { display: none; }
+			:root[data-mobile-nav="top"] .os-sidebar {
+				flex-wrap: wrap !important;
+				row-gap: var(--os-space-1-5);
+				padding-block: var(--os-space-2);
+				padding-inline: var(--os-space-3);
+			}
+			:root[data-mobile-nav="top"] .os-brandrow {
+				order: 1 !important;
+				flex: 1 1 auto !important;
+				min-width: 0;
+			}
+			:root[data-mobile-nav="top"] .os-sb-actions {
+				order: 2 !important;
+				flex: 0 0 auto !important;
+			}
+			:root[data-mobile-nav="top"] .os-sidebar ul.nav {
+				display: flex !important;
+				order: 3 !important;
+				flex: 1 1 100% !important;
+				flex-flow: row wrap;
+				align-items: center;
+				gap: var(--os-space-1);
+				margin-inline-start: 0 !important;
+				padding-top: var(--os-space-1);
+			}
+			:root[data-mobile-nav="top"] .os-dock,
+			:root[data-mobile-nav="top"] .os-dock-sheet,
+			:root[data-mobile-nav="top"] .os-dock-backdrop { display: none !important; }
 			.os-sb-actions { gap: var(--os-space-1-5); margin-inline-start: auto; }
 			.os-sb-actions .os-label { display: none; }
 			.os-sb-actions .os-mode-btn,
@@ -601,10 +633,13 @@
 				justify-content: center;
 				margin-inline-start: 0;
 			}
-			.os-main {
+			:root:not([data-mobile-nav="top"]) .os-main {
 				padding-bottom: calc(var(--os-dock-h) + env(safe-area-inset-bottom));
 			}
-			.os-dock {
+			:root[data-mobile-nav="top"] .os-main {
+				padding-bottom: 0;
+			}
+			:root:not([data-mobile-nav="top"]) .os-dock {
 				display: flex;
 				align-items: center;
 				justify-content: space-around;

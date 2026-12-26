@@ -681,6 +681,7 @@ function renderDock(root) {
 		dock.appendChild(moreBtn);
 	}
 	window.requestAnimationFrame(() => {
+		if (document.documentElement.getAttribute('data-mobile-nav') === 'top') return;
 		const act = dock.querySelector('.os-dock-item.active') || dock.querySelector('.os-dock-item');
 		if (act) moveLens('dock', dock, act, '.os-dock-lens', !!_lensState.dock);
 	});
