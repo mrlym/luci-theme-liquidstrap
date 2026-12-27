@@ -159,7 +159,7 @@ function strayBodyNode(el) {
 		case 'SCRIPT': case 'STYLE': case 'LINK': case 'TEMPLATE': case 'NOSCRIPT': case 'META':
 			return false;
 	}
-	if (el.dataset && el.dataset.fsChrome !== undefined) return false;
+	if (el.dataset && el.dataset.osChrome !== undefined) return false;
 	if (el.id && el.id.indexOf('os-') === 0) return false;
 	for (const c of el.classList) if (c.indexOf('os-') === 0) return false;
 	if (el.id === 'modal_overlay') return false;

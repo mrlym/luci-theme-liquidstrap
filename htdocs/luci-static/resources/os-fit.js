@@ -18,7 +18,7 @@
  * without it left every data table invisible. */
 function armGate() {
 	if (!fittersEnabled()) return;
-	document.documentElement.dataset.fsFit = '1';
+	document.documentElement.dataset.osFit = '1';
 }
 
 const _fitters = [];

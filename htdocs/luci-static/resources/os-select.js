@@ -27,7 +27,7 @@ function choicesKey(sel) {
 function teardown(sel) {
 	if (sel._fsAbort) sel._fsAbort.abort();
 	sel._fsNode?.remove();
-	delete sel.dataset.fsSelect;
+	delete sel.dataset.osSelect;
 	sel._fsDd = sel._fsNode = sel._fsKey = sel._fsAbort = null;
 	sel.removeAttribute('aria-hidden');
 	sel.style.display = '';
@@ -66,7 +66,7 @@ function showValue(dd, sel) {
 function enhance(sel) {
 	if (sel.disabled) return;	/* disabled: not marked — it may be enabled later */
 	if (sel.multiple || !sel.closest('.cbi-value-field, .cbi-value')) {
-		sel.dataset.fsSelect = 'skip';
+		sel.dataset.osSelect = 'skip';
 		return;
 	}
 
@@ -79,14 +79,14 @@ function enhance(sel) {
 			optional: Object.prototype.hasOwnProperty.call(choices, '')
 		});
 	} catch (e) {
-		sel.dataset.fsSelect = 'skip';
+		sel.dataset.osSelect = 'skip';
 		console.error('liquidstrap: a select could not be enhanced', e);
 		return;
 	}
 
 	const node = dd.render();
 	const ac = new AbortController();
-	sel.dataset.fsSelect = '1';
+	sel.dataset.osSelect = '1';
 	sel.style.display = 'none';
 	const title = sel.closest('.cbi-value')?.querySelector('.cbi-value-title');
 	const name = (title && title.textContent.trim()) ||
