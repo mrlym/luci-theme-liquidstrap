@@ -5,8 +5,8 @@
 	 * Loaded at 92-* (after 20-shell, 25-progressbar, 30-tables, 40-tabs, 55-buttons, 60-inputs,
 	 * 65-dropdown, 90-responsive). */
 
-	/* Ambient glow layer: hidden by default so Liquid Glass uses pure #000 / #f2f2f7 like liquidstrap;
-	 * enabled only for the opt-in Open-Box palette without a wallpaper. */
+	/* Ambient glow layer: defaults to Option 3 Aurora Obsidian optical glass gradient in dark
+	 * Liquid Glass mode; switches to Open-Box's ambient glow when that palette is chosen. */
 	.os-ambient {
 		display: none;
 		position: fixed;
@@ -14,6 +14,30 @@
 		z-index: -2;
 		pointer-events: none;
 		background: var(--os-ambient-bg);
+	}
+	@media screen {
+		:root[data-darkmode="true"]:not([data-palette="openbox"]):not([data-wallpaper="file"]):not([data-glass]) {
+			--os-ambient-bg:
+				radial-gradient(ellipse 62% 44% at 15% 12%, rgba(45, 168, 224, 0.22) 0%, transparent 68%),
+				radial-gradient(ellipse 58% 48% at 86% 16%, rgba(108, 92, 231, 0.20) 0%, transparent 70%),
+				radial-gradient(ellipse 70% 38% at 50% 98%, rgba(18, 128, 176, 0.16) 0%, transparent 70%),
+				radial-gradient(ellipse 55% 45% at 50% 8%, rgba(255, 255, 255, 0.06) 0%, transparent 70%),
+				linear-gradient(160deg, #11131a 0%, #08090e 50%, #020204 100%);
+			--os-lg-surface: rgb(20 22 28 / .66);
+			--os-lg-surface-elev: rgb(18 20 24 / .72);
+		}
+		:root[data-darkmode="true"]:not([data-palette="openbox"]):not([data-wallpaper="file"]):not([data-glass]) .os-ambient {
+			display: block;
+		}
+		:root[data-darkmode="true"]:not([data-palette="openbox"]):not([data-wallpaper="file"]):not([data-glass]) body,
+		:root[data-darkmode="true"]:not([data-palette="openbox"]):not([data-wallpaper="file"]):not([data-glass]) .os-main,
+		:root[data-darkmode="true"]:not([data-palette="openbox"]):not([data-wallpaper="file"]):not([data-glass]) footer {
+			background: transparent;
+		}
+		:root[data-darkmode="true"]:not([data-palette="openbox"]):not([data-wallpaper="file"]):not([data-glass]) :is(.cbi-section, .cbi-map > .cbi-section-node, .panel, .os-login, .os-search-box):not(:is(.cbi-section, .cbi-section-node, .panel, .os-login, .modal) *) {
+			backdrop-filter: blur(20px) saturate(1.4);
+			-webkit-backdrop-filter: blur(20px) saturate(1.4);
+		}
 	}
 	:root[data-palette="openbox"]:not([data-wallpaper]) .os-ambient {
 		display: block;
@@ -978,8 +1002,7 @@
 				-webkit-backdrop-filter: blur(var(--os-lg-blur)) saturate(var(--os-lg-sat));
 				animation: os-lg-sheet 0.34s var(--os-lg-spring);
 			}
-			.os-dock-sheet-title { padding: 4px 12px 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--os-dim); border-bottom: 1px solid var(--os-lg-rim); white-space: nowrap; }
-			.os-dock-sheet-group { display: flex; flex-direction: column; gap: 2px; padding-top: 2px; }
+			.os-dock-sheet-group { display: flex; flex-direction: column; gap: 2px; }
 			.os-dock-sheet-group-label { padding: 6px 12px 2px; font-size: 11px; font-weight: 600; color: var(--os-dim); white-space: nowrap; }
 			.os-dock-sheet a { display: flex; align-items: center; min-height: 40px; padding: 8px 12px; border-radius: var(--os-radius-pill); color: var(--os-text); font-size: var(--os-type); font-weight: 500; text-decoration: none; white-space: nowrap; }
 			.os-dock-sheet a:hover, .os-dock-sheet a:active { background: color-mix(in srgb, var(--os-text) 8%, transparent); }

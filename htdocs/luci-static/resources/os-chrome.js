@@ -578,7 +578,7 @@ function openDockSheet(title, groups, anchorEl) {
 	const back = document.getElementById('os-dock-backdrop');
 	if (!sheet || !back) return;
 	sheet.innerHTML = '';
-	sheet.appendChild(E('div', { 'class': 'os-dock-sheet-title' }, [ title ]));
+	sheet.setAttribute('aria-label', title || '');
 	groups.forEach((grp) => {
 		const wrap = E('div', { 'class': 'os-dock-sheet-group' });
 		if (grp.label)
