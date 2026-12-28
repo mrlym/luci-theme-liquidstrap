@@ -30,13 +30,9 @@
 		flex: 0 0 auto;
 	}
 	.os-logo svg { width: 1.35rem; height: 1.35rem; }
-	.os-logo-arc3 { fill: #3b82f6; }
-	.os-logo-dot { fill: #6366f1; }
-	:root[data-darkmode="true"] .os-logo-arc3 { fill: #60a5fa; }
-	:root[data-darkmode="true"] .os-logo-dot { fill: #818cf8; }
-	:root[data-palette="openbox"] :is(.os-logo-arc, .os-logo-arc3, .os-logo-dot) { fill: var(--os-accent); }
-	.os-logo-ring { fill: #1e293b; } /* flips with mode like the favicon SVG */
-	:root[data-darkmode="true"] .os-logo-ring { fill: #e8eefc; }
+	:root[data-palette="openbox"] .os-logo-arc { fill: var(--os-accent); }
+	.os-logo-ring { fill: #0f172a; } /* flips with mode like the favicon SVG */
+	:root[data-darkmode="true"] .os-logo-ring { fill: #eef4fb; }
 
 	.os-wordmark { font-size: var(--os-type-lg); letter-spacing: -.01em; }
 
