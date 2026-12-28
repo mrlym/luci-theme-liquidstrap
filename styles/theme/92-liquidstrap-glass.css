@@ -390,6 +390,43 @@
 			font-family: var(--os-font-sans) !important;
 		}
 		.oc .oc-txt-good { color: var(--os-good) !important; }
+		/* OpenClash config list: "Enabled" state -> active accent blue; green subscription bar -> diagonal striped accent bar */
+		:root[data-darkmode="true"] .oc.oc-status-ok,
+		:root:not([data-darkmode="true"]) .oc.oc-status-ok {
+			color: var(--os-accent) !important;
+		}
+		:root[data-darkmode="true"] .oc .progress_bar_bg,
+		:root:not([data-darkmode="true"]) .oc .progress_bar_bg {
+			background-color: color-mix(in srgb, var(--os-text) 14%, transparent) !important;
+			border-color: var(--os-lg-rim) !important;
+			border-radius: 10px !important;
+			overflow: hidden !important;
+		}
+		:root[data-darkmode="true"] .oc .progress_bar_fill,
+		:root:not([data-darkmode="true"]) .oc .progress_bar_fill,
+		:root[data-darkmode="true"] .oc .sub_provider_fill,
+		:root:not([data-darkmode="true"]) .oc .sub_provider_fill {
+			border-radius: 10px !important;
+		}
+		:root[data-darkmode="true"] .oc .progress_bar_high,
+		:root:not([data-darkmode="true"]) .oc .progress_bar_high {
+			background-color: var(--os-accent) !important;
+			background-image: repeating-linear-gradient(
+				45deg,
+				color-mix(in srgb, #000 18%, var(--os-accent)) 0px,
+				color-mix(in srgb, #000 18%, var(--os-accent)) 8px,
+				var(--os-accent) 8px,
+				var(--os-accent) 16px
+			) !important;
+		}
+		:root[data-darkmode="true"] .oc .progress_bar_bg .progress_bar_text {
+			color: #fff !important;
+			text-shadow: 0 1px 2px rgb(0 0 0 / .6) !important;
+		}
+		:root:not([data-darkmode="true"]) .oc .progress_bar_bg .progress_bar_text {
+			color: var(--os-text) !important;
+			text-shadow: 0 1px 2px rgb(255 255 255 / .7) !important;
+		}
 		/* Lift any card holding an open .cbi-dropdown above following siblings so popovers never clip */
 		:is(.cbi-section, .panel):is(:hover, :focus-within) {
 			position: relative;
