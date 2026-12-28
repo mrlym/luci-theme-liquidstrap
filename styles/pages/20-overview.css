@@ -128,7 +128,7 @@
 		flex: 1 0 100%;
 	}
 	:where(#view)[data-page="admin-status-overview"] .ifacebox:has(img[src*="/port_"]) > .ifacebox-body:nth-child(4) > .cbi-tooltip-container {
-		font-family: var(--os-font-mono);
+		font-family: var(--os-font-sans); font-variant-numeric: tabular-nums;
 		/* widest thing a card must fit whole, sets the card's floor; fights inline font-size:80% */
 		font-size: var(--os-type-2xs) !important;
 		color: var(--os-dim);

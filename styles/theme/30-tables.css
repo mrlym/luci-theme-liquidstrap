@@ -81,7 +81,7 @@
 	.cbi-section .table:is([id], .os-dt) .td,
 	.cbi-section .table:is([id], .os-dt) .th,
 	:is(table, div).os-dt .td, :is(table, div).os-dt .th { padding: var(--os-space-2-5) var(--os-space-3); }
-	.cbi-section .table:is([id], .os-dt) .td { font-family: var(--os-font-mono); font-size: var(--os-type); color: var(--os-text); }
+	.cbi-section .table:is([id], .os-dt) .td { font-family: var(--os-font-sans); font-variant-numeric: tabular-nums; font-size: var(--os-type); color: var(--os-text); }
 
 	/* the min-content FLOOR belongs here: break-word (unlike base's -anywhere) does not lower
 	 * min-content, so an overflow stays visible to fit.overflows(). :not(.os-stacked) is the
@@ -161,7 +161,7 @@
 		color: var(--os-dim); font-weight: var(--os-weight); width: 40%; white-space: nowrap;
 	}
 	.cbi-section .table:not([id]):not(.cbi-section-table):not(.os-dt):not(:has(.th)):not(:has(.td:nth-child(3))):not([style*="table-layout"]) .td:last-child:not(:first-child) {
-		font-family: var(--os-font-mono); color: var(--os-text); text-align: end;
+		font-family: var(--os-font-sans); font-variant-numeric: tabular-nums; color: var(--os-text); text-align: end;
 	}
 	/* below ~560px the 40%/nowrap column starves the value — stacked below (560, not the config
 	 * table's 960px). :first-child:first-child doubles the pseudo-class ON PURPOSE, to outrank. */

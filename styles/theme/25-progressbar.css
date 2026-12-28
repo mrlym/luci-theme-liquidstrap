@@ -32,7 +32,7 @@
 	.cbi-progressbar::after {
 		content: attr(title);
 		position: absolute; inset-inline: auto 0; bottom: calc(100% + var(--os-space-1)); top: auto;
-		font-family: var(--os-font-mono); font-size: var(--os-type-xs); font-weight: var(--os-weight-normal);
+		font-family: var(--os-font-sans); font-variant-numeric: tabular-nums; font-size: var(--os-type-xs); font-weight: var(--os-weight-normal);
 		color: var(--os-dim); white-space: nowrap; text-shadow: none;
 	}
 

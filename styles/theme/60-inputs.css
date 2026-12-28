@@ -27,7 +27,7 @@
 	 * fed to mono also goes bold, 227 elements/20 KB of face for nothing. theme/45-misc.css's
 	 * label rule must ASSIGN sans; excluding `<strong>` here alone still inherits mono */
 	.cbi-value-field,
-	.cbi-value-field *:where(:not(.btn, .cbi-button, .cbi-value-description)) { font-family: var(--os-font-mono); }
+	.cbi-value-field *:where(:not(.btn, .cbi-button, .cbi-value-description, pre, code, textarea)) { font-family: var(--os-font-sans); font-variant-numeric: tabular-nums; }
 	.cbi-value-description { font-family: var(--os-font-sans); text-wrap: pretty; }
 
 	/* not the generic input's fixed 210px (above): mono + padded --os-space-3, 210px clipped a URL mid-domain (issue #5); elastic, capped to the dynlist's ceiling */
