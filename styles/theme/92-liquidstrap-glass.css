@@ -412,16 +412,44 @@
 			--radius-lg: var(--os-radius-lg) !important;
 			font-family: var(--os-font-sans) !important;
 		}
+		/* Dark mode OpenClash: rich deeper accent + crisp white ink matching light mode */
+		:root[data-darkmode="true"] .oc {
+			--primary-color: color-mix(in srgb, var(--os-accent) 76%, #000) !important;
+			--info-color: color-mix(in srgb, var(--os-accent) 76%, #000) !important;
+			--text-on-primary: #fff !important;
+			--btn-primary-hover: color-mix(in srgb, var(--os-accent) 88%, #000) !important;
+			--announcement-end: color-mix(in srgb, var(--os-accent) 52%, #000) !important;
+		}
+		:root[data-darkmode="true"] .oc .announcement-banner {
+			color: #fff !important;
+			box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 4px 14px -4px rgb(0 0 0 / .45) !important;
+		}
+		:root[data-darkmode="true"] .oc :is(.dashboard-btn, .quick-actions-buttons button, .quick-actions-buttons .btn, input[type="radio"]:checked + .cbi-button-option::after) {
+			background-image: linear-gradient(180deg, rgb(255 255 255 / .22), transparent 55%) !important;
+			box-shadow: inset 0 1px 0 rgb(255 255 255 / .36), 0 4px 12px -4px rgb(0 0 0 / .48) !important;
+		}
+		:root[data-darkmode="true"] .oc :is(.dashboard-btn, .quick-actions-buttons button, .quick-actions-buttons .btn, input[type="radio"]:checked + .cbi-button-option) {
+			color: #fff !important;
+		}
 		.oc .oc-txt-good { color: var(--os-good) !important; }
-		/* OpenClash config list: "Enabled" state -> active accent blue; green subscription bar -> diagonal striped accent bar */
+		/* OpenClash config list: "Enabled" state -> active accent blue; green subscription bar -> animated diagonal striped accent bar */
+		@keyframes os-bar-flow {
+			from { background-position: 0 0; }
+			to   { background-position: 32px 0; }
+		}
 		:root[data-darkmode="true"] .oc.oc-status-ok,
 		:root:not([data-darkmode="true"]) .oc.oc-status-ok {
 			color: var(--os-accent) !important;
 		}
-		:root[data-darkmode="true"] .oc .progress_bar_bg,
-		:root:not([data-darkmode="true"]) .oc .progress_bar_bg {
+		:root[data-darkmode="true"] .oc .progress_bar_bg {
 			background-color: color-mix(in srgb, var(--os-text) 14%, transparent) !important;
 			border-color: var(--os-lg-rim) !important;
+			border-radius: 10px !important;
+			overflow: hidden !important;
+		}
+		:root:not([data-darkmode="true"]) .oc .progress_bar_bg {
+			background-color: rgba(71, 85, 105, 0.62) !important;
+			border-color: rgba(15, 23, 42, 0.14) !important;
 			border-radius: 10px !important;
 			overflow: hidden !important;
 		}
@@ -431,24 +459,46 @@
 		:root:not([data-darkmode="true"]) .oc .sub_provider_fill {
 			border-radius: 10px !important;
 		}
-		:root[data-darkmode="true"] .oc .progress_bar_high,
+		:root[data-darkmode="true"] .oc .progress_bar_high {
+			background-color: var(--os-accent) !important;
+			background-image: linear-gradient(
+				45deg,
+				color-mix(in srgb, #000 20%, transparent) 25%,
+				transparent 25%,
+				transparent 50%,
+				color-mix(in srgb, #000 20%, transparent) 50%,
+				color-mix(in srgb, #000 20%, transparent) 75%,
+				transparent 75%,
+				transparent
+			) !important;
+			background-size: 32px 32px !important;
+			animation: os-bar-flow 1.2s linear infinite !important;
+		}
 		:root:not([data-darkmode="true"]) .oc .progress_bar_high {
 			background-color: var(--os-accent) !important;
-			background-image: repeating-linear-gradient(
+			background-image: linear-gradient(
 				45deg,
-				color-mix(in srgb, #000 18%, var(--os-accent)) 0px,
-				color-mix(in srgb, #000 18%, var(--os-accent)) 8px,
-				var(--os-accent) 8px,
-				var(--os-accent) 16px
+				rgba(255, 255, 255, 0.20) 25%,
+				transparent 25%,
+				transparent 50%,
+				rgba(255, 255, 255, 0.20) 50%,
+				rgba(255, 255, 255, 0.20) 75%,
+				transparent 75%,
+				transparent
 			) !important;
+			background-size: 32px 32px !important;
+			animation: os-bar-flow 1.2s linear infinite !important;
 		}
-		:root[data-darkmode="true"] .oc .progress_bar_bg .progress_bar_text {
-			color: #fff !important;
-			text-shadow: 0 1px 2px rgb(0 0 0 / .6) !important;
-		}
+		:root[data-darkmode="true"] .oc .progress_bar_bg .progress_bar_text,
 		:root:not([data-darkmode="true"]) .oc .progress_bar_bg .progress_bar_text {
-			color: var(--os-text) !important;
-			text-shadow: 0 1px 2px rgb(255 255 255 / .7) !important;
+			color: #fff !important;
+			text-shadow: 0 1px 2px rgb(0 0 0 / .55) !important;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			:root[data-darkmode="true"] .oc .progress_bar_high,
+			:root:not([data-darkmode="true"]) .oc .progress_bar_high {
+				animation: none !important;
+			}
 		}
 		/* Lift any card holding an open .cbi-dropdown above following siblings so popovers never clip */
 		:is(.cbi-section, .panel):is(:hover, :focus-within) {
@@ -579,6 +629,29 @@
 		.btn.error {
 			background-image: linear-gradient(180deg, rgb(255 255 255 / .22), transparent 55%);
 			box-shadow: inset 0 1px 0 rgb(255 255 255 / .36), 0 4px 14px -4px rgb(0 0 0 / .45);
+		}
+		/* Global OpenWrt dark-mode solid buttons: match light mode's rich deep fill + crisp white text */
+		:root[data-darkmode="true"] :is(.cbi-button-action, .cbi-button-action.important, .btn.primary, .btn.info):not(.td *):not(.cbi-section-actions *),
+		:root[data-darkmode="true"] .cbi-page-actions .cbi-button-apply,
+		:root[data-darkmode="true"] .cbi-page-actions .cbi-dropdown.cbi-button-apply,
+		:root[data-darkmode="true"] .cbi-page-actions .cbi-dropdown > .cbi-button {
+			background-color: color-mix(in srgb, var(--os-accent) 76%, #000);
+			background-image: linear-gradient(180deg, rgb(255 255 255 / .22), transparent 55%);
+			color: #fff;
+			box-shadow: inset 0 1px 0 rgb(255 255 255 / .36), 0 4px 14px -4px rgb(0 0 0 / .45);
+		}
+		:root[data-darkmode="true"] .cbi-page-actions .cbi-dropdown.cbi-button-apply > .open,
+		:root[data-darkmode="true"] .cbi-dropdown.btn > .open,
+		:root[data-darkmode="true"] .cbi-dropdown.cbi-button > .open {
+			border-inline-start-color: rgb(255 255 255 / .32);
+		}
+		:root[data-darkmode="true"] :is(.cbi-button-positive, .btn.success):not(.td *):not(.cbi-section-actions *) {
+			background-color: color-mix(in srgb, var(--os-good) 76%, #000);
+			color: #fff;
+		}
+		:root[data-darkmode="true"] :is(.cbi-button-negative, .cbi-button-negative.important, .cbi-button-remove, .btn.danger, .btn.error):not(.td *):not(.cbi-section-actions *) {
+			background-color: color-mix(in srgb, var(--os-danger) 76%, #000);
+			color: #fff;
 		}
 
 		/* Inputs & selects: clean iOS rounded pills with crisp focus halo */
